@@ -11,7 +11,7 @@ npm run dev                  # http://localhost:3000
 No other keys: web research uses Anthropic's server-side web search tool.
 
 ## What it does
-- **Library** (`data/guides/*.json`): GitHub, Slack, Google, LinkedIn, Notion, chosen to span easy / medium / hard.
+- **Library** (`data/guides/*.json`): 11 guides across Easy / Medium / Hard: GitHub, Notion (easy); Slack, Google Drive, Calendar, Contacts, Sheets, YouTube (medium); LinkedIn, Gmail, Google overview (hard). Google is split per app because the review tier depends on the scopes (Gmail and Drive full access are restricted, Calendar, Contacts and YouTube are sensitive).
 - **Live generation** (`POST /api/generate`, streamed): agent searches, reads sources, emits a guide in a fixed schema (`lib/schema.ts`). Saved and shareable at `/guide/<slug>`.
 - **Guide format**: difficulty, setup time, approval wait, steps (each marked agent / you), requirements, blockers with what to do, agent-vs-you handoff, what to do if blocked, uncertainties, sources.
 
@@ -22,10 +22,13 @@ No other keys: web research uses Anthropic's server-side web search tool.
 4. **Handoff is explicit**: steps needing identity, legal pages, payments or review submissions are marked "You".
 
 ## Limitations (read these)
-- **Library guides were source-checked, not tested.** On 2026-12-07 each cited page was re-read and claims corrected (see `VERIFICATION.md`: 10 of 27 claims needed correcting, 8 could not be verified). No provider setup flow has been run end to end, so nothing is tagged Tested. Setup-time figures are estimates.
+- **Evidence differs per step.** Steps tagged Tested were run on a real logged-in account with a screenshot and a measured click-through time: GitHub steps 1-4, Notion 1-4, Slack 1-3, Google console steps, LinkedIn 1-2. Every flow was stopped before its final submit button, so **no app was created and no client secret or approval step was observed**. Those steps are Sourced (a provider doc was read) or Unverified. Details and doc corrections are in `VERIFICATION.md`.
+- Setup times for people are estimates. Only the automated click-through times are measured.
+- **Live generation is built but was not exercised here**: it needs `ANTHROPIC_API_KEY`, which was not available. Without a key the UI says generation is unavailable and points to the ready guides.
 - The agent does not create provider accounts or apps; it researches and plans only.
-- Generated guides are stored on local disk (`.data/generated`). On Vercel this is ephemeral `/tmp`; use a database/KV for real persistence.
-- Only 5 library apps, not 100.
+- Generated guides are written to local disk (`.data/generated`). On Vercel that is ephemeral `/tmp`; use a database or KV for real persistence.
+- 11 guides, not 100: the brief asks for a few varied apps plus the live flow.
+- Google's pages do not state a scope tier for Sheets or Docs; the guide says so rather than guessing.
 
 ## Agent bridge
 
