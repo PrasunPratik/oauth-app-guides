@@ -52,11 +52,17 @@ async function search(q: string): Promise<string[]> {
   return [...new Set(out)];
 }
 
-function guessHosts(q: string): string[] {
+async function guessHosts(q: string): Promise<string[]> {
   const host = q.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0];
-  const name = host.includes(".") ? host.split(".")[0] : host.replace(/[^a-z0-9]/g, "");
-  const base = host.includes(".") ? host : `${name}.com`;
-  return [`https://developers.${base}`, `https://developer.${base}`, `https://docs.${base}`, `https://${base}/developers`, `https://${base}/docs`];
+  const name = (host.includes(".") ? host.split(".")[0] : host).replace(/[^a-z0-9-]/g, "");
+  const bases = host.includes(".") ? [host] : ["com", "app", "io", "ai", "so", "co", "dev"].map((t) => `${name}.${t}`);
+  const out: string[] = [];
+  await Promise.all(bases.map(async (b) => {
+    if (!(await publicHost(b))) return;
+    out.push(`https://developers.${b}`, `https://developer.${b}`, `https://docs.${b}`, `https://${b}/developers`, `https://${b}/docs`);
+  }));
+  // keep order stable: .com first
+  return out.sort((x, y) => Number(y.includes(".com")) - Number(x.includes(".com")));
 }
 
 const clean = (t: string) => t.replace(/\s+([.,;:!?)])/g, "$1").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
@@ -93,7 +99,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const urls: string[] = [];
   for (const sq of searches) { emit({ type: "search", message: sq }); urls.push(...(await search(sq))); }
   const hostOk = (u: string) => { try { return new URL(u).host.toLowerCase().replace(/[^a-z0-9.]/g, "").includes(key); } catch { return false; } };
-  const queue: string[] = [...new Set([...urls.filter(hostOk), ...guessHosts(q)])];
+  const queue: string[] = [...new Set([...urls.filter(hostOk), ...(await guessHosts(q))])];
   const pages: Page[] = [];
   const tried = new Set<string>();
   const MAX = 7;
