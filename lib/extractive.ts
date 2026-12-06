@@ -40,22 +40,34 @@ function toText(html: string) {
   return { title, text: body };
 }
 
-async function search(q: string): Promise<string[]> {
-  const html = await get(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}`, 10000);
-  if (!html) return [];
+const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+
+async function searchPage(url: string): Promise<string | null> {
+  try {
+    const r = await fetch(url, { headers: { "user-agent": BROWSER_UA, "accept-language": "en-US,en;q=0.9", accept: "text/html" }, signal: AbortSignal.timeout(8000) });
+    return r.status === 200 ? await r.text() : null;
+  } catch { return null; }
+}
+
+/** Web search without an API key: Brave's HTML results first, DuckDuckGo as a fallback (it answers some server traffic with a bot challenge). */
+export async function search(q: string): Promise<string[]> {
   const out: string[] = [];
-  for (const m of html.matchAll(/class="result__a" href="([^"]+)"/g)) {
-    const u = m[1].match(/uddg=([^&]+)/);
-    const url = u ? decodeURIComponent(u[1]) : m[1];
-    if (/^https?:\/\//.test(url) && !SKIP.test(url)) out.push(url);
+  const brave = await searchPage(`https://search.brave.com/search?q=${encodeURIComponent(q)}&source=web`);
+  for (const m of (brave || "").matchAll(/<a href="(https?:\/\/[^"]+)"[^>]*class="[^"]*\btitle\b[^"]*"/g)) out.push(m[1].replace(/&amp;/g, "&"));
+  if (out.length === 0) {
+    const ddg = await searchPage(`https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}`);
+    for (const m of (ddg || "").matchAll(/class="result__a" href="([^"]+)"/g)) {
+      const u = m[1].match(/uddg=([^&]+)/);
+      out.push(u ? decodeURIComponent(u[1]) : m[1]);
+    }
   }
-  return [...new Set(out)];
+  return [...new Set(out.filter((url) => /^https?:\/\//.test(url) && !SKIP.test(url)))];
 }
 
 async function guessHosts(q: string): Promise<string[]> {
   const host = q.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0];
   const name = (host.includes(".") ? host.split(".")[0] : host).replace(/[^a-z0-9-]/g, "");
-  const bases = host.includes(".") ? [host] : ["com", "app", "io", "ai", "so", "co", "dev"].map((t) => `${name}.${t}`);
+  const bases = host.includes(".") ? [host] : ["com", "io", "app"].map((t) => `${name}.${t}`);
   const out: string[] = [];
   await Promise.all(bases.map(async (b) => {
     if (!(await publicHost(b))) return;
@@ -89,7 +101,7 @@ function links(html: string, base: string) {
 
 export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const q = query.trim();
-  const name = q.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.[a-z]{2,6}$/, "");
+  const name = q.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.[a-z]{2,6}$/, "").split(".").pop() || "";
   const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
   if (!/[a-z]/i.test(name) || key.length < 3 || q.length > 80) throw new Error("Enter an app name or website, for example HubSpot or hubspot.com.");
   const display = name.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -99,11 +111,12 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const urls: string[] = [];
   for (const sq of searches) { emit({ type: "search", message: sq }); urls.push(...(await search(sq))); }
   const hostOk = (u: string) => { try { return new URL(u).host.toLowerCase().replace(/[^a-z0-9.]/g, "").includes(key); } catch { return false; } };
-  const queue: string[] = [...new Set([...urls.filter(hostOk), ...(await guessHosts(q))])];
+  const hits = urls.filter(hostOk);
+  const queue: string[] = [...new Set([...hits, ...(hits.length ? [] : await guessHosts(q))])];
   const pages: Page[] = [];
   const tried = new Set<string>();
   const MAX = 7;
-  while (queue.length && pages.length < MAX && tried.size < 16) {
+  while (queue.length && pages.length < MAX && tried.size < 14) {
     const u = queue.shift()!;
     if (tried.has(u)) continue;
     tried.add(u);
@@ -118,7 +131,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   }
   const named = pages.filter((p) => hostOk(p.url) || p.title.toLowerCase().replace(/[^a-z0-9]/g, "").includes(key));
   if (named.length === 0) throw new Error(`We could not find developer pages for "${q}". Try its website, for example ${key}.com.`);
-  if (!named.some((p) => /oauth/i.test(p.text))) throw new Error(`We found ${display}'s developer pages but nothing about OAuth on them. It may not offer OAuth, or the docs are behind a login.`);
+  if (!named.some((p) => /oauth/i.test(p.text))) throw new Error(`Quick scan could not reach ${display}'s OAuth docs (they may be behind a login or built with scripts). Try pasting its developer-docs address, for example developers.${key}.com.`);
   pages.splice(0, pages.length, ...named);
 
   const pick = (re: RegExp, max = 2, also?: RegExp) => {
@@ -141,7 +154,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const first = pages[0];
   const found = (h?: { s: string; p: Page }) => (h ? { source: h.p.url, url: h.p.url, verified: "sourced" as const } : { verified: "unverified" as const });
   const steps = [
-    { title: "Open the developer docs", caption: "Start at the provider's docs", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "you", waitAfter: "Instant", url: first.url },
+    { title: "Open the developer docs", caption: "Start at the provider's docs", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "agent", waitAfter: "Instant", url: first.url },
     { title: "Create the app", caption: "Create or register an app", detail: create[0]?.s ?? `Look for a "create app" or "register application" option in ${display}'s developer console. No matching sentence was found on the pages read.`, who: "you", waitAfter: "Instant", ...found(create[0]) },
     { title: "Add the redirect URI", caption: "Set redirect / callback URL", detail: redirect[0]?.s ?? "Register the exact redirect URI your integration uses. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(redirect[0]) },
     { title: "Choose scopes", caption: "Pick the narrowest scopes", detail: scopes[0]?.s ?? "Request only the permissions you need. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(scopes[0]) },
@@ -152,14 +165,14 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const raw = {
     app: display, website: new URL(first.url).host.replace(/^(www|developers?|docs)\./, ""), category: "Quick scan",
     summary: `A quick scan of ${pages.length} page(s) from ${display}'s own documentation. Sentences were extracted by keyword, not written by a model.`,
-    headline: heavy ? "Heavy review signals found. Plan for a wait." : review.length ? "A review step is mentioned in the docs." : "No review step found on the pages read.",
+    headline: heavy ? "Heavy review signals found. Plan for a wait." : review.length ? "A review step is mentioned in the docs." : "Review and approval time not stated on the pages read.",
     quick: { setup: "Unknown", wait: wait.slice(0, 14), review: reviewTag }, difficulty,
     difficultyWhy: heavy ? "The pages mention a security assessment, invite-only access or a wait of weeks." : "Provisional: a quick scan cannot rate this with confidence, so it defaults to Medium. Confirm on the cited pages.",
     timeEstimate: { setup: "Unknown", approval: timed[0] ? wait : "Not published", approvalEvidence: timed[0] ? "sourced" : "unverified" },
     needsApproval: reviewTag === "Required" || reviewTag === "Optional", steps,
     requirements: [...create.slice(0, 1), ...redirect.slice(0, 1), ...scopes.slice(0, 1), ...review.slice(0, 2)].map(claim),
     blockers: review.slice(0, 2).map((r) => ({ title: "Review or verification", detail: r.s, whatToDo: "Read that page fully before you submit.", evidence: "sourced" as const, source: r.p.url })),
-    agentCan: ["Open the cited pages and read the rules to you", "Pull the redirect URI and scope list out of the docs"],
+    agentCan: ["Open the provider's docs and developer console", "Fill in the app form with the redirect URI and scopes from this guide once you are signed in", "Keep the client ID and secret in your secret store"],
     youMust: ["Sign in to the provider", "Create the app, accept the terms and submit any review yourself"],
     ifBlocked: "Open the cited pages for the exact rules, then contact the provider's developer support.",
     uncertain: [
