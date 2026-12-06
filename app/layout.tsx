@@ -23,6 +23,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-black font-display text-sm text-white">O</span>
               OAuth Guides
             </Link>
+            <nav className="flex items-center gap-5 text-sm text-neutral-600">
+              <Link href="/verification" className="hover:text-foreground">How we tested</Link>
+              <Link href="/llms.txt" className="hidden hover:text-foreground sm:inline">For agents</Link>
+            </nav>
           </div>
         </header>
         {children}

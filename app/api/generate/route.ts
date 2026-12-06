@@ -14,7 +14,7 @@ export async function POST(req: Request) {
       const emit = (e: object) => controller.enqueue(enc.encode(JSON.stringify(e) + "\n"));
       try {
         if (!q) throw new Error("Enter an app name or website.");
-        const existing = findGuide(q);
+        const existing = await findGuide(q);
         if (existing) {
           emit({ type: "done", slug: existing.slug, cached: true });
         } else {
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
             throw new Error("Live guide generation is unavailable right now. Pick one of the ready guides below.");
           }
           const guide = await generateGuide(q, emit);
-          saveGenerated(guide);
+          await saveGenerated(guide);
           emit({ type: "done", slug: guide.slug });
         }
       } catch (e) {

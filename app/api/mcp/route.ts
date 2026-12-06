@@ -11,9 +11,9 @@ const tools = [
 
 const text = (v: unknown, isError = false) => ({ content: [{ type: "text", text: typeof v === "string" ? v : JSON.stringify(v, null, 2) }], isError });
 
-function call(name: string, a: Record<string, unknown>) {
-  if (name === "list_guides") return text([...libraryGuides(), ...generatedGuides()].map((g) => ({ slug: g.slug, app: g.app, difficulty: g.difficulty, headline: g.headline })));
-  const g = findGuide(String(a.app ?? ""));
+async function call(name: string, a: Record<string, unknown>) {
+  if (name === "list_guides") return text([...libraryGuides(), ...(await generatedGuides())].map((g) => ({ slug: g.slug, app: g.app, difficulty: g.difficulty, headline: g.headline })));
+  const g = await findGuide(String(a.app ?? ""));
   if (!g) return text("No guide for that app. Call list_guides.", true);
   if (name === "lookup_guide") return text(g);
   if (name === "get_step") {
@@ -32,7 +32,7 @@ export async function POST(req: Request) {
     case "initialize": return ok({ protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "oauth-guides", version: "0.1.0" } });
     case "ping": return ok({});
     case "tools/list": return ok({ tools });
-    case "tools/call": return ok(call(m.params?.name ?? "", m.params?.arguments ?? {}));
+    case "tools/call": return ok(await call(m.params?.name ?? "", m.params?.arguments ?? {}));
     default: return Response.json({ jsonrpc: "2.0", id: m.id, error: { code: -32601, message: "Method not found" } });
   }
 }

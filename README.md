@@ -2,6 +2,18 @@
 
 Look up an app, get an honest guide to registering its OAuth app and getting it approved. Unknown app? An agent researches it live and generates a shareable guide.
 
+## The problem, as I understood it
+
+A developer's users connect an app (Gmail, Slack, HubSpot) to an AI agent. Composio can supply a **managed OAuth app** for that, so the developer skips the provider's portal, redirect URIs and review. A developer needs their **own provider OAuth app** when they want their name on the consent screen (Composio's white-labeling only brands the Connect Link, not the provider's consent screen), need scopes outside Composio's approved set, need their own rate limits, or the toolkit has no managed app. ([Composio docs](https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app), [custom auth configs](https://docs.composio.dev/docs/custom-auth-configs))
+
+What that means for the product, from Composio's own managed-OAuth directory (687 OAuth toolkits, read 2026-12-07; 139 have a managed app, 548 need the developer's own):
+- **Most apps have no fallback.** About 80% of OAuth toolkits require the developer to register an app, so a guide library cannot stop at the popular apps. That is why live generation for any app matters more than a large hand-written library.
+- **The expensive part is review, not registration.** Registering is minutes. Provider review (Google sensitive and restricted scopes, Shopify, Zoom) is weeks with no published timeline. Composio's own docs say Google review "can take weeks" and advise submitting early. So each guide leads with difficulty, wait and blockers, and says what is Tested, Sourced or Unverified.
+- **Guides need to say what changes by scope.** The same provider can be Easy or Hard depending on scopes, so Google has separate guides per app (Gmail and Drive full access are restricted, Calendar, Contacts and YouTube sensitive).
+- **Agents can do the console navigation; people must do identity, legal pages, review submissions and secrets.** Every step is marked who does it.
+
+Scope I chose: a few apps with very different difficulty, real click-through checks where I could, and a live generator for the rest, over 100 shallow guides.
+
 ## Run
 ```bash
 npm install
@@ -11,7 +23,7 @@ npm run dev                  # http://localhost:3000
 No other keys: web research uses Anthropic's server-side web search tool.
 
 ## What it does
-- **Library** (`data/guides/*.json`): 19 guides across Easy / Medium / Hard, including GitHub, Notion, Discord (easy); Slack, HubSpot, Dropbox, Microsoft, X, Salesforce and five Google apps (medium); LinkedIn, Gmail, Shopify, Zoom (hard). The 8 added last (HubSpot, Zoom, Salesforce, Microsoft, Dropbox, Shopify, X, Discord) are doc-sourced only: nothing in them is Tested, and Salesforce is entirely Unverified because its docs could not be fetched. Google is split per app because the review tier depends on the scopes (Gmail and Drive full access are restricted, Calendar, Contacts and YouTube are sensitive).
+- **Library** (`data/guides/*.json`): 18 guides across Easy / Medium / Hard, including GitHub, Notion, Discord (easy); Slack, HubSpot, Dropbox, Microsoft, X and five Google apps (medium); LinkedIn, Gmail, Shopify, Zoom (hard). The 7 added last (HubSpot, Zoom, Microsoft, Dropbox, Shopify, X, Discord) are doc-sourced only: nothing in them is Tested. Salesforce was researched but dropped: its official docs could not be fetched, so nothing could be sourced. Google is split per app because the review tier depends on the scopes (Gmail and Drive full access are restricted, Calendar, Contacts and YouTube are sensitive).
 - **Live generation** (`POST /api/generate`, streamed): agent searches, reads sources, emits a guide in a fixed schema (`lib/schema.ts`). Saved and shareable at `/guide/<slug>`.
 - **Guide format**: difficulty, setup time, approval wait, steps (each marked agent / you), requirements, blockers with what to do, agent-vs-you handoff, what to do if blocked, uncertainties, sources.
 
@@ -26,8 +38,8 @@ No other keys: web research uses Anthropic's server-side web search tool.
 - Setup times for people are estimates. Only the automated click-through times are measured.
 - **Live generation is built but was not exercised here**: it needs `ANTHROPIC_API_KEY`, which was not available. Without a key the UI says generation is unavailable and points to the ready guides.
 - The agent does not create provider accounts or apps; it researches and plans only.
-- Generated guides are written to local disk (`.data/generated`). On Vercel that is ephemeral `/tmp`; use a database or KV for real persistence.
-- 19 guides, not 100: the brief asks for a few varied apps plus the live flow.
+- Generated guides are stored in **Vercel Blob** when `BLOB_READ_WRITE_TOKEN` is set (durable, so share links keep working). Without it they go to local disk (`.data/generated`), which is ephemeral on Vercel.
+- 18 guides, not 100: the brief asks for a few varied apps plus the live flow.
 - Google's pages do not state a scope tier for Sheets or Docs; the guide says so rather than guessing.
 
 ## Agent bridge

@@ -10,7 +10,7 @@ import StepPlayer from "@/components/StepPlayer";
 import { D, DifficultyBadge, EvidenceTag, WhoIcon, reviewColor } from "@/components/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const g = getGuide((await params).slug.toLowerCase());
+  const g = await getGuide((await params).slug.toLowerCase());
   if (!g) return { title: "Guide not found" };
   const name = g.app.replace(/ \(.*\)/, "");
   const title = `${name} OAuth app: ${D[g.difficulty].label}, ${g.quick.setup} setup, review ${g.quick.review.toLowerCase()}`;
@@ -21,7 +21,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   await connection();
   const slug = (await params).slug;
   if (slug !== slug.toLowerCase()) redirect(`/guide/${slug.toLowerCase()}`);
-  const g = getGuide(slug);
+  const g = await getGuide(slug);
   if (!g) notFound();
   const testedN = g.steps.filter((x) => x.verified === "tested").length;
   const count = (w: string) => g.steps.filter((x) => x.who === w).length;

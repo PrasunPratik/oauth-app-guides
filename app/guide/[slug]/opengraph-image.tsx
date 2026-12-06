@@ -5,7 +5,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const g = getGuide((await params).slug);
+  const g = await getGuide((await params).slug);
   const name = (g?.app || "OAuth Guides").replace(/ \(.*\)/, "");
   const color = g?.difficulty === "easy" ? "#059669" : g?.difficulty === "medium" ? "#d97706" : "#dc2626";
   return new ImageResponse(
