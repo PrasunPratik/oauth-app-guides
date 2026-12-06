@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Bot, Clock, ExternalLink, Hourglass } from "lucide-react";
-import { WhoIcon } from "@/components/ui";
+import { EvidenceTag, WhoIcon } from "@/components/ui";
 import type { GuideT } from "@/lib/schema";
 
 type Step = GuideT["steps"][number];
@@ -65,6 +65,7 @@ export default function StepPlayer({ steps, notes = {} }: { steps: Step[]; notes
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Step {i + 1} of {steps.length}</span>
           <WhoIcon who={s.who} />
+          <EvidenceTag e={s.verified ?? "unverified"} source={s.verified === "tested" ? undefined : s.source} />
           {s.agentTime && <Chip tone="measured" title="Measured: how long the click-through took when automated"><Bot className="h-3 w-3" />Measured {s.agentTime}</Chip>}
           {s.activeTime && <Chip title="Typical time for a person"><Clock className="h-3 w-3" />{s.activeTime}</Chip>}
         </div>

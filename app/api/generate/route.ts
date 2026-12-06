@@ -23,7 +23,7 @@ function limited(ip: string) {
 export async function POST(req: Request) {
   const json = (message: string, status: number) => Response.json({ type: "error", message }, { status });
   if (Number(req.headers.get("content-length") || 0) > 2048) return json("Request too large.", 413);
-  const { query } = (await req.json().catch(() => ({}))) as { query?: string };
+  const { query } = ((await req.json().catch(() => null)) ?? {}) as { query?: string };
   const q = (query || "").trim().slice(0, 200);
   if (!q) return json("Enter an app name or website.", 400);
   const ip = (req.headers.get("x-forwarded-for") || "local").split(",")[0].trim();

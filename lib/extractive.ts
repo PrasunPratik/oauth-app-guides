@@ -42,9 +42,10 @@ function toText(html: string) {
 
 const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
-async function searchPage(url: string): Promise<string | null> {
+async function searchPage(url: string, retried = false): Promise<string | null> {
   try {
     const r = await fetch(url, { headers: { "user-agent": BROWSER_UA, "accept-language": "en-US,en;q=0.9", accept: "text/html" }, signal: AbortSignal.timeout(8000) });
+    if (r.status === 429 && !retried) { await new Promise((res) => setTimeout(res, 1500)); return searchPage(url, true); }
     return r.status === 200 ? await r.text() : null;
   } catch { return null; }
 }
@@ -77,7 +78,7 @@ async function guessHosts(q: string): Promise<string[]> {
   return out.sort((x, y) => Number(y.includes(".com")) - Number(x.includes(".com")));
 }
 
-const clean = (t: string) => t.replace(/\s+([.,;:!?)])/g, "$1").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
+const clean = (t: string) => t.replace(/\s+([.,;:!?)])/g, "$1").replace(/\.(\s*\.)+/g, ".").replace(/\s+/g, " ").trim();
 const NOISE = /(learn more|sign up|get started|contact (us|sales)|cookie|subscribe|log ?in|pricing|integrate with|keep teams|webinar)/i;
 const sentences = (t: string) =>
   t.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).map(clean).filter((x) => x.length > 40 && x.length < 240 && !NOISE.test(x) && /^[A-Z("']/.test(x));
@@ -100,6 +101,7 @@ function links(html: string, base: string) {
 }
 
 export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
+  const t0 = Date.now();
   let q = query.trim();
   if (/^https?:\/\//i.test(q)) { try { q = new URL(q).host; } catch {} }
   const name = q.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.[a-z]{2,6}$/, "").split(".").pop() || "";
@@ -117,7 +119,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const pages: Page[] = [];
   const tried = new Set<string>();
   const MAX = 7;
-  while (queue.length && pages.length < MAX && tried.size < 14) {
+  while (queue.length && pages.length < MAX && tried.size < 14 && Date.now() - t0 < 40000) {
     const u = queue.shift()!;
     if (tried.has(u)) continue;
     tried.add(u);
@@ -130,6 +132,22 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
     emit({ type: "source", message: `Opened ${title || u}`, url: u });
     if (pages.length <= 3) for (const l of links(html, u).slice(0, 4)) if (!tried.has(l.url)) queue.push(l.url);
   }
+  // Search can be blocked or return little. Probe the usual OAuth doc paths on the provider's own developer hosts.
+  if (!pages.some((p) => hostOk(p.url) && /oauth/i.test(p.text)) && Date.now() - t0 < 45000) {
+    const origins = [...new Set(pages.filter((p) => hostOk(p.url)).map((p) => new URL(p.url).origin))].slice(0, 3);
+    const PATHS = ["/docs/oauth", "/docs/authentication", "/docs/authorization", "/oauth", "/authentication", "/docs/getting-started", "/docs/oauth2", "/guides/oauth", "/docs/api/oauth"];
+    await Promise.all(origins.flatMap((o) => PATHS.map(async (path) => {
+      const u = o + path;
+      if (tried.has(u)) return;
+      tried.add(u);
+      const html = await get(u, 6000);
+      if (!html) return;
+      const { title, text } = toText(html);
+      if (text.length < 400 || !/oauth/i.test(text)) return;
+      pages.push({ url: u, title: title || u, text });
+      emit({ type: "source", message: `Opened ${title || u}`, url: u });
+    })));
+  }
   const named = pages.filter((p) => hostOk(p.url) || p.title.toLowerCase().replace(/[^a-z0-9]/g, "").includes(key));
   if (named.length === 0 && hits.length > 0) throw new Error(`We found ${display}'s developer site but could not read its pages from our server (it may block automated access or load content with scripts). Try another docs address for it.`);
   if (named.length === 0) throw new Error(`We could not find developer pages for "${q}". Try its website, for example ${key}.com.`);
@@ -140,7 +158,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const NOISE_PATH = /(embed|release-?notes|changelog|cheat-?sheet|mobile-apps|activity-reports|webhooks?\b|blog|pricing|status)/i;
   const onTopic = pages.filter((p) => !NOISE_PATH.test(new URL(p.url).pathname) && (/(oauth|auth|scope|app|register|getting-started|review|publish)/i.test(new URL(p.url).pathname) || (p.text.match(/oauth/gi) || []).length >= 3));
   const readPages = onTopic.length ? onTopic : pages;
-  const BAD = /\b(MCP|llms\.txt|Dynamic Client Registration|DCR|do not need to|don.t need to|you don.t have to|query parameters?|token metadata|docs index)\b/i;
+  const BAD = /\b(where you can|configure webhooks|disclose|MCP|llms\.txt|Dynamic Client Registration|DCR|do not need to|don.t need to|you don.t have to|query parameters?|token metadata|docs index)\b/i;
   const pick = (re: RegExp, max = 2, also?: RegExp, urlRe?: RegExp) => {
     const hits: { s: string; p: Page }[] = [];
     const ordered = urlRe ? [...readPages].sort((a, b) => Number(urlRe.test(b.url)) - Number(urlRe.test(a.url))) : readPages;
@@ -150,16 +168,16 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const create = pick(/\b(register|create)\b[^.]{0,30}\b(oauth\s+)?(app|application|integration)\b/i, 2, undefined, /(creat|regist|getting-started|oauth)/i);
   const redirect = pick(/redirect\s*(uri|url)|callback\s*(uri|url)/i, 2, /(oauth|auth|register|authoriz|callback|redirect)/i, /(oauth|regist|creat|authoriz)/i);
   const scopes = pick(/\bscopes?\b/i, 2, /(request|specify|select|choose|grant|permission|define|limit|determine)/i, /scope/i);
-  const review = pick(/(app\s+(review|approval|verification)|submit\s+(your\s+)?(app|application|integration)\s+for|oauth\s+verification|verified\s+(app|application)|security\s+(assessment|review)|certification\s+(process|program)|marketplace\s+(listing|review|submission))/i, 3);
+  const review = pick(/(app\s+(review|approval|verification)|submit\s+(your\s+)?(app|application|integration)\s+for|oauth\s+verification|verified\s+(app|application)|security\s+(assessment|review)|certification\s+(process|program)|marketplace\s+(review|submission))/i, 3);
   const timed = pick(TIMEWORD, 2, /(review|approval|verification|certification|submission)/i);
 
   const reviewNeeded = review.some((r) => /\b(must|required|requires?|need)\b/i.test(r.s));
-  const heavy = readPages.some((p) => /(security\s+assessment|penetration\s+test)/i.test(p.text)) || timed.some((t) => /(weeks?|months?)/i.test(t.s));
+  const heavy = timed.some((t) => /(weeks?|months?)/i.test(t.s)) || (reviewNeeded && readPages.some((p) => /(security\s+assessment|penetration\s+test)/i.test(p.text)));
   const difficulty: GuideT["difficulty"] = heavy ? "hard" : "medium";
   const wait = timed[0] ? (timed[0].s.match(TIMEWORD)?.[0] ?? "Not published") : "Not published";
   const reviewTag: GuideT["quick"]["review"] = reviewNeeded ? "Required" : review.length ? "Optional" : "Unknown";
 
-  const first = readPages[0];
+  const first = readPages.find((p) => /(oauth|auth)/i.test(new URL(p.url).pathname)) ?? readPages[0];
   const found = (h?: { s: string; p: Page }) => (h ? { source: h.p.url, url: h.p.url, verified: "sourced" as const } : { verified: "unverified" as const });
   const steps = [
     { title: "Open the developer docs", caption: "Start at the provider's docs", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "agent", waitAfter: "Instant", url: first.url, source: first.url, verified: "sourced" as const },
