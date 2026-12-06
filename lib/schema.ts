@@ -17,7 +17,7 @@ export const Guide = z.object({
   category: z.string(),
   summary: z.string(),
   headline: z.string(), // one line verdict, <= 80 chars
-  quick: z.object({ setup: z.string(), wait: z.string(), review: z.enum(["None", "Optional", "Required"]) }),
+  quick: z.object({ setup: z.string(), wait: z.string(), review: z.enum(["None", "Optional", "Required", "Unknown"]) }),
   difficulty: z.enum(["easy", "medium", "hard"]),
   difficultyWhy: z.string(),
   timeEstimate: z.object({

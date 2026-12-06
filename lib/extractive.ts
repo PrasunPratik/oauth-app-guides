@@ -1,6 +1,8 @@
 import { Guide, GuideT, slugify } from "./schema";
 import { libraryGuides } from "./store";
 import type { Emit } from "./generate";
+import { lookup } from "node:dns/promises";
+import net from "node:net";
 
 // Keyless research agent: searches the web, opens the provider's own developer pages, and builds a guide only from
 // sentences actually found on those pages. No LLM. Claims quoted from a fetched page are Sourced; everything else is Unverified.
@@ -11,8 +13,15 @@ const DOC_HOST = /(developer|developers|docs|api|dev|apidocs|platform|partners?)
 
 type Page = { url: string; title: string; text: string };
 
+const PRIVATE = /^(10\.|127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|0\.|::1|fc|fd|fe80)/i;
+async function publicHost(host: string) {
+  if (net.isIP(host) || host === "localhost" || !/^[a-z0-9]([a-z0-9-]*\.)+[a-z]{2,}$/i.test(host)) return false;
+  try { return !(await lookup(host, { all: true })).some((a) => PRIVATE.test(a.address)); } catch { return false; }
+}
+
 async function get(url: string, ms = 8000): Promise<string | null> {
   try {
+    if (!(await publicHost(new URL(url).hostname))) return null;
     const r = await fetch(url, { headers: { "user-agent": UA, accept: "text/html" }, signal: AbortSignal.timeout(ms), redirect: "follow" });
     if (!r.ok || !(r.headers.get("content-type") || "").includes("html")) return null;
     return (await r.text()).slice(0, 600_000);
@@ -50,32 +59,48 @@ function guessHosts(q: string): string[] {
   return [`https://developers.${base}`, `https://developer.${base}`, `https://docs.${base}`, `https://${base}/developers`, `https://${base}/docs`];
 }
 
-const sentences = (t: string) => t.replace(/\.\s*\./g, ".").split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).map((s) => s.trim()).filter((s) => s.length > 30 && s.length < 260);
+const clean = (t: string) => t.replace(/\s+([.,;:!?)])/g, "$1").replace(/\.\s*\./g, ".").replace(/\s+/g, " ").trim();
+const NOISE = /(learn more|sign up|get started|contact (us|sales)|cookie|subscribe|log ?in|pricing|integrate with|keep teams|webinar)/i;
+const sentences = (t: string) =>
+  t.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).map(clean).filter((x) => x.length > 40 && x.length < 240 && !NOISE.test(x) && /^[A-Z("']/.test(x));
+const TIMEWORD = /\b(\d+\s*(?:-|–|to)\s*\d+|\d+)\s*(business\s+|working\s+)?(days?|weeks?|months?)\b/i;
+const LINKS = /(oauth|authori[sz]|authenticat|getting-?started|app-?review|review|publish|marketplace|scopes?|register|create-?app|apps?\b)/i;
+
+function links(html: string, base: string) {
+  const out: { url: string; score: number }[] = [];
+  const host = new URL(base).host;
+  for (const m of html.matchAll(/<a\s[^>]*href="([^"#]+)"[^>]*>([\s\S]{0,120}?)<\/a>/gi)) {
+    try {
+      const u = new URL(m[1], base);
+      if (u.host !== host || !/^https?:$/.test(u.protocol) || /\.(png|jpe?g|svg|pdf|zip)$/i.test(u.pathname)) continue;
+      const hay = `${u.pathname} ${m[2].replace(/<[^>]+>/g, " ")}`;
+      if (!LINKS.test(hay)) continue;
+      out.push({ url: u.origin + u.pathname, score: (/oauth|authori[sz]/i.test(hay) ? 3 : 0) + (/review|publish|marketplace/i.test(hay) ? 2 : 0) + (/scope|register|create/i.test(hay) ? 1 : 0) });
+    } catch {}
+  }
+  return out.sort((x, y) => y.score - x.score);
+}
 
 export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const q = query.trim();
-  emit({ type: "status", message: `Researching ${q}…` });
   const name = q.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.[a-z]{2,6}$/, "");
+  const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!/[a-z]/i.test(name) || key.length < 3 || q.length > 80) throw new Error("Enter an app name or website, for example HubSpot or hubspot.com.");
   const display = name.replace(/\b\w/g, (c) => c.toUpperCase());
+  emit({ type: "status", message: `Researching ${q}…` });
 
   const searches = [`${q} OAuth app create developer docs`, `${q} OAuth app review approval requirements`];
   const urls: string[] = [];
-  for (const s of searches) {
-    emit({ type: "search", message: s });
-    urls.push(...(await search(s)));
-  }
-  let cands = [...new Set(urls)];
-  // Prefer official-looking developer hosts that mention the app.
-  const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
-  cands.sort((a, b) => Number(DOC_HOST.test(new URL(b).host) && new URL(b).host.includes(key)) - Number(DOC_HOST.test(new URL(a).host) && new URL(a).host.includes(key)));
-  const own = cands.filter((u) => new URL(u).host.includes(key));
-  const notHelp = (u: string) => !/^(help|support|community|answers|forum|forums)\./i.test(new URL(u).host);
-  cands = (own.length ? own.filter(notHelp).concat(own.filter((u) => !notHelp(u))) : cands.filter((u) => DOC_HOST.test(new URL(u).host))).slice(0, 6);
-  if (cands.length === 0) cands = guessHosts(q);
-
+  for (const sq of searches) { emit({ type: "search", message: sq }); urls.push(...(await search(sq))); }
+  const hostOk = (u: string) => { try { return new URL(u).host.toLowerCase().replace(/[^a-z0-9.]/g, "").includes(key); } catch { return false; } };
+  const queue: string[] = [...new Set([...urls.filter(hostOk), ...guessHosts(q)])];
   const pages: Page[] = [];
-  for (const u of cands) {
-    if (pages.length >= 5) break;
+  const tried = new Set<string>();
+  const MAX = 7;
+  while (queue.length && pages.length < MAX && tried.size < 16) {
+    const u = queue.shift()!;
+    if (tried.has(u)) continue;
+    tried.add(u);
     emit({ type: "fetch", message: u });
     const html = await get(u);
     if (!html) continue;
@@ -83,57 +108,59 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
     if (text.length < 400) continue;
     pages.push({ url: u, title: title || u, text });
     emit({ type: "source", message: `Opened ${title || u}`, url: u });
+    if (pages.length <= 3) for (const l of links(html, u).slice(0, 4)) if (!tried.has(l.url)) queue.push(l.url);
   }
-  if (pages.length === 0) throw new Error("Could not open any developer pages for that app. Try its website, for example acme.com.");
+  const named = pages.filter((p) => hostOk(p.url) || p.title.toLowerCase().replace(/[^a-z0-9]/g, "").includes(key));
+  if (named.length === 0) throw new Error(`We could not find developer pages for "${q}". Try its website, for example ${key}.com.`);
+  if (!named.some((p) => /oauth/i.test(p.text))) throw new Error(`We found ${display}'s developer pages but nothing about OAuth on them. It may not offer OAuth, or the docs are behind a login.`);
+  pages.splice(0, pages.length, ...named);
 
   const pick = (re: RegExp, max = 2, also?: RegExp) => {
     const hits: { s: string; p: Page }[] = [];
-    for (const p of pages) for (const s of sentences(p.text)) if (re.test(s) && (!also || also.test(s)) && !hits.some((h) => h.s === s)) hits.push({ s, p });
+    for (const p of pages) for (const sn of sentences(p.text)) if (re.test(sn) && (!also || also.test(sn)) && !hits.some((h) => h.s === sn)) hits.push({ s: sn, p });
     return hits.slice(0, max);
   };
-  const create = pick(/(create|register|add)\s+(an?\s+|your\s+)?(new\s+)?(oauth\s+)?(app|application|integration)/i);
+  const create = pick(/\b(register|create)\b[^.]{0,30}\b(oauth\s+)?(app|application|integration)\b/i);
   const redirect = pick(/redirect\s*(uri|url)|callback\s*(uri|url)/i);
   const scopes = pick(/\bscopes?\b/i, 2);
-  const review = pick(/(app\s+(review|approval|verification)|(review|verify|verification\s+of)\s+(of\s+)?(your|the)\s+(app|application|integration)|submit\s+(your\s+)?(app|application|integration)|oauth\s+verification|verified\s+(app|application)|security\s+(assessment|review)|certification|marketplace\s+(listing|review|submission))/i, 3);
-  const timed = pick(/\b(\d+\s*(?:-|–|to)\s*\d+|\d+)\s*(business\s+|working\s+)?(days?|weeks?|months?)\b/i, 2, /(review|approval|verification|certification|submission)/i);
-  const hasOAuth = pages.some((p) => /oauth/i.test(p.text));
+  const review = pick(/(app\s+(review|approval|verification)|(review|verify)\s+(of\s+)?(your|the)\s+(app|application|integration)|submit\s+(your\s+)?(app|application|integration)\s+for|oauth\s+verification|verified\s+(app|application)|security\s+(assessment|review)|certification\s+(process|program)|marketplace\s+(listing|review|submission))/i, 3);
+  const timed = pick(TIMEWORD, 2, /(review|approval|verification|certification|submission)/i);
 
-  const reviewNeeded = review.length > 0 && review.some((r) => /(must|required|require|need)/i.test(r.s));
+  const reviewNeeded = review.some((r) => /\b(must|required|requires?|need)\b/i.test(r.s));
   const heavy = pages.some((p) => /(security\s+assessment|penetration\s+test|invite[- ]only|by\s+invitation)/i.test(p.text)) || timed.some((t) => /(weeks?|months?)/i.test(t.s));
-  const evidence = hasOAuth && (create.length > 0 || redirect.length > 0);
-  const difficulty: GuideT["difficulty"] = heavy ? "hard" : reviewNeeded || review.length > 0 ? "medium" : evidence && review.length === 0 ? "easy" : "medium";
-  const wait = timed[0] ? (timed[0].s.match(/\b(\d+\s*(?:-|–|to)\s*\d+|\d+)\s*(business\s+|working\s+)?(days?|weeks?|months?)\b/i)?.[0] ?? "See docs") : "Not published";
-  const reviewTag: GuideT["quick"]["review"] = reviewNeeded ? "Required" : review.length ? "Optional" : "None";
+  const difficulty: GuideT["difficulty"] = heavy ? "hard" : "medium";
+  const wait = timed[0] ? (timed[0].s.match(TIMEWORD)?.[0] ?? "Not published") : "Not published";
+  const reviewTag: GuideT["quick"]["review"] = reviewNeeded ? "Required" : review.length ? "Optional" : "Unknown";
 
-  const src = (h?: { p: Page }) => (h ? { source: h.p.url, verified: "sourced" as const } : { verified: "unverified" as const });
   const first = pages[0];
+  const found = (h?: { s: string; p: Page }) => (h ? { source: h.p.url, url: h.p.url, verified: "sourced" as const } : { verified: "unverified" as const });
   const steps = [
-    { title: "Find the developer portal", caption: "Open the developer docs", detail: `Start at ${new URL(first.url).host}, the provider's own documentation.`, who: "you", activeTime: "~2 min", waitAfter: "Instant", url: first.url, ...src({ p: first }) },
-    { title: "Create the app", caption: "Create or register an app", detail: create[0]?.s ?? `Look for a "create app" or "register application" option in ${display}'s developer console.`, who: "you", activeTime: "~10 min", waitAfter: "Instant", ...src(create[0]), ...(create[0] ? { url: create[0].p.url } : {}) },
-    { title: "Add the redirect URI", caption: "Set redirect / callback URL", detail: redirect[0]?.s ?? "Register the exact redirect URI your integration uses; providers reject mismatches.", who: "you", activeTime: "~2 min", waitAfter: "Instant", ...src(redirect[0]), ...(redirect[0] ? { url: redirect[0].p.url } : {}) },
-    { title: "Choose scopes", caption: "Pick the narrowest scopes", detail: scopes[0]?.s ?? "Request only the permissions you need; broad scopes often trigger review.", who: "you", activeTime: "~5 min", waitAfter: "Instant", ...src(scopes[0]), ...(scopes[0] ? { url: scopes[0].p.url } : {}) },
-    ...(review.length ? [{ title: "Submit for review", caption: "Request approval if needed", detail: review[0].s, who: "you", activeTime: "~30 min", waitAfter: timed[0] ? wait : "Not published", ...src(review[0]), url: review[0].p.url }] : []),
+    { title: "Open the developer docs", caption: "Start at the provider's docs", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "you", waitAfter: "Instant", url: first.url },
+    { title: "Create the app", caption: "Create or register an app", detail: create[0]?.s ?? `Look for a "create app" or "register application" option in ${display}'s developer console. No matching sentence was found on the pages read.`, who: "you", waitAfter: "Instant", ...found(create[0]) },
+    { title: "Add the redirect URI", caption: "Set redirect / callback URL", detail: redirect[0]?.s ?? "Register the exact redirect URI your integration uses. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(redirect[0]) },
+    { title: "Choose scopes", caption: "Pick the narrowest scopes", detail: scopes[0]?.s ?? "Request only the permissions you need. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(scopes[0]) },
+    ...(review.length ? [{ title: "Submit for review", caption: "Review step mentioned", detail: review[0].s, who: "you", waitAfter: timed[0] ? wait : "Not published", ...found(review[0]) }] : []),
   ];
 
   const claim = (h: { s: string; p: Page }) => ({ text: h.s, evidence: "sourced" as const, source: h.p.url });
   const raw = {
-    app: display, website: new URL(first.url).host.replace(/^(www|developers?|docs)\./, ""), category: "Generated",
-    summary: `Built from ${pages.length} page(s) of ${display}'s own documentation by sentence extraction.`,
-    headline: !evidence ? "First pass only. Little OAuth detail found." : heavy ? "Heavy review signals found. Plan for a wait." : review.length ? "Self-serve, with a review step mentioned." : "Looks self-serve. No review step found.",
-    quick: { setup: "~20 min", wait: wait.slice(0, 14), review: reviewTag }, difficulty,
-    difficultyWhy: evidence ? "Rated by the written rubric from sentences found on the pages read. A first pass: confirm on the cited pages." : "Too little OAuth detail was found to rate with confidence. Defaulted to Medium: confirm on the cited pages.",
-    timeEstimate: { setup: "~20 min (estimate)", approval: timed[0] ? wait : "Not published", approvalEvidence: timed[0] ? "sourced" : "unverified" },
-    needsApproval: reviewTag !== "None", steps,
+    app: display, website: new URL(first.url).host.replace(/^(www|developers?|docs)\./, ""), category: "Quick scan",
+    summary: `A quick scan of ${pages.length} page(s) from ${display}'s own documentation. Sentences were extracted by keyword, not written by a model.`,
+    headline: heavy ? "Heavy review signals found. Plan for a wait." : review.length ? "A review step is mentioned in the docs." : "No review step found on the pages read.",
+    quick: { setup: "Unknown", wait: wait.slice(0, 14), review: reviewTag }, difficulty,
+    difficultyWhy: heavy ? "The pages mention a security assessment, invite-only access or a wait of weeks." : "Provisional: a quick scan cannot rate this with confidence, so it defaults to Medium. Confirm on the cited pages.",
+    timeEstimate: { setup: "Unknown", approval: timed[0] ? wait : "Not published", approvalEvidence: timed[0] ? "sourced" : "unverified" },
+    needsApproval: reviewTag === "Required" || reviewTag === "Optional", steps,
     requirements: [...create.slice(0, 1), ...redirect.slice(0, 1), ...scopes.slice(0, 1), ...review.slice(0, 2)].map(claim),
     blockers: review.slice(0, 2).map((r) => ({ title: "Review or verification", detail: r.s, whatToDo: "Read that page fully before you submit.", evidence: "sourced" as const, source: r.p.url })),
-    agentCan: ["Open the developer pages and pull out the relevant rules", "Draft the review text and redirect URI list"],
-    youMust: ["Sign in to the provider", "Create the app and submit any review yourself"],
+    agentCan: ["Open the cited pages and read the rules to you", "Pull the redirect URI and scope list out of the docs"],
+    youMust: ["Sign in to the provider", "Create the app, accept the terms and submit any review yourself"],
     ifBlocked: "Open the cited pages for the exact rules, then contact the provider's developer support.",
     uncertain: [
-      "Built without an AI model: sentences were extracted from pages by keyword, so it can miss or misread rules.",
-      ...(hasOAuth ? [] : ["No page mentioning OAuth was found among the pages opened."]),
+      "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+      ...(review.length ? [] : ["No review or verification step was found. That is not proof there is none."]),
       ...(timed[0] ? [] : ["No approval time was found on the pages read."]),
-      "Setup times are estimates. Nothing was tested on a real account.",
+      "Setup time is unknown. Nothing was tested on a real account.",
     ],
     sources: pages.map((p) => ({ title: p.title.slice(0, 90), url: p.url })),
   };

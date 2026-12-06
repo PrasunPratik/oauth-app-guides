@@ -72,6 +72,7 @@ export default function Library({ guides }: { guides: Card[] }) {
               <div className="flex min-w-0 items-center gap-2.5">
                 <Logo src={g.logo} name={g.app} size={36} />
                 <h3 className="truncate text-[15px] font-semibold leading-tight">{g.app.replace(/ \(.*\)/, "")}</h3>
+                {g.generated && <span title="Built live by a quick-scan agent. A first pass, not hand-checked." className="shrink-0 rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-500">Quick scan</span>}
               </div>
               <DifficultyBadge d={g.difficulty} />
             </div>

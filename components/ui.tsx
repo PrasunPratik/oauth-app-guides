@@ -44,6 +44,6 @@ export function WhoIcon({ who }: { who: "agent" | "you" | "either" }) {
   return <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${cls}`}><Icon className="h-3 w-3" />{label}</span>;
 }
 
-export function reviewColor(r: "None" | "Optional" | "Required") {
-  return r === "None" ? "text-emerald-600" : r === "Optional" ? "text-amber-600" : "text-red-600";
+export function reviewColor(r: "None" | "Optional" | "Required" | "Unknown") {
+  return r === "Unknown" ? "text-neutral-500" : r === "None" ? "text-emerald-600" : r === "Optional" ? "text-amber-600" : "text-red-600";
 }

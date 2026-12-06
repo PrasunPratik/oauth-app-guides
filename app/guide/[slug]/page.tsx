@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const g = await getGuide((await params).slug.toLowerCase());
   if (!g) return { title: "Guide not found" };
   const name = g.app.replace(/ \(.*\)/, "");
-  const title = `${name} OAuth app: ${D[g.difficulty].label}, ${g.quick.setup} setup, review ${g.quick.review.toLowerCase()}`;
+  const title = g.meta.origin === "generated" ? `${name}: OAuth app quick scan` : `${name} OAuth app: ${D[g.difficulty].label}, ${g.quick.setup} setup, review ${g.quick.review.toLowerCase()}`;
   return { title, description: g.headline, openGraph: { title, description: g.headline, type: "article" }, twitter: { card: "summary_large_image", title, description: g.headline } };
 }
 

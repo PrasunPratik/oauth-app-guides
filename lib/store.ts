@@ -61,6 +61,6 @@ export async function findGuide(q: string) {
   const n = norm(q);
   if (!n) return undefined;
   const all = [...libraryGuides(), ...(await generatedGuides())];
-  const full = (g: GuideT) => [g.slug, norm(g.app), norm(g.app.replace(/\s*\(.*\)/, "")), norm(g.website)];
+  const full = (g: GuideT) => g.meta.origin === "generated" ? [g.slug, norm(g.app)] : [g.slug, norm(g.app), norm(g.app.replace(/\s*\(.*\)/, "")), norm(g.website)];
   return all.find((g) => full(g).includes(n));
 }
