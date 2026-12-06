@@ -1,0 +1,202 @@
+{
+  "slug": "x",
+  "app": "X",
+  "website": "docs.x.com",
+  "logo": "/logos/x.svg",
+  "category": "Social",
+  "summary": "Sign in at the X Developer Console, accept the developer agreement, create an app and turn on OAuth 2.0 in its authentication settings. The docs describe no approval step, but API use is pay-per-usage, so you need credits.",
+  "headline": "Self-serve OAuth 2.0, but the API is pay-per-use.",
+  "quick": {
+    "setup": "~15 min",
+    "wait": "Not published",
+    "review": "None"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "No review gate is documented, but the docs describe pay-per-usage credits instead of a free tier, and the fetched pages don't say what a new account can do for free.",
+  "timeEstimate": {
+    "setup": "~15 minutes for a person (estimate)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Sign in to the Developer Console",
+      "detail": "Visit console.x.com and sign in with your X account.",
+      "who": "you",
+      "url": "https://console.x.com",
+      "source": "https://docs.x.com/x-api/getting-started/getting-access",
+      "verified": "sourced",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "caption": "Sign in with your X account"
+    },
+    {
+      "title": "Accept the developer agreement",
+      "detail": "Review and accept the Developer Agreement and Policy, then give basic information about how you'll use the API.",
+      "who": "you",
+      "source": "https://docs.x.com/x-api/getting-started/getting-access",
+      "verified": "sourced",
+      "activeTime": "~3 min",
+      "waitAfter": "Not published",
+      "caption": "Accept agreement, describe use"
+    },
+    {
+      "title": "Create an app",
+      "detail": "Provide a name, description and use case for the app. The console then generates API keys and tokens.",
+      "who": "you",
+      "source": "https://docs.x.com/x-api/getting-started/getting-access",
+      "verified": "sourced",
+      "activeTime": "~2 min",
+      "waitAfter": "Not published",
+      "caption": "Name, describe, create app"
+    },
+    {
+      "title": "Add credits if you need API calls",
+      "detail": "Pricing is pay-per-usage with credits bought in the Developer Console. The pages I fetched do not describe a free tier.",
+      "who": "you",
+      "url": "https://console.x.com",
+      "source": "https://docs.x.com/x-api/getting-started/pricing",
+      "verified": "sourced",
+      "activeTime": "~3 min",
+      "waitAfter": "Not published",
+      "caption": "Buy credits in the console"
+    },
+    {
+      "title": "Enable OAuth 2.0 and pick an app type",
+      "detail": "In App settings, authentication settings, enable OAuth 2.0. Web App and Automated App/bot are confidential clients (get a secret); Native and Single page App are public clients.",
+      "who": "you",
+      "source": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+      "verified": "sourced",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "caption": "Enable OAuth 2.0, choose type"
+    },
+    {
+      "title": "Add the callback URL",
+      "detail": "Add your callback URL in app settings. The redirect_uri you send must match one registered URL exactly.",
+      "who": "you",
+      "source": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+      "verified": "sourced",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "caption": "Register exact callback URL"
+    },
+    {
+      "title": "Copy client ID and secret",
+      "detail": "Client ID is in Keys and Tokens; confidential app types also get a Client Secret. Store the secret in a secret manager.",
+      "who": "you",
+      "source": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+      "verified": "sourced",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "caption": "Copy from Keys and Tokens"
+    },
+    {
+      "title": "Request only needed scopes",
+      "detail": "Pick scopes such as tweet.read or users.read, add offline.access for a refresh token, and use PKCE with a state value. Without offline.access the token lasts two hours.",
+      "who": "agent",
+      "source": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code",
+      "verified": "sourced",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "caption": "Choose scopes, use PKCE"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "An X account to sign in at console.x.com.",
+      "evidence": "sourced",
+      "source": "https://docs.x.com/x-api/getting-started/getting-access"
+    },
+    {
+      "text": "Acceptance of the Developer Agreement and Policy, plus a use-case description for you and the app.",
+      "evidence": "sourced",
+      "source": "https://docs.x.com/x-api/getting-started/getting-access"
+    },
+    {
+      "text": "A callback URL that exactly matches the redirect_uri you send.",
+      "evidence": "sourced",
+      "source": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code"
+    },
+    {
+      "text": "API v2 pricing is pay-per-usage with purchased credits; no contracts, subscriptions or minimum spend.",
+      "evidence": "sourced",
+      "source": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "text": "Pay-per-usage plans are capped at 3 million Post reads per monthly billing cycle; higher volume needs Enterprise.",
+      "evidence": "sourced",
+      "source": "https://docs.x.com/x-api/getting-started/pricing"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "No free tier described",
+      "detail": "The pricing and about pages I fetched describe only pay-per-usage credits. They do not say whether a new account can call the API without paying.",
+      "whatToDo": "Check the console for your account's current balance and limits before building.",
+      "evidence": "sourced",
+      "source": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "title": "Approval rules not published",
+      "detail": "The getting-access page mentions no approval or review step or wait.",
+      "whatToDo": "If the console shows a pending or denied state, contact X developer support.",
+      "evidence": "unverified"
+    },
+    {
+      "title": "OAuth 1.0a retiring",
+      "detail": "New apps support OAuth 2.0 only; OAuth 1.0a is scheduled for retirement on January 31, 2027.",
+      "whatToDo": "Build on OAuth 2.0 with PKCE.",
+      "evidence": "sourced",
+      "source": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code"
+    },
+    {
+      "title": "Volume beyond the cap",
+      "detail": "Over 3 million Post reads per cycle needs an Enterprise plan.",
+      "whatToDo": "Use the Enterprise interest form linked from the pricing page.",
+      "evidence": "sourced",
+      "source": "https://docs.x.com/x-api/getting-started/pricing"
+    }
+  ],
+  "agentCan": [
+    "Build the authorize URL with PKCE and state",
+    "Implement the token exchange and refresh once you have credentials"
+  ],
+  "youMust": [
+    "Sign in and accept the developer agreement",
+    "Buy credits if your usage needs them",
+    "Create the app and copy the client secret"
+  ],
+  "ifBlocked": "Contact X developer support through the developer community or console; the fetched docs name no review queue.",
+  "uncertain": [
+    "Access tiers and what the free tier allows: the fetched pages describe pay-per-usage only and mention no free tier, so I report none.",
+    "Approval time: Not published in the fetched docs.",
+    "Whether any manual review applies to new apps is not stated.",
+    "Exact console UI labels were not seen; setup time is an estimate."
+  ],
+  "sources": [
+    {
+      "title": "About the X API",
+      "url": "https://docs.x.com/x-api/getting-started/about-x-api"
+    },
+    {
+      "title": "Getting access",
+      "url": "https://docs.x.com/x-api/getting-started/getting-access"
+    },
+    {
+      "title": "Pricing",
+      "url": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "title": "OAuth 2.0 Authorization Code Flow",
+      "url": "https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code"
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T20:00:35.000Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07"
+  }
+}

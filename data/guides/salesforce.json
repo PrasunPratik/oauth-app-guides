@@ -1,0 +1,119 @@
+{
+  "slug": "salesforce",
+  "app": "Salesforce",
+  "website": "developer.salesforce.com",
+  "logo": "/logos/salesforce.svg",
+  "category": "CRM",
+  "summary": "Create an OAuth app in Salesforce. Current guidance from secondary sources is External Client Apps for new apps, as new Connected App creation is reportedly off by default since Spring '26. Official docs could not be fetched, so this guide is unverified.",
+  "headline": "Likely External Client App now; official docs not verified.",
+  "quick": {
+    "setup": "~20-30 min",
+    "wait": "Not published",
+    "review": "Optional"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Setup is a few admin screens, but it needs a Salesforce org with admin rights and package or review steps for distributing to other orgs are unverified.",
+  "timeEstimate": {
+    "setup": "~20-30 minutes (estimate)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Get an org and admin access",
+      "detail": "Sign in to a Salesforce org (a free Developer Edition org works for testing) with a user who can manage apps in Setup.",
+      "who": "you",
+      "verified": "unverified"
+    },
+    {
+      "title": "Open External Client App Manager",
+      "detail": "In Setup, search App Manager or External Client App Manager. Secondary sources say new Connected Apps are off by default since Spring '26, so use an External Client App.",
+      "who": "you",
+      "verified": "unverified"
+    },
+    {
+      "title": "Create the external client app",
+      "detail": "Enter app name, contact email and distribution state. Local distribution is for your own org; packaged distribution is for other orgs.",
+      "who": "you",
+      "verified": "unverified"
+    },
+    {
+      "title": "Enable OAuth and set the callback URL",
+      "detail": "Turn on OAuth settings, add your callback URL and pick the scopes you need, such as api and refresh_token.",
+      "who": "you",
+      "verified": "unverified"
+    },
+    {
+      "title": "Choose security options",
+      "detail": "Set flows such as authorization code with PKCE, and decide whether a client secret is required.",
+      "who": "you",
+      "verified": "unverified"
+    },
+    {
+      "title": "Copy the consumer key and secret",
+      "detail": "After saving, open the app's OAuth settings and copy the consumer key and secret into your secret manager.",
+      "who": "you",
+      "verified": "unverified"
+    },
+    {
+      "title": "Wait for activation, then test and distribute",
+      "detail": "Salesforce says a new app can take a short time to take effect; test the authorization flow. For other customer orgs, each org admin must install or approve the app. Any Salesforce review of packaged apps is not verified.",
+      "who": "either",
+      "verified": "unverified"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Salesforce org and a user with admin rights to manage apps.",
+      "evidence": "unverified"
+    },
+    {
+      "text": "A callback URL and the OAuth scopes you will request.",
+      "evidence": "unverified"
+    },
+    {
+      "text": "Secondary sources report Salesforce turned off new Connected App creation by default starting Spring '26 and recommends External Client Apps for new integrations.",
+      "evidence": "unverified"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Cannot create a Connected App",
+      "detail": "Secondary sources say new Connected App creation is disabled by default since Spring '26 and re-enabling requires Salesforce Support.",
+      "whatToDo": "Create an External Client App instead.",
+      "evidence": "unverified"
+    },
+    {
+      "title": "Customer org admin approval",
+      "detail": "Whether and how customer orgs must approve or install your app is not verified from official docs.",
+      "whatToDo": "Read the official External Client Apps docs before promising customers a setup path.",
+      "evidence": "unverified"
+    }
+  ],
+  "agentCan": [
+    "Draft the scope list and callback URL values",
+    "Test the token exchange with your credentials"
+  ],
+  "youMust": [
+    "Create the app in a Salesforce org you can administer",
+    "Store the consumer secret safely",
+    "Have customer org admins install or approve it if needed"
+  ],
+  "ifBlocked": "Open Salesforce Help or Support through your org if app creation is blocked.",
+  "uncertain": [
+    "Official Salesforce docs (developer.salesforce.com, help.salesforce.com) returned 403 or an empty page here, so no step is sourced.",
+    "Which type is current: only secondary web search results said External Client Apps are recommended and new Connected Apps are off by default since Spring '26. That is unverified; confirm in official docs.",
+    "Approval wait is Not published here; no official time was read.",
+    "Whether packaged distribution needs Salesforce review (security review) is not verified.",
+    "The exact Setup menu names and field labels are unverified.",
+    "Setup times for you are estimates. Nobody ran this flow."
+  ],
+  "sources": [],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T20:00:43.000Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07"
+  }
+}

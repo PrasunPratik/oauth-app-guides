@@ -1,0 +1,142 @@
+{
+  "slug": "zoom",
+  "app": "Zoom",
+  "website": "developers.zoom.us",
+  "logo": "/logos/zoom.svg",
+  "category": "Video",
+  "summary": "Create a General app in the Zoom App Marketplace to get OAuth credentials and test on your own account. Public or unlisted distribution goes through Zoom's multi-stage review, including a security review.",
+  "headline": "Easy to build; public release needs a security review.",
+  "quick": { "setup": "~30 min", "wait": "Not published", "review": "Required" },
+  "difficulty": "hard",
+  "difficultyWhy": "Public release needs verified domains, a technical design, minimal scopes and a multi-stage security review with no published timeline.",
+  "timeEstimate": {
+    "setup": "~30 minutes to build and test on your own account (estimate); several hours more to prepare a submission",
+    "approval": "Not published in the review docs; an undated Zoom blog post cites a response within 5 business days",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Sign in and start a General app",
+      "detail": "Sign in to the Zoom App Marketplace as the account owner, an admin, or someone with the Zoom for developers role. Go to Develop > Build an app, choose General app and click Create.",
+      "who": "you",
+      "caption": "Build an app > General app",
+      "activeTime": "~3 min",
+      "waitAfter": "Instant",
+      "url": "https://developers.zoom.us/docs/integrations/create/",
+      "source": "https://developers.zoom.us/docs/integrations/create/",
+      "verified": "sourced"
+    },
+    {
+      "title": "Name the app and pick management type",
+      "detail": "Choose admin-managed (account admins add it) or user-managed (each user authorizes their own data). Available in-client features depend on this choice.",
+      "who": "either",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.zoom.us/docs/integrations/create/",
+      "verified": "sourced"
+    },
+    {
+      "title": "Set the OAuth redirect URL and allow list",
+      "detail": "Enter the OAuth redirect URL and the allow list of approved redirect URLs. Copy the client ID and secret; use development credentials while building and production credentials when you publish.",
+      "who": "you",
+      "caption": "Redirect URL, allow list, credentials",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.zoom.us/docs/integrations/create/",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add scopes with a reason for each",
+      "detail": "On the Scopes page add only the scopes you need and explain why. Zoom's Security Review team may reject scopes it considers unnecessary.",
+      "who": "either",
+      "activeTime": "~10 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.zoom.us/docs/integrations/create/",
+      "verified": "sourced"
+    },
+    {
+      "title": "Test on your own account",
+      "detail": "On the Local Test page add the app to your account, preview the listing and generate an authorization URL to share with users on your account.",
+      "who": "you",
+      "activeTime": "~10 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.zoom.us/docs/integrations/create/",
+      "verified": "sourced"
+    },
+    {
+      "title": "Verify domains and complete the submission",
+      "detail": "Verify the domains for your privacy policy, terms, redirect, webhook and home URLs. Fill the Technical Design section, write release notes with a test plan, and add test credentials for each user role.",
+      "who": "you",
+      "activeTime": "~2-4 hours",
+      "waitAfter": "Instant",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review and answer notes",
+      "detail": "Accept the Marketplace Developer Agreement and submit. Respond to or acknowledge every review note before resubmitting; choose whether Zoom activates the app after approval.",
+      "who": "you",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "source": "https://developers.zoom.us/docs/distribute/app-review-process/",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    { "text": "Account owner, admin, or the Zoom for developers role is needed to create the app.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/integrations/create/" },
+    { "text": "An OAuth redirect URL and an OAuth allow list of redirect URLs are required.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/integrations/create/" },
+    { "text": "Domain verification covers privacy policy, terms of use, redirect, webhook, chat bot and home URLs, using a TXT record, HTML file, meta tag or a manual request to Zoom support.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/" },
+    { "text": "A completed Technical Design section, a test plan and test credentials per role are needed for submission.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/distribute/app-review-process/" },
+    { "text": "Public and unlisted apps are reviewed; private and beta apps are not. Beta apps cannot be published.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/distribute/app-review-process/" },
+    { "text": "Apps for users inside your own Zoom account skip the standard Marketplace review.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/" }
+  ],
+  "blockers": [
+    {
+      "title": "Unnecessary scopes",
+      "detail": "Zoom may reject scopes it sees as unnecessary, and unused or unclear scope descriptions are a stated reason for delay or rejection.",
+      "whatToDo": "Request least-privilege scopes and justify each one.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/distribute/app-review-process/"
+    },
+    {
+      "title": "Security review",
+      "detail": "Review includes technical design review, scope evaluation and OWASP Top 10 testing, with vulnerable-library checks.",
+      "whatToDo": "Run your own scan and fix findings before submitting.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/distribute/app-review-process/"
+    },
+    {
+      "title": "Incomplete metadata or branding issues",
+      "detail": "Incomplete metadata, technical design or branding violations lead to remediation and resubmission.",
+      "whatToDo": "Follow Zoom's branding guidelines and complete every required field first.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/distribute/app-review-process/"
+    }
+  ],
+  "agentCan": [
+    "Draft the technical design, test plan and release notes for your review",
+    "Check your scopes against what the app actually calls",
+    "Test the token exchange with your credentials"
+  ],
+  "youMust": [
+    "Sign in to the Zoom Marketplace and create the app",
+    "Verify domains and publish real privacy and terms pages",
+    "Accept the Developer Agreement and submit for review"
+  ],
+  "ifBlocked": "Read the review notes in the app status panel and the rejection report, fix every open item, then resubmit. Use Zoom support for manual domain approval.",
+  "uncertain": [
+    "Zoom's review docs publish no review duration. An undated developer blog post says the response time is within 5 business days and may be outdated; treat it as unconfirmed.",
+    "The 'Common reasons for app submission rejection' page was not read.",
+    "A support URL requirement was not stated on the pages read.",
+    "Setup times for you are estimates. Nobody ran this flow."
+  ],
+  "sources": [
+    { "title": "Create a General app", "url": "https://developers.zoom.us/docs/integrations/create/" },
+    { "title": "App review process", "url": "https://developers.zoom.us/docs/distribute/app-review-process/" },
+    { "title": "Submit apps for review", "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/" },
+    { "title": "How long does app review take (blog)", "url": "https://developers.zoom.us/blog/how-long-does-app-review-take/" }
+  ],
+  "meta": { "origin": "library", "generatedAt": "2026-12-06T20:01:17.000Z", "tested": false, "verifiedAt": "2026-12-07" }
+}

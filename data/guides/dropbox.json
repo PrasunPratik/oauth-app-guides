@@ -1,0 +1,171 @@
+{
+  "slug": "dropbox",
+  "app": "Dropbox",
+  "website": "docs.dropboxapi.com",
+  "logo": "/logos/dropbox.svg",
+  "category": "Storage",
+  "summary": "Create an app in the Dropbox Developer Console, pick permissions and get an app key and secret. Development apps work immediately for up to 500 users, but any app that links users needs production approval from Dropbox.",
+  "headline": "Self-serve to start. Production approval is needed to scale.",
+  "quick": { "setup": "~15 min", "wait": "Not published", "review": "Required" },
+  "difficulty": "medium",
+  "difficultyWhy": "Setup is self-serve, but production approval is required once 50 users link, and Dropbox publishes no review time.",
+  "timeEstimate": {
+    "setup": "~15 minutes for a person (estimate)",
+    "approval": "Not published",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Create the app in the Developer Console",
+      "detail": "Register a new app in the Dropbox Developer Console and choose its access level: App folder or Full Dropbox. Extensions require Full Dropbox.",
+      "who": "you",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "caption": "Create app, choose access level",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+      "verified": "sourced"
+    },
+    {
+      "title": "Select scopes",
+      "detail": "On the Permissions tab, tick only the scopes your API calls need. Each endpoint's docs list its required scope.",
+      "who": "you",
+      "activeTime": "~3 min",
+      "waitAfter": "Instant",
+      "caption": "Pick least-privilege scopes",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+      "verified": "sourced"
+    },
+    {
+      "title": "Register redirect URIs",
+      "detail": "Add every exact redirect URI under Redirect URIs in the OAuth 2 section of the Settings tab. Dropbox checks it against the authorization request.",
+      "who": "you",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "caption": "Add exact redirect URIs",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+      "verified": "sourced"
+    },
+    {
+      "title": "Copy app key and secret",
+      "detail": "The app key and secret are your client_id and client_secret. Store the secret server-side, or use PKCE if your app cannot keep one.",
+      "who": "you",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+      "verified": "sourced"
+    },
+    {
+      "title": "Implement and test the code flow",
+      "detail": "Send users to the authorization URL, exchange the code at /oauth2/token, and add token_access_type=offline if you need refresh tokens. In development status the app links only to your own account unless you add development users.",
+      "who": "either",
+      "activeTime": "~1-2 hours (estimate)",
+      "waitAfter": "Instant",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+      "verified": "sourced"
+    },
+    {
+      "title": "Prepare for production",
+      "detail": "Add an app icon on the Branding tab and write a description of how your app uses the API. Follow Dropbox's branding guidelines and don't imply Dropbox endorses your app.",
+      "who": "you",
+      "activeTime": "~30 min (estimate)",
+      "waitAfter": "Instant",
+      "caption": "Add icon and API-use description",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+      "verified": "sourced"
+    },
+    {
+      "title": "Apply for production",
+      "detail": "Click Apply for production on the Settings tab. Review normally waits until 50 users have linked, unless you request early review with evidence and an explanation.",
+      "who": "you",
+      "activeTime": "~5 min",
+      "waitAfter": "Not published",
+      "caption": "Apply for production",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Apps are created in the Developer Console, with an access level of App folder or Full Dropbox.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    },
+    {
+      "text": "New apps start in development status, linking only your own account plus up to 500 development users.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    },
+    {
+      "text": "Applying for production needs an app icon on the Branding tab and a description of how the app uses the API.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    },
+    {
+      "text": "Apps must follow the developer branding guidelines and terms, and reviewers check that requested permissions are no broader than the functionality needs.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    },
+    {
+      "text": "Redirect URIs must be registered exactly. In the code flow redirect_uri is optional in the request.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Linking freezes after 50 users",
+      "detail": "After the app links 50 users you have two weeks to get production approval, or linking new users freezes. Unlinking users does not unfreeze it.",
+      "whatToDo": "Apply for production before you reach 50 users, or request early review with evidence.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    },
+    {
+      "title": "Review is not reviewed early by default",
+      "detail": "Applications aren't reviewed until the app has linked at least 50 users, unless you qualify for early review.",
+      "whatToDo": "Use the Request early review field to explain why you need production status sooner.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    },
+    {
+      "title": "Branding or permission rejection",
+      "detail": "Apps that don't comply with the branding guidelines are rejected, and reviewers check for over-broad permissions.",
+      "whatToDo": "Request the narrowest scopes and follow the branding guide before applying.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    },
+    {
+      "title": "App name locks after approval",
+      "detail": "You can't change the app's name after production approval.",
+      "whatToDo": "Pick the final public name before applying.",
+      "evidence": "sourced",
+      "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    }
+  ],
+  "agentCan": [
+    "Draft the API-use description for the production application",
+    "Write and test the code-flow and token-refresh code with your credentials"
+  ],
+  "youMust": [
+    "Sign in and create the app in the Dropbox Developer Console",
+    "Upload the icon and submit the production application",
+    "Keep the app secret safe"
+  ],
+  "ifBlocked": "Request early review with evidence, or contact Dropbox developer support if production approval stalls.",
+  "uncertain": [
+    "Dropbox publishes no review duration, so the approval wait is Not published.",
+    "The Developer Console UI itself was not opened; step wording follows the docs.",
+    "The exact Developer Console URL was not fetched, so none is given.",
+    "Setup times for you are estimates."
+  ],
+  "sources": [
+    { "title": "Dropbox OAuth guide", "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth" },
+    { "title": "Dropbox developer guide (production approval)", "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide" }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T20:00:44.000Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07"
+  }
+}

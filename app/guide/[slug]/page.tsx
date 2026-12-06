@@ -6,7 +6,7 @@ import { ArrowLeft, BadgeCheck, AlertTriangle, ChevronDown, ExternalLink } from 
 import { getGuide } from "@/lib/store";
 import Logo from "@/components/Logo";
 import CopyLink from "@/components/CopyLink";
-import StepList from "@/components/StepList";
+import StepPlayer from "@/components/StepPlayer";
 import { D, DifficultyBadge, EvidenceTag, WhoIcon, reviewColor } from "@/components/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -28,7 +28,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const d = D[g.difficulty];
 
   return (
-    <main className="mx-auto w-full min-w-0 max-w-3xl px-6 py-8">
+    <main className="mx-auto w-full min-w-0 max-w-5xl px-6 py-8">
       <div className="mb-5 flex items-center justify-between"><Link href="/" className="no-print inline-flex items-center gap-1.5 text-sm text-neutral-500 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link><CopyLink /></div>
 
       <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
@@ -53,7 +53,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {count("either") > 0 && <span className="rounded-full bg-neutral-100 px-3 py-1 font-medium text-neutral-700">Either {count("either")}</span>}
         <span className="text-neutral-500">Measured = automated click-through. Person time = typical.</span>
       </div>
-      <StepList steps={g.steps} />
+      <StepPlayer steps={g.steps} />
 
       {g.variants && g.variants.length > 0 && (
         <section className="mt-10">

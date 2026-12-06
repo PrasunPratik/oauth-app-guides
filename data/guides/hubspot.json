@@ -1,0 +1,148 @@
+{
+  "slug": "hubspot",
+  "app": "HubSpot",
+  "website": "developers.hubspot.com",
+  "logo": "/logos/hubspot.svg",
+  "category": "CRM",
+  "summary": "Create an OAuth app as a project on HubSpot's developer platform with the CLI. You can install it on accounts right away; a Marketplace listing is a separate review by HubSpot's Ecosystem Quality team.",
+  "headline": "CLI setup is quick. Marketplace review is a separate gate.",
+  "quick": { "setup": "~30 min", "wait": "Not published", "review": "Optional" },
+  "difficulty": "medium",
+  "difficultyWhy": "Building and installing is self-serve, but a public listing needs a verified domain, 3 active installs, and Super Admin submission; review time is not published.",
+  "timeEstimate": {
+    "setup": "~30 minutes for a person (estimate)",
+    "approval": "Not published for listing review; certification requests get a response within 10 business days",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Install the CLI and authenticate",
+      "detail": "Install HubSpot CLI v7.6.0 or later and run hs account auth to connect your account. A configurable test account is optional but recommended.",
+      "who": "you",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app project",
+      "detail": "Run hs project create, pick App, choose the Marketplace distribution option and OAuth as the auth type. Legacy public apps can no longer be created, so use this flow.",
+      "who": "either",
+      "caption": "Choose Marketplace and OAuth",
+      "activeTime": "~3 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "verified": "sourced"
+    },
+    {
+      "title": "Set redirect URLs and scopes",
+      "detail": "In app-hsmeta.json keep auth type OAuth, add your redirect URLs and list the scopes you need. Production redirects must use https and a domain, not an IP.",
+      "who": "either",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "verified": "sourced"
+    },
+    {
+      "title": "Upload and copy client credentials",
+      "detail": "Run hs project upload, then hs project open. Open your app's Auth tab and copy the Client ID and Client secret into your OAuth server.",
+      "who": "you",
+      "caption": "Copy ID and secret from Auth tab",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "verified": "sourced"
+    },
+    {
+      "title": "Install and test the OAuth flow",
+      "detail": "Add a test install from the Distribution tab and click Connect app. Until the app is listed, installers see a 'not reviewed or approved by HubSpot' banner; installing users must be Super Admin or have Marketplace Access.",
+      "who": "you",
+      "activeTime": "~10 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth",
+      "verified": "sourced"
+    },
+    {
+      "title": "Verify your company domain",
+      "detail": "Without a verified domain the install screen shows an unverified warning, and certification requires a verified domain. Domain verification itself is done in HubSpot by a person.",
+      "who": "you",
+      "activeTime": "~10 min",
+      "waitAfter": "Not documented",
+      "source": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit the Marketplace listing",
+      "detail": "A Super Admin goes to Development > App Listings > Create listing, completes the seven tabs, runs validation and clicks Submit for review. Add real support email, pricing and docs.",
+      "who": "you",
+      "activeTime": "~1-2 hours",
+      "waitAfter": "Not published",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    { "text": "HubSpot CLI v7.6.0 or later, authenticated to your account.", "evidence": "sourced", "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app" },
+    { "text": "Apps for multiple accounts or the Marketplace must use OAuth. Production redirect URLs must be https on a domain (http only for localhost).", "evidence": "sourced", "source": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth" },
+    { "text": "Installing users must be a Super Admin or have HubSpot Marketplace Access permissions.", "evidence": "sourced", "source": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth" },
+    { "text": "Only a Super Admin can update and submit an app listing.", "evidence": "sourced", "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app" },
+    { "text": "Listing needs an 800x800 icon, app name, company name, tagline and a support email.", "evidence": "sourced", "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app" },
+    { "text": "Listing requires at least 3 active installs. Certification needs 60 active, unique installs, a demo video, a security questionnaire and a verified domain.", "evidence": "sourced", "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements" },
+    { "text": "A developer account is needed to build apps.", "evidence": "unverified" }
+  ],
+  "blockers": [
+    {
+      "title": "Unreviewed-app banner",
+      "detail": "Until the app is listed and approved, the install screen shows a 'not reviewed or approved by HubSpot' banner, even with a verified domain.",
+      "whatToDo": "Warn pilot customers, or get listed.",
+      "evidence": "sourced",
+      "source": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview"
+    },
+    {
+      "title": "Install thresholds",
+      "detail": "The app needs at least 3 active installs to stay listed, and 60 active unaffiliated installs for certification; test accounts don't count.",
+      "whatToDo": "Line up real customer installs before applying for certification.",
+      "evidence": "sourced",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements"
+    },
+    {
+      "title": "Certification security rules",
+      "detail": "Certification requires the OAuth authorization code flow with no copy-paste tokens, no unused scopes, the Uninstall App API, and a 95%+ success rate. A failed review can be re-applied for only after six months.",
+      "whatToDo": "Trim scopes, implement uninstall handling and record the demo video first.",
+      "evidence": "sourced",
+      "source": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements"
+    }
+  ],
+  "agentCan": [
+    "Scaffold the project and edit app-hsmeta.json",
+    "Draft listing copy and setup docs for your review",
+    "Test the code-for-token exchange with your credentials"
+  ],
+  "youMust": [
+    "Sign in to HubSpot and authenticate the CLI",
+    "Verify your company domain",
+    "Publish real privacy, terms and support pages",
+    "Submit the listing as a Super Admin"
+  ],
+  "ifBlocked": "Contact your HubSpot Technology Partner Manager about eligibility and re-applying.",
+  "uncertain": [
+    "HubSpot does not publish a review time for a Marketplace listing submission, so none is given here.",
+    "Certification responses are stated as within 10 business days; the full feedback loop is stated as no more than 60 days after feedback.",
+    "Whether a developer account is required was not stated on the pages read.",
+    "The docs describe the 60-install rule both as active in the past 30 days and as a six-month window.",
+    "The Testing info tab and some listing fields were not described on the page.",
+    "Domain verification steps were not read; the step is based on the banner behaviour only.",
+    "Setup times for you are estimates. Nobody ran this flow."
+  ],
+  "sources": [
+    { "title": "Create a new app using the CLI", "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app" },
+    { "title": "Working with OAuth (legacy)", "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/working-with-oauth" },
+    { "title": "Legacy public apps", "url": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview" },
+    { "title": "Listing your app", "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/listing-your-app" },
+    { "title": "Certification requirements", "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements" }
+  ],
+  "meta": { "origin": "library", "generatedAt": "2026-12-06T20:01:17.000Z", "tested": false, "verifiedAt": "2026-12-07" }
+}

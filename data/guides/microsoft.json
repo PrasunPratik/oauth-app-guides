@@ -1,0 +1,215 @@
+{
+  "slug": "microsoft",
+  "app": "Microsoft",
+  "website": "learn.microsoft.com",
+  "logo": "/logos/microsoft.svg",
+  "category": "Productivity / Identity",
+  "summary": "Register an app in Microsoft Entra ID for Microsoft Graph and Outlook sign-in. Registration is self-serve. Publisher verification and tenant admin consent are what gate multi-tenant use.",
+  "headline": "Self-serve to register. Verification and admin consent gate real use.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "Not published",
+    "review": "Optional"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is quick, but a multi-tenant app needs a verified Cloud Partner Program account, a matching domain and admin consent to avoid warnings and blocks.",
+  "timeEstimate": {
+    "setup": "~15-30 minutes for registration (estimate); more if you also verify the publisher",
+    "approval": "Not published for Cloud Partner Program account verification. Docs say developers who already meet the requirements can be verified in minutes.",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Sign in to the Entra admin center",
+      "detail": "Sign in at entra.microsoft.com as at least an Application Developer. If you have several tenants, switch to the one that will own the app. An app can't be moved between tenants later.",
+      "who": "you",
+      "caption": "Sign in as Application Developer",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "url": "https://entra.microsoft.com",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app registration",
+      "detail": "Go to Entra ID > App registrations > New registration, enter a name and pick Supported account types. Pick a multitenant option if customers from other organizations will sign in.",
+      "who": "you",
+      "caption": "New registration, pick account types",
+      "activeTime": "~3 min",
+      "waitAfter": "Instant",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+      "verified": "sourced"
+    },
+    {
+      "title": "Record the client ID",
+      "detail": "The Overview page shows the Application (client) ID. Copy it for your app code.",
+      "who": "either",
+      "caption": "Copy Application (client) ID",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add redirect URI, secret and Graph permissions",
+      "detail": "Add your redirect URI and a client secret or certificate, then add Microsoft Graph delegated permissions such as the ones your Outlook scenario needs. Keep the least privilege you can.",
+      "who": "you",
+      "caption": "Redirect URI, secret, Graph scopes",
+      "activeTime": "~10 min",
+      "waitAfter": "Instant",
+      "verified": "unverified"
+    },
+    {
+      "title": "Set a publisher domain",
+      "detail": "In Branding & properties, set the publisher domain. It can't be an *.onmicrosoft.com domain if you want to be publisher verified, and it must match the domain on your Cloud Partner Program account email or a DNS-verified custom domain in the tenant.",
+      "who": "you",
+      "caption": "Set publisher domain",
+      "activeTime": "~5 min",
+      "waitAfter": "Depends on DNS",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+      "verified": "sourced"
+    },
+    {
+      "title": "Verify your publisher",
+      "detail": "A user who is Application Administrator or Cloud Application Administrator in Entra, and CPP Partner Admin or Account Admin in Partner Center, signs in with MFA, selects Add Partner ID to verify publisher, enters the Partner One ID of the partner global account and selects Verify and save.",
+      "who": "you",
+      "caption": "Add Partner ID, Verify and save",
+      "activeTime": "~5 min",
+      "waitAfter": "A few minutes",
+      "url": "https://aka.ms/PublisherVerificationPreview",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified",
+      "verified": "sourced"
+    },
+    {
+      "title": "Get admin consent",
+      "detail": "Application permissions and many high-privilege delegated permissions need an admin. An admin can grant consent on the app's API permissions page, or a customer admin can approve through the admin consent flow. Users in the customer tenant who can't consent are told to ask an admin.",
+      "who": "either",
+      "caption": "Admin grants consent",
+      "activeTime": "~5 min",
+      "waitAfter": "Depends on customer admin",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Registering needs an Azure account with an active subscription and at least the Application Developer role.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+    },
+    {
+      "text": "Publisher verification needs a verified Microsoft AI Cloud Partner Program account that is the partner global account. A location Partner One ID isn't supported.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "text": "The app must be registered with a Microsoft Entra work or school account, not a Microsoft account, and the tenant must be associated with the partner global account.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "text": "The app needs a publisher domain that isn't *.onmicrosoft.com, matching the CPP verification email domain or a DNS-verified custom domain.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "text": "The verifying user needs Application Administrator or Cloud Application Administrator in Entra, CPP Partner Admin or Account Admin in Partner Center, and must sign in with MFA.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "text": "Publisher verification is free and needs no license.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "text": "Publisher verification isn't supported in Azure AD B2C tenants or national clouds.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Unverified publisher warning",
+      "detail": "If risk-based step-up consent is enabled, users can't consent to most multitenant apps registered after November 8, 2020 that aren't publisher verified and ask for more than basic sign-in and profile read.",
+      "whatToDo": "Complete publisher verification before onboarding customers from other tenants.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "title": "Admin consent required",
+      "detail": "Application permissions and many high-privilege delegated permissions can only be consented to by an administrator. Non-admin users are told to ask their admin.",
+      "whatToDo": "Ask for the least permissions you need and tell customer admins who must approve. Admin consent workflow, if enabled in their tenant, lets users request approval.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/application-consent-experience"
+    },
+    {
+      "title": "No Cloud Partner Program account",
+      "detail": "Publisher verification depends on a verified CPP partner global account and matching domain. The docs publish no time for CPP account verification.",
+      "whatToDo": "Start CPP enrollment and domain checks early.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "title": "Registered with a personal Microsoft account",
+      "detail": "Apps registered with a Microsoft account can't be publisher verified.",
+      "whatToDo": "Register the app from a work or school Entra account.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "title": "New app hidden from My Apps",
+      "detail": "New app registrations are hidden to users by default.",
+      "whatToDo": "Set Visible to users to Yes under Enterprise apps > Properties when ready.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+    }
+  ],
+  "agentCan": [
+    "Draft the permission list and least-privilege justification",
+    "Check the publisher domain and DNS records you provide",
+    "Write the admin consent link and instructions for customer admins"
+  ],
+  "youMust": [
+    "Sign in to Entra with the right role and create the registration",
+    "Hold or enroll a verified Cloud Partner Program account and complete MFA verification",
+    "Have a customer admin grant consent where required"
+  ],
+  "ifBlocked": "If verification fails, check the Partner One ID is the partner global account, the tenant is associated with it, and the domains match. Microsoft publishes a publisher verification troubleshooting page.",
+  "uncertain": [
+    "Approval wait: the docs publish no time for CPP account verification, so quick.wait is Not published. They say developers who already meet the requirements can be verified in minutes.",
+    "The redirect URI, client secret and Graph permission step is not from a page fetched in this run, so it is unverified.",
+    "Which Graph permissions your Outlook scenario needs depends on your app; not researched.",
+    "Microsoft 365 App Certification and Publisher Attestation are separate and were not researched in detail.",
+    "Setup times for you are estimates. Nobody ran this flow."
+  ],
+  "sources": [
+    {
+      "title": "Register an app in Microsoft Entra ID",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+    },
+    {
+      "title": "Publisher verification overview",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+    },
+    {
+      "title": "Mark an app as publisher verified",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified"
+    },
+    {
+      "title": "Consent experience for applications",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/application-consent-experience"
+    },
+    {
+      "title": "Permissions and consent overview",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T20:00:43.000Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07"
+  }
+}

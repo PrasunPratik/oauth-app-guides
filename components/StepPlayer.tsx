@@ -1,0 +1,113 @@
+"use client";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Bot, Clock, ExternalLink, Hourglass } from "lucide-react";
+import { WhoIcon } from "@/components/ui";
+import type { GuideT } from "@/lib/schema";
+
+type Step = GuideT["steps"][number];
+const instant = (w?: string) => !w || /^(instant|-|none)$/i.test(w.trim());
+
+export default function StepPlayer({ steps }: { steps: Step[] }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const n = parseInt(location.hash.replace("#step-", ""), 10);
+    if (n >= 1 && n <= steps.length) setI(n - 1);
+  }, [steps.length]);
+  const go = (n: number) => {
+    const k = Math.max(0, Math.min(steps.length - 1, n));
+    setI(k);
+    history.replaceState(null, "", `#step-${k + 1}`);
+  };
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      if (e.key === "ArrowRight") go(i + 1);
+      if (e.key === "ArrowLeft") go(i - 1);
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  });
+  const s = steps[i];
+  const totalWait = steps.filter((x) => !instant(x.waitAfter)).length;
+
+  return (
+    <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+      {/* Step rail */}
+      <nav aria-label="Steps" className="lg:sticky lg:top-6 lg:self-start">
+        <ol className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
+          {steps.map((x, k) => {
+            const on = k === i;
+            return (
+              <li key={k} className="shrink-0 lg:shrink">
+                <button onClick={() => go(k)} aria-current={on ? "step" : undefined}
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition ${on ? "bg-neutral-950 text-white shadow-sm" : "text-neutral-600 hover:bg-neutral-100"}`}>
+                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-semibold ${on ? "bg-white text-black" : k < i ? "bg-primary/10 text-primary" : "bg-neutral-100 text-neutral-500"}`}>{k + 1}</span>
+                  <span className="hidden min-w-0 flex-1 truncate lg:block">{x.caption || x.title}</span>
+                  {x.verified === "tested" && <span title="Tested on a real account" className={`hidden h-1.5 w-1.5 shrink-0 rounded-full lg:block ${on ? "bg-emerald-400" : "bg-emerald-500"}`} />}
+                  {!instant(x.waitAfter) && <Hourglass className={`hidden h-3 w-3 shrink-0 lg:block ${on ? "text-amber-300" : "text-amber-500"}`} />}
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-3 hidden px-2.5 text-xs text-neutral-400 lg:block">{steps.length} steps{totalWait ? ` · ${totalWait} with a wait` : ""} · use ← → keys</p>
+      </nav>
+
+      {/* Active step */}
+      <article className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Step {i + 1} of {steps.length}</span>
+          <WhoIcon who={s.who} />
+          {s.agentTime && <Chip tone="measured" title="Measured: how long the click-through took when automated"><Bot className="h-3 w-3" />Measured {s.agentTime}</Chip>}
+          {s.activeTime && <Chip title="Typical time for a person"><Clock className="h-3 w-3" />{s.activeTime}</Chip>}
+        </div>
+        <h3 className="mt-2 text-xl font-semibold leading-tight tracking-tight">{s.caption || s.title}</h3>
+        <p className="mt-2 max-w-prose break-words text-sm leading-relaxed text-neutral-600">{s.detail}</p>
+        {s.url && (
+          <a href={s.url} target="_blank" rel="noreferrer" className="no-print mt-3 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-white hover:bg-primary/90">
+            Open this page<ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        )}
+
+        {s.image && (
+          <figure className="mt-4 overflow-hidden rounded-xl border border-border bg-neutral-50">
+            <div className="flex items-center gap-1.5 border-b border-border bg-white px-3 py-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /><span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /><span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
+            </div>
+            <div className="overflow-x-auto">
+              <div className="relative min-w-[560px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img key={s.image} src={s.image} alt={`${s.caption || s.title}: screenshot with the click target highlighted`} className="block w-full" />
+                {s.hotspot && (
+                  <span className="hotspot absolute rounded-md border-2 border-primary bg-primary/10" aria-hidden
+                    style={{ left: `${s.hotspot.x}%`, top: `${s.hotspot.y}%`, width: `${s.hotspot.w}%`, height: `${s.hotspot.h}%` }}>
+                    <span className="absolute -top-7 left-0 whitespace-nowrap rounded-md bg-primary px-2 py-1 text-xs font-semibold text-white">{s.hotspotLabel || "Click here"}</span>
+                  </span>
+                )}
+              </div>
+            </div>
+          </figure>
+        )}
+
+        {!instant(s.waitAfter) && (
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm font-medium text-amber-800">
+            <Hourglass className="h-4 w-4" />Then wait: {s.waitAfter}
+          </div>
+        )}
+
+        <div className="no-print mt-5 flex items-center justify-between border-t border-border pt-4">
+          <button onClick={() => go(i - 1)} disabled={i === 0} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3.5 py-2 text-sm font-medium hover:bg-neutral-50 disabled:opacity-30">
+            <ArrowLeft className="h-4 w-4" />Back
+          </button>
+          <button onClick={() => go(i + 1)} disabled={i === steps.length - 1} className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-950 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-30">
+            Next step<ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </article>
+    </div>
+  );
+}
+
+const Chip = ({ children, tone, title }: { children: React.ReactNode; tone?: "measured"; title?: string }) => (
+  <span title={title} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ${tone === "measured" ? "bg-emerald-100 text-emerald-800" : "bg-neutral-100 text-neutral-700"}`}>{children}</span>
+);

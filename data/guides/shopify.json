@@ -1,0 +1,175 @@
+{
+  "slug": "shopify",
+  "app": "Shopify",
+  "website": "shopify.dev",
+  "logo": "/logos/shopify.svg",
+  "category": "Commerce",
+  "summary": "Build a public Shopify app that installs through OAuth, then submit it to the Shopify App Store review team. Development works on dev stores right away, but listing needs passing checks, a listing and a review with no published timeline.",
+  "headline": "Self-serve to build. App Store review has no published time.",
+  "quick": { "setup": "Days to weeks", "wait": "Not published", "review": "Required" },
+  "difficulty": "hard",
+  "difficultyWhy": "Many mandatory requirements (billing, webhooks, listing, screencast), submission limits for new apps, and no published review time.",
+  "timeEstimate": {
+    "setup": "Days to weeks, mostly building and preparing the listing (estimate)",
+    "approval": "Not published",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Get client credentials",
+      "detail": "Create the app in Shopify's dashboard and note its client ID and client secret. The docs describe the Dev Dashboard; how the Partner dashboard maps to it was not in the fetched pages.",
+      "who": "you",
+      "activeTime": "~10 min (estimate)",
+      "waitAfter": "Instant",
+      "source": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Set redirect URLs and scopes",
+      "detail": "Add your redirect URI to Allowed redirection URL(s) on an app version (or the [auth] section of shopify.app.toml). It must match exactly, and request only the scopes you need.",
+      "who": "you",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "source": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Implement the OAuth code grant",
+      "detail": "Redirect the merchant with client_id, scope, redirect_uri and a random state. Validate state, the HMAC and the shop domain, then exchange the code for an expiring offline token.",
+      "who": "either",
+      "activeTime": "~hours (estimate)",
+      "waitAfter": "Instant",
+      "source": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Install and test on a development store",
+      "detail": "Install via the Dev Dashboard Install app button or Shopify CLI and confirm the OAuth grant screen appears. Test billing on a dev store, using the Billing API test flag if you use manual pricing.",
+      "who": "you",
+      "activeTime": "~1-2 hours (estimate)",
+      "waitAfter": "Instant",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review",
+      "verified": "sourced"
+    },
+    {
+      "title": "Finish configuration and listing",
+      "detail": "Run the automated checks, subscribe to compliance webhooks, add a 1200 x 1200 icon and emergency developer contact, and create an App Store listing. Request protected customer data access or opt out.",
+      "who": "you",
+      "activeTime": "~hours to days (estimate)",
+      "waitAfter": "Instant",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+      "verified": "sourced"
+    },
+    {
+      "title": "Prepare reviewer materials",
+      "detail": "Write setup instructions, record a screencast of setup and functionality, and provide valid test credentials for third-party integrations. Allow noreply@shopify.com so review emails arrive.",
+      "who": "you",
+      "activeTime": "~1-2 hours (estimate)",
+      "waitAfter": "Instant",
+      "source": "https://shopify.dev/docs/apps/launch/app-requirements-checklist",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for App Store review",
+      "detail": "Submit from the Shopify review page once the checks pass. Fix any issues the reviewers raise and resubmit.",
+      "who": "you",
+      "activeTime": "~10 min",
+      "waitAfter": "Not published",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "OAuth needs a client ID and secret, an exactly matching redirect URI and the access scopes your app uses.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant"
+    },
+    {
+      "text": "To submit: pass the automated checks, subscribe to compliance webhooks, add a 1200 x 1200 icon, an emergency developer contact, and at least one App Store listing.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review"
+    },
+    {
+      "text": "Only one new app may be in review at a time, and each already-published app must have 10 or more paid installs.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review"
+    },
+    {
+      "text": "All charges must go through Shopify's billing system, and the app must authorize with OAuth before other steps, including on reinstall.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-requirements-checklist"
+    },
+    {
+      "text": "A privacy policy, help documentation, a setup screencast and test credentials are expected for review.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-requirements-checklist"
+    },
+    {
+      "text": "The app must not reduce Lighthouse performance scores by more than 10 points.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-requirements-checklist"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Submission limited status",
+      "detail": "The Partner Dashboard shows this if another new app is in review or a published app has under 10 paid installs. Dev stores and free trials don't count, and install counts update daily.",
+      "whatToDo": "Wait for the other review to finish or grow paid installs before submitting.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review"
+    },
+    {
+      "title": "Common rejection reasons",
+      "detail": "No redirect to the OAuth screen, fatal error after install, failed reinstall, wrong billing, broken UI, or missing test instructions and credentials.",
+      "whatToDo": "Test the install, reinstall and billing flows on a dev store and supply full reviewer materials.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review"
+    },
+    {
+      "title": "Cooldown periods",
+      "detail": "Shopify may pause submissions if you don't address reviewer issues after two or more exchanges, resubmit repeatedly with more issues, or ignore review emails.",
+      "whatToDo": "Respond to every review email and fix all raised issues before resubmitting.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review"
+    },
+    {
+      "title": "Incomplete app",
+      "detail": "The review team only reviews production-ready apps. Incomplete apps or errors that block feature review are not approved.",
+      "whatToDo": "Finish the app and fix errors before you submit.",
+      "evidence": "sourced",
+      "source": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review"
+    }
+  ],
+  "agentCan": [
+    "Implement and test the OAuth code grant, HMAC and state validation",
+    "Draft listing copy, setup instructions and a privacy policy to review",
+    "Run Shopify CLI checks against a dev store you set up"
+  ],
+  "youMust": [
+    "Create the app in your own Shopify account or organization",
+    "Create dev stores and record the screencast",
+    "Publish the privacy policy and submit the app for review",
+    "Reply to Shopify review emails"
+  ],
+  "ifBlocked": "Fix the issues named in the review email and resubmit; contact Shopify developer support if submission stays blocked.",
+  "uncertain": [
+    "Shopify publishes no review duration, so the approval wait is Not published.",
+    "The fetched docs describe the Dev Dashboard; exactly how the Partner dashboard creates apps was not in them.",
+    "Whether Shopify CLI-managed installation changes the OAuth steps for your app was not confirmed beyond the review page note.",
+    "Setup time is an estimate."
+  ],
+  "sources": [
+    { "title": "Authorization code grant", "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant" },
+    { "title": "Submit your app for review", "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review" },
+    { "title": "Pass app review", "url": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review" },
+    { "title": "App requirements checklist", "url": "https://shopify.dev/docs/apps/launch/app-requirements-checklist" }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T20:00:44.000Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07"
+  }
+}

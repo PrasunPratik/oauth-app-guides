@@ -32,7 +32,7 @@ export default function Library({ guides }: { guides: Card[] }) {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((g) => (
           <Link key={g.slug} href={`/guide/${g.slug}`}
-            className={`group flex flex-col rounded-xl border border-border border-l-2 ${D[g.difficulty].border} bg-card p-3.5 transition hover:border-neutral-400 hover:shadow-md`}>
+            className={`group flex flex-col rounded-xl border border-border bg-card p-3.5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_30px_-12px_rgba(0,56,216,0.25)]`}>
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2.5">
                 <Logo src={g.logo} name={g.app} size={32} />

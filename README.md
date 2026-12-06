@@ -11,7 +11,7 @@ npm run dev                  # http://localhost:3000
 No other keys: web research uses Anthropic's server-side web search tool.
 
 ## What it does
-- **Library** (`data/guides/*.json`): 11 guides across Easy / Medium / Hard: GitHub, Notion (easy); Slack, Google Drive, Calendar, Contacts, Sheets, YouTube (medium); LinkedIn, Gmail, Google overview (hard). Google is split per app because the review tier depends on the scopes (Gmail and Drive full access are restricted, Calendar, Contacts and YouTube are sensitive).
+- **Library** (`data/guides/*.json`): 19 guides across Easy / Medium / Hard, including GitHub, Notion, Discord (easy); Slack, HubSpot, Dropbox, Microsoft, X, Salesforce and five Google apps (medium); LinkedIn, Gmail, Shopify, Zoom (hard). The 8 added last (HubSpot, Zoom, Salesforce, Microsoft, Dropbox, Shopify, X, Discord) are doc-sourced only: nothing in them is Tested, and Salesforce is entirely Unverified because its docs could not be fetched. Google is split per app because the review tier depends on the scopes (Gmail and Drive full access are restricted, Calendar, Contacts and YouTube are sensitive).
 - **Live generation** (`POST /api/generate`, streamed): agent searches, reads sources, emits a guide in a fixed schema (`lib/schema.ts`). Saved and shareable at `/guide/<slug>`.
 - **Guide format**: difficulty, setup time, approval wait, steps (each marked agent / you), requirements, blockers with what to do, agent-vs-you handoff, what to do if blocked, uncertainties, sources.
 
@@ -27,7 +27,7 @@ No other keys: web research uses Anthropic's server-side web search tool.
 - **Live generation is built but was not exercised here**: it needs `ANTHROPIC_API_KEY`, which was not available. Without a key the UI says generation is unavailable and points to the ready guides.
 - The agent does not create provider accounts or apps; it researches and plans only.
 - Generated guides are written to local disk (`.data/generated`). On Vercel that is ephemeral `/tmp`; use a database or KV for real persistence.
-- 11 guides, not 100: the brief asks for a few varied apps plus the live flow.
+- 19 guides, not 100: the brief asks for a few varied apps plus the live flow.
 - Google's pages do not state a scope tier for Sheets or Docs; the guide says so rather than guessing.
 
 ## Agent bridge

@@ -12,11 +12,11 @@ export default async function Home() {
   return (
     <main>
       <section className="grid-bg border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-16 text-center">
+        <div className="mx-auto max-w-6xl px-6 py-14 text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">OAuth setup guides</p>
-          <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-6xl">How hard is it to ship an OAuth app for…</h1>
+          <h1 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-6xl">How hard is it to ship an <span className="bg-gradient-to-r from-[#0038d8] to-[#5b8cff] bg-clip-text text-transparent">OAuth app</span> for…</h1>
           <p className="mt-4 text-neutral-500">Setup time, approval wait and blockers for any app, at a glance.</p>
-          <div className="mt-8 flex justify-center"><GenerateBox examples={cards.filter((c) => !c.generated).map((c) => ({ slug: c.slug, app: c.app.replace(/ \(.*\)/, ""), logo: c.logo }))} /></div>
+          <div className="mt-8 flex justify-center"><GenerateBox examples={["github","gmail","slack","hubspot","zoom","notion","shopify"].flatMap((k) => cards.filter((c) => c.slug === k)).map((c) => ({ slug: c.slug, app: c.app.replace(/ \(.*\)/, ""), logo: c.logo }))} /></div>
         </div>
       </section>
       <section id="library" className="mx-auto max-w-6xl px-6 py-12">

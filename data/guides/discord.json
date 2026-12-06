@@ -1,0 +1,191 @@
+{
+  "slug": "discord",
+  "app": "Discord",
+  "website": "docs.discord.com",
+  "logo": "/logos/discord.svg",
+  "category": "Social",
+  "summary": "Create an application in the Discord Developer Portal, register a redirect URI and use its client ID and secret. Basic OAuth2 is self-serve; some scopes need Discord approval, and apps in 100+ servers must be verified.",
+  "headline": "Self-serve for basic OAuth2; verification at 100+ servers.",
+  "quick": {
+    "setup": "~10 min",
+    "wait": "Not published",
+    "review": "Optional"
+  },
+  "difficulty": "easy",
+  "difficultyWhy": "Basic OAuth2 needs only an app, a redirect URI and the credentials; review applies only to restricted scopes, privileged intents or growing past 100 servers.",
+  "timeEstimate": {
+    "setup": "~10 minutes for a person (estimate)",
+    "approval": "None for basic scopes; review time for verification or restricted scopes is not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Create an application",
+      "detail": "Open the developer portal's Create App page, enter a name and press Create. You land on the General Information page.",
+      "who": "you",
+      "url": "https://discord.com/developers/applications",
+      "source": "https://docs.discord.com/developers/quick-start/getting-started",
+      "verified": "sourced",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "caption": "Create App, enter name"
+    },
+    {
+      "title": "Find the client ID and secret",
+      "detail": "You need client_id and client_secret. The docs don't describe where the portal shows them; they are normally on the OAuth2 page.",
+      "who": "you",
+      "source": "https://docs.discord.com/developers/topics/oauth2",
+      "verified": "unverified",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "caption": "Copy client ID and secret"
+    },
+    {
+      "title": "Register redirect URIs",
+      "detail": "redirect_uri must be a URL you registered when creating your application. Add each one in the portal.",
+      "who": "you",
+      "source": "https://docs.discord.com/developers/topics/oauth2",
+      "verified": "sourced",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "caption": "Register your redirect URI"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "Request only scopes you need as a space-separated scope value. Some scopes need Discord approval, and partner-only ones can't be self-served.",
+      "who": "agent",
+      "source": "https://docs.discord.com/developers/topics/oauth2",
+      "verified": "sourced",
+      "activeTime": "~3 min",
+      "waitAfter": "Instant",
+      "caption": "Pick scopes, avoid restricted"
+    },
+    {
+      "title": "Build the authorize URL and exchange the code",
+      "detail": "Send users to the authorization URL with client_id, scope and redirect_uri, then exchange the code at the token endpoint using the secret (Basic auth or form body).",
+      "who": "agent",
+      "source": "https://docs.discord.com/developers/topics/oauth2",
+      "verified": "sourced",
+      "activeTime": "~10 min",
+      "waitAfter": "Instant",
+      "caption": "Authorize, then token exchange"
+    },
+    {
+      "title": "Make the bot public if others must add it",
+      "detail": "If the Public Bot setting is unchecked, only you can add the bot to guilds.",
+      "who": "you",
+      "source": "https://docs.discord.com/developers/topics/oauth2",
+      "verified": "sourced",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "caption": "Enable Public Bot"
+    },
+    {
+      "title": "Request verification and intents at scale",
+      "detail": "Verification is required for apps in 100+ guilds, and verified apps must also be approved for privileged intents. Apps with fewer than 10,000 users can enable intents in the portal; above that, submit a review request.",
+      "who": "you",
+      "source": "https://docs.discord.com/developers/events/gateway",
+      "verified": "sourced",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "caption": "Apply when nearing 100 servers"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A Discord account and a developer application (name only to create).",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/quick-start/getting-started"
+    },
+    {
+      "text": "A registered redirect URI that matches redirect_uri in the authorization request.",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/topics/oauth2"
+    },
+    {
+      "text": "Apps in 100+ guilds require verification.",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/events/gateway"
+    },
+    {
+      "text": "Verified apps must be approved for privileged intents; apps over 10,000 unique users need review and are asked to reapply annually.",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/events/gateway"
+    },
+    {
+      "text": "Team applications are limited to the identify and applications.commands.update scopes.",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/topics/oauth2"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Restricted scopes",
+      "detail": "Some scopes require approval from Discord; requesting them unapproved may cause errors. Partner-only scopes include rpc, voice, dm_channels.read and identify.premium.",
+      "whatToDo": "Stick to open scopes, or speak to your Discord account representative for partner scopes.",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/topics/oauth2"
+    },
+    {
+      "title": "Verification at 100 servers",
+      "detail": "Apps in 100+ guilds must be verified, and growth that looks unusual can block it (a VERIFICATION_PENDING_GUILD_LIMIT flag exists).",
+      "whatToDo": "Start verification before reaching 100 servers. The process steps are not in the pages I could fetch.",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/resources/application"
+    },
+    {
+      "title": "Privileged intents",
+      "detail": "Presence, guild members and message content intents need approval once the app is verified or is in 100+ servers.",
+      "whatToDo": "Submit a review request describing your use.",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/events/gateway"
+    },
+    {
+      "title": "Social SDK scope",
+      "detail": "relationships.read requires submitting for access through the Social SDK getting-started page.",
+      "whatToDo": "Apply through that page.",
+      "evidence": "sourced",
+      "source": "https://docs.discord.com/developers/topics/oauth2"
+    }
+  ],
+  "agentCan": [
+    "Build authorize URLs and the token exchange",
+    "Check which requested scopes need approval"
+  ],
+  "youMust": [
+    "Create the application and copy the client secret",
+    "Register redirect URIs",
+    "Complete verification and intent review yourself"
+  ],
+  "ifBlocked": "Contact Discord developer support, or your Discord account representative for partner-only scopes.",
+  "uncertain": [
+    "Verification steps, requirements and wait: the Discord support article returned 403, so I could not read it. Approval time is Not published in the pages I fetched.",
+    "Where the portal shows client ID/secret and the redirect field is not in the fetched docs; marked unverified.",
+    "Setup times are estimates."
+  ],
+  "sources": [
+    {
+      "title": "OAuth2",
+      "url": "https://docs.discord.com/developers/topics/oauth2"
+    },
+    {
+      "title": "Getting started: create an app",
+      "url": "https://docs.discord.com/developers/quick-start/getting-started"
+    },
+    {
+      "title": "Gateway (privileged intents)",
+      "url": "https://docs.discord.com/developers/events/gateway"
+    },
+    {
+      "title": "Application resource",
+      "url": "https://docs.discord.com/developers/resources/application"
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T20:00:35.000Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07"
+  }
+}
