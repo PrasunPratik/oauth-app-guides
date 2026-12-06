@@ -53,6 +53,18 @@ export const Guide = z.object({
       source: z.string().optional(),
     }),
   ),
+  variants: z
+    .array(
+      z.object({
+        name: z.string(),
+        tier: z.enum(["open", "sensitive", "restricted", "unknown"]),
+        scopes: z.string(),
+        note: z.string(),
+        evidence: Evidence,
+        source: z.string().optional(),
+      }),
+    )
+    .optional(),
   agentCan: z.array(z.string()),
   youMust: z.array(z.string()),
   ifBlocked: z.string(),

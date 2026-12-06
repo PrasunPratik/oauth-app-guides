@@ -55,6 +55,30 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </div>
       <StepList steps={g.steps} />
 
+      {g.variants && g.variants.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">Which {g.app} app?</h2>
+          <p className="mb-3 text-sm text-neutral-600">The setup above is the same. The review you face depends on the scopes each product needs.</p>
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            {g.variants.map((v, i) => {
+              const t = { open: ["No review", "bg-emerald-50 text-emerald-700 ring-emerald-200"], sensitive: ["Review", "bg-amber-50 text-amber-700 ring-amber-200"], restricted: ["Review + security audit", "bg-red-50 text-red-700 ring-red-200"], unknown: ["Check in console", "bg-neutral-100 text-neutral-600 ring-neutral-200"] }[v.tier];
+              return (
+                <div key={i} className="flex flex-col gap-1 border-b border-border p-4 last:border-b-0 sm:flex-row sm:items-start sm:gap-4">
+                  <p className="w-32 shrink-0 font-semibold">{v.name}</p>
+                  <div className="min-w-0 flex-1">
+                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${t[1]}`}>{t[0]}</span>
+                    <p className="mt-1.5 break-words text-sm text-neutral-600">{v.note}</p>
+                    <p className="mt-1 break-all text-xs text-neutral-400">{v.scopes}</p>
+                  </div>
+                  <EvidenceTag e={v.evidence} source={v.source} />
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+
       {g.blockers.length > 0 && (
         <>
           <h2 className="mb-3 mt-10 text-sm font-semibold uppercase tracking-wide text-muted">Watch out</h2>

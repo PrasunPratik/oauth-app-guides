@@ -3,7 +3,7 @@
   "app": "Google (Gmail, Drive, Calendar)",
   "website": "console.cloud.google.com",
   "category": "Productivity",
-  "summary": "Easy to start in Testing mode, but production use with sensitive or restricted scopes needs verification, and restricted scopes need a third-party security assessment.",
+  "summary": "One Cloud console setup covers all Google apps. Gmail and Drive scopes are restricted (verification plus security assessment), Calendar, Contacts and YouTube are sensitive (verification), and some are open.",
   "difficulty": "hard",
   "difficultyWhy": "Scope tier decides everything: basic scopes are quick; Gmail and Drive restricted scopes bring a security assessment.",
   "timeEstimate": {
@@ -238,11 +238,67 @@
     "verifiedAt": "2026-12-07",
     "testNote": "Tested on a real Google Cloud account on Dec 7, 2026, up to the Create client form. Nothing was created."
   },
-  "headline": "Quick to start, slow to ship: sensitive scopes need review.",
+  "headline": "Same setup for every Google app. The review depends on the scopes.",
   "quick": {
     "setup": "~1 hr",
     "wait": "Days-weeks",
     "review": "Required"
   },
-  "logo": "/logos/google.svg"
+  "logo": "/logos/google.svg",
+  "variants": [
+    {
+      "name": "Gmail",
+      "tier": "restricted",
+      "scopes": "gmail.readonly, gmail.modify, gmail.compose, mail.google.com",
+      "note": "Reading, modifying or composing mail is a restricted scope: verification, plus a yearly security assessment if data goes through your server.",
+      "evidence": "sourced",
+      "source": "https://support.google.com/cloud/answer/13464325"
+    },
+    {
+      "name": "Drive",
+      "tier": "restricted",
+      "scopes": "drive, drive.readonly, drive.metadata",
+      "note": "Full or read-only Drive access is restricted. drive.file (only files your app creates or the user opens) is not on the restricted list.",
+      "evidence": "sourced",
+      "source": "https://support.google.com/cloud/answer/13464325"
+    },
+    {
+      "name": "Calendar",
+      "tier": "sensitive",
+      "scopes": "calendar, calendar.events",
+      "note": "Google names reading Calendar events as a sensitive-scope example: verification, no security audit.",
+      "evidence": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "name": "Contacts",
+      "tier": "sensitive",
+      "scopes": "contacts, contacts.readonly",
+      "note": "Google names storing a new contact as a sensitive-scope example.",
+      "evidence": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "name": "YouTube",
+      "tier": "sensitive",
+      "scopes": "youtube, youtube.upload",
+      "note": "Google names deleting a YouTube video as a sensitive-scope example.",
+      "evidence": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "name": "Sheets / Docs",
+      "tier": "unknown",
+      "scopes": "spreadsheets, documents",
+      "note": "Google's pages did not state a tier. Add the scope in Data Access and the console labels it for you.",
+      "evidence": "unverified"
+    },
+    {
+      "name": "Sign in only",
+      "tier": "open",
+      "scopes": "openid, email, profile",
+      "note": "Basic sign-in scopes. Google's pages we read did not state a tier, so confirm in the console.",
+      "evidence": "unverified"
+    }
+  ]
 }
