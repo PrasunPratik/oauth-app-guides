@@ -100,9 +100,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </p>
       )}
 
-      <section className="mt-8 grid gap-3 sm:grid-cols-2">
+      <section className={`mt-8 grid gap-3 ${g.ifBlocked ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         <div className="rounded-xl border border-violet-200 bg-violet-50/50 p-4"><p className="text-sm font-semibold text-violet-800">An agent can</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.agentCan.slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
         <div className="rounded-xl border border-border bg-neutral-50 p-4"><p className="text-sm font-semibold">You must</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.youMust.slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
+        {g.ifBlocked && <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><p className="text-sm font-semibold text-amber-800">If you get blocked</p><p className="mt-2 text-sm text-neutral-700">{g.ifBlocked}</p></div>}
       </section>
 
       <div className="mt-8 space-y-3">
@@ -111,7 +112,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <Block title="Requirements">
               {g.requirements.map((r, i) => <li key={i} className="flex items-start justify-between gap-4"><span>{r.text}</span><EvidenceTag e={r.evidence} source={r.source} /></li>)}
             </Block>
-            {g.ifBlocked && <Block title="If you get blocked"><li>{g.ifBlocked}</li></Block>}
             <Block title="Worth checking">{g.uncertain.map((u, i) => <li key={i}>{u}</li>)}</Block>
             <Block title="Sources">{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2">{s.title}<ExternalLink className="h-3 w-3" /></a></li>)}</Block>
           </div>
