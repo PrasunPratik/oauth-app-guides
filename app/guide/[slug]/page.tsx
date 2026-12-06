@@ -31,15 +31,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
     <main className="mx-auto w-full min-w-0 max-w-3xl px-6 py-8">
       <div className="mb-5 flex items-center justify-between"><Link href="/" className="no-print inline-flex items-center gap-1.5 text-sm text-neutral-500 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link><CopyLink /></div>
 
-      <section className={`rounded-3xl ${d.soft} p-6 ring-1 sm:p-8 ${d.ring}`}>
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center gap-3">
-          <Logo src={g.logo} name={g.app} size={52} />
-          <h1 className="font-display text-4xl font-semibold tracking-tight">{g.app.replace(/ \(.*\)/, "")}</h1>
+          <Logo src={g.logo} name={g.app} size={44} />
+          <h1 className="font-display text-3xl font-semibold tracking-tight">{g.app.replace(/ \(.*\)/, "")}</h1>
           <DifficultyBadge d={g.difficulty} big />
           {testedN > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200"><BadgeCheck className="h-4 w-4" />{testedN === g.steps.length ? "All steps tested" : `${testedN} of ${g.steps.length} steps tested`}</span>}
         </div>
-        <p className="mt-3 text-xl font-medium leading-snug">{g.headline}</p>
-        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <p className="mt-3 text-base leading-snug text-neutral-700">{g.headline}</p>
+        <div className="mt-5 grid grid-cols-3 gap-2">
           <Big k="Setup" v={g.quick.setup} />
           <Big k="Wait" v={g.quick.wait} />
           <Big k="Review" v={g.quick.review} cls={reviewColor(g.quick.review)} />
@@ -112,9 +112,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 }
 
 const Big = ({ k, v, cls = "" }: { k: string; v: string; cls?: string }) => (
-  <div className="min-w-0 rounded-2xl bg-white/80 p-4">
+  <div className="min-w-0 rounded-xl bg-neutral-50 px-3.5 py-3">
     <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">{k}</p>
-    <p className={`mt-1 break-words text-2xl font-semibold tracking-tight sm:text-3xl ${cls}`}>{v}</p>
+    <p className={`mt-0.5 break-words text-base font-semibold sm:text-lg ${cls}`}>{v}</p>
   </div>
 );
 const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (

@@ -29,7 +29,7 @@ export default function StepList({ steps }: { steps: Step[] }) {
             )}
 
             {s.image && (
-              <figure className="mt-3 overflow-hidden rounded-xl border border-border bg-neutral-50 shadow-sm">
+              <figure className="mt-3 max-w-[560px] overflow-hidden rounded-xl border border-border bg-neutral-50 shadow-sm">
                 <div className="flex items-center gap-1.5 border-b border-border bg-white px-3 py-2">
                   <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /><span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /><span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
                 </div>

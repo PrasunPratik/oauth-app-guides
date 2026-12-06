@@ -213,11 +213,10 @@
   ],
   "blockers": [
     {
-      "title": "Restricted scope assessment",
-      "detail": "Broad Gmail and Drive scopes are restricted; server-side handling triggers a third-party security assessment, with reassessment yearly.",
-      "whatToDo": "Request only the scopes you need. Google's guidance: if an app only occasionally sends email, don't request the full-access Gmail scope. Plan the assessment early if you need restricted scopes.",
-      "evidence": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+      "title": "Scope tier not stated",
+      "detail": "Sensitive scopes need a verified domain, a privacy policy on that domain and a demo video.",
+      "whatToDo": "Add the scope in Data Access: the console labels it. If it shows sensitive or restricted, plan for verification.",
+      "evidence": "unverified"
     },
     {
       "title": "Testing-mode token limits",

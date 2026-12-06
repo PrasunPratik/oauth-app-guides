@@ -214,11 +214,11 @@
   ],
   "blockers": [
     {
-      "title": "Restricted scope assessment",
-      "detail": "Broad Gmail and Drive scopes are restricted; server-side handling triggers a third-party security assessment, with reassessment yearly.",
-      "whatToDo": "Request only the scopes you need. Google's guidance: if an app only occasionally sends email, don't request the full-access Gmail scope. Plan the assessment early if you need restricted scopes.",
+      "title": "Restricted Drive scopes",
+      "detail": "drive and drive.readonly are restricted.",
+      "whatToDo": "Use drive.file where you can. Full or read-only access needs verification and a security assessment if data passes through your server.",
       "evidence": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+      "source": "https://support.google.com/cloud/answer/13464325"
     },
     {
       "title": "Testing-mode token limits",
