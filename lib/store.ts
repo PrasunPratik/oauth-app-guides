@@ -59,14 +59,8 @@ const norm = (v: string) =>
 /** Match "github", "github.com", "Google Workspace", "slack.com/apps" to a ready guide. */
 export async function findGuide(q: string) {
   const n = norm(q);
-  const first = norm(q.split(/\s+/)[0] || "");
   if (!n) return undefined;
   const all = [...libraryGuides(), ...(await generatedGuides())];
-  const full = (g: GuideT) => [g.slug, norm(g.app), norm(g.website)];
-  const loose = (g: GuideT) => [norm(g.app.split(/[\s(]/)[0])];
-  return (
-    all.find((g) => full(g).includes(n)) ||
-    all.find((g) => full(g).includes(first) && first === n) ||
-    all.find((g) => loose(g).includes(n) || loose(g).includes(first))
-  );
+  const full = (g: GuideT) => [g.slug, norm(g.app), norm(g.app.replace(/\s*\(.*\)/, "")), norm(g.website)];
+  return all.find((g) => full(g).includes(n));
 }

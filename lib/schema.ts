@@ -84,6 +84,7 @@ export const Guide = z.object({
         read: z.array(z.object({ title: z.string(), url: z.string() })),
         downgraded: z.number(),
         fetchedPages: z.number(),
+        searchOnly: z.boolean().optional(),
       })
       .optional(), // what the research agent actually did (generated guides)
   }),

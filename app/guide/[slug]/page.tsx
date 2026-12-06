@@ -41,7 +41,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           {testedN > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200"><BadgeCheck className="h-4 w-4" />{testedN === g.steps.length ? "All steps tested" : `${testedN} of ${g.steps.length} steps tested`}</span>}
         </div>
         <p className="mt-3 text-base leading-snug text-neutral-700">{g.headline}</p>
-        <div className="mt-5 grid grid-cols-3 gap-2">
+        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Big k="Setup" v={g.quick.setup} />
           <Big k="Wait" v={g.quick.wait} />
           <Big k="Review" v={g.quick.review} cls={reviewColor(g.quick.review)} />
@@ -154,9 +154,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 }
 
 const Big = ({ k, v, cls = "" }: { k: string; v: string; cls?: string }) => (
-  <div className="min-w-0 rounded-xl bg-neutral-50 px-3.5 py-3">
+  <div className="flex min-w-0 items-baseline justify-between gap-3 rounded-xl bg-neutral-50 px-3.5 py-3 sm:block">
     <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">{k}</p>
-    <p className={`mt-0.5 break-words text-base font-semibold sm:text-lg ${cls}`}>{v}</p>
+    <p className={`sm:mt-0.5 text-right text-base font-semibold sm:text-left sm:text-lg ${cls}`}>{v}</p>
   </div>
 );
 const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (

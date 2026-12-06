@@ -18,6 +18,10 @@ export default function GenerateBox({ examples = [] }: { examples?: { slug: stri
     setBusy(true); setErr(""); setLog([]);
     try {
       const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: q }) });
+      if (!res.ok && !res.headers.get("content-type")?.includes("ndjson")) {
+        const j = await res.json().catch(() => null);
+        setErr(j?.message || "Something went wrong. Try again."); setBusy(false); return;
+      }
       const reader = res.body!.getReader();
       const dec = new TextDecoder();
       let buf = "";
@@ -33,7 +37,8 @@ export default function GenerateBox({ examples = [] }: { examples?: { slug: stri
           setLog((p) => [...p, ev]);
         }
       }
-    } catch { setErr("Network error. Try again."); }
+    } catch { setErr("Network error. Try again."); setBusy(false); return; }
+    setErr("The connection ended before the guide was ready. Try again; if it keeps happening, pick a ready guide.");
     setBusy(false);
   }
 
@@ -69,7 +74,7 @@ export default function GenerateBox({ examples = [] }: { examples?: { slug: stri
                 <span className="truncate">{l.type === "search" ? `Searching: ${l.message}` : l.type === "fetch" ? `Opening: ${l.message}` : l.type === "source" ? `Read: ${l.message}` : l.message}</span>
               </li>
             ))}
-            {busy && <li className="text-neutral-500">This takes about a minute.</li>}
+            {busy && <li className="text-neutral-500">Usually takes one to a few minutes.</li>}
           </ul>
         </div>
       )}

@@ -267,7 +267,7 @@
     "generatedAt": "2026-12-06T18:26:58.503Z",
     "tested": false,
     "verifiedAt": "2026-12-07",
-    "testNote": "Console steps tested on a real Google account on Dec 7, 2026, up to the Create client form. Nothing was created."
+    "testNote": "The Google Cloud console steps are shared by every Google app and were tested once on a real account (Dec 7, 2026), up to the Create client form. Enabling this API and adding its scopes are sourced from Google's docs, not tested. Nothing was created."
   },
   "headline": "Contacts scopes are sensitive. Verification, no security audit.",
   "quick": {
