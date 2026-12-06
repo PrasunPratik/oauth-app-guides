@@ -57,6 +57,9 @@ No other keys: web research uses Anthropic's server-side web search tool.
 - 18 guides, not 100: the brief asks for a few varied apps plus the live flow.
 - Google's pages do not state a scope tier for Sheets or Docs; the guide says so rather than guessing.
 
+## Illustrative mockups
+Steps that have no real screenshot show a grey wireframe of where the action happens, with the click target outlined and an **"Illustrative mockup, not a real screenshot"** badge. They contain no invented provider text, data or branding, and they do not change a step's evidence tag: only steps with a real screenshot from a real run are Tested.
+
 ## Simulated agent run (prototype)
 Each guide page has **Watch an agent attempt this setup**. It replays that guide's own steps as an agent run: the agent does the steps marked Agent, then pauses at each step marked You and waits for you to continue, and it stops before the final submit. It is **a simulation, labelled as such on the page**: nothing is executed, no provider account is touched, and nothing is created. Real execution is not built; it shows where the handoff would happen.
 

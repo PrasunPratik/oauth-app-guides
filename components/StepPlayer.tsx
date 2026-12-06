@@ -3,12 +3,13 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Bot, Clock, ExternalLink, Hourglass } from "lucide-react";
 import { EvidenceTag, WhoIcon } from "@/components/ui";
 import type { GuideT } from "@/lib/schema";
+import MockShot from "@/components/MockShot";
 
 type Step = GuideT["steps"][number];
 const instant = (w?: string) => !w || /^(instant|-|none)$/i.test(w.trim());
 
 export type Note = { title: string; text: string };
-export default function StepPlayer({ steps, notes = {} }: { steps: Step[]; notes?: Record<number, Note[]> }) {
+export default function StepPlayer({ steps, notes = {}, app = "the provider" }: { steps: Step[]; notes?: Record<number, Note[]>; app?: string }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     const read = () => {
@@ -80,6 +81,7 @@ export default function StepPlayer({ steps, notes = {} }: { steps: Step[]; notes
           </a>
         )}
 
+        {!s.image && <MockShot step={s} app={app} />}
         {s.image && (
           <figure className="mt-4 overflow-hidden rounded-xl border border-border bg-neutral-50">
             <div className="flex items-center gap-1.5 border-b border-border bg-white px-3 py-2">

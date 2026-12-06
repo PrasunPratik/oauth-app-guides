@@ -64,7 +64,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <span className="rounded-full bg-neutral-900 px-3 py-1 font-medium text-white">You do {count("you")}</span>
         {count("either") > 0 && <span className="rounded-full bg-neutral-100 px-3 py-1 font-medium text-neutral-700">Either {count("either")}</span>}
       </div>
-      <StepPlayer steps={g.steps} notes={notes} />
+      <StepPlayer steps={g.steps} notes={notes} app={name} />
 
       {g.variants && g.variants.length > 0 && (
         <section className="mt-10">
