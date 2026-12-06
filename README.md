@@ -6,13 +6,13 @@ Look up an app, get an honest guide to registering its OAuth app and getting it 
 
 ## For reviewers: where to look
 1. **Open a guide** (e.g. `/guide/google-drive`): one step at a time, real screenshots with the click target highlighted, measured click-through time, wait after each step, who does it (agent or you), and a "How this guide was made" panel.
-2. **Type an unfamiliar app** in the box on the home page. The agent searches and opens the provider's pages, then writes the guide. Claims whose cited page was not opened (or, in search-only mode, not returned by search) are downgraded to Unverified in code. **Needs `ANTHROPIC_API_KEY`; the pipeline is covered by an offline test but has not yet been run against the real API.** Limits: 6 runs per IP per hour, one at a time.
+2. **Type an unfamiliar app** in the box on the home page. The agent searches and opens the provider's pages, then writes the guide. Claims whose cited page was not opened (or, in search-only mode, not returned by search) are downgraded to Unverified in code. It works with no key: a quick-scan agent searches, opens the provider's own developer pages and keeps only sentences that match, tagging them Sourced. It is a first pass, not an AI-written guide, and each generated guide says so. With `ANTHROPIC_API_KEY` set it uses a Claude research agent instead (covered by an offline test, **not yet run against the real API**). Limits: 6 runs per IP per hour, one at a time.
 3. **Read `/verification`** ("How we tested"): what was run on real accounts, what was only sourced, what could not be verified, and the difficulty rubric.
 
 ## How agents were used
 - **Real-browser walkthroughs** (`verification/`): an agent drove a real logged-in Chrome through GitHub, Notion, Slack, Google and LinkedIn, timed each click, took screenshots and stopped before the final submit. What it found corrected the docs in several places (see `VERIFICATION.md`).
 - **Research agents** read official developer docs in parallel to write the 7 doc-sourced guides. They were instructed to cite only pages they fetched and never to mark anything Tested.
-- **The live generator** (`lib/generate.ts`): search + page-fetch agent, then code that enforces the evidence rules. `npm run test:generate` tests that pipeline offline with a stubbed client (no key needed).
+- **The live generator**: without a key, `lib/extractive.ts` (search, open pages, extract matching sentences, no model). With a key, `lib/generate.ts` (Claude search + page-fetch agent). Both go through the same evidence rules. `npm run test:generate` tests that pipeline offline with a stubbed client (no key needed).
 - **A tester agent** tried to break the UI and the JSON/MCP bridge over four rounds; its findings were fixed or listed below.
 - **Agent bridge:** other agents can read the same guides as JSON or over MCP, including which steps an agent can do and which need a human.
 
@@ -50,7 +50,7 @@ No other keys: web research uses Anthropic's server-side web search tool.
 ## Limitations (read these)
 - **Evidence differs per step.** Steps tagged Tested were run on a real logged-in account with a screenshot and a measured click-through time: GitHub steps 1-4, Notion 1-4, Slack 1-3, Google console steps, LinkedIn 1-2. Every flow was stopped before its final submit button, so **no app was created and no client secret or approval step was observed**. Those steps are Sourced (a provider doc was read) or Unverified. Details and doc corrections are in `VERIFICATION.md`.
 - Setup times for people are estimates. Only the automated click-through times are measured.
-- **Live generation is built but was not exercised here**: it needs `ANTHROPIC_API_KEY`, which was not available. Without a key the UI says generation is unavailable and points to the ready guides.
+- **Live generation:** the keyless quick-scan path is tested on real apps (Asana, Xero, Calendly, Stripe) and is deliberately shallow: it can miss or misread rules and says so on the page. The Claude-powered path needs `ANTHROPIC_API_KEY` and has only been tested offline with a stubbed client.
 - The agent does not create provider accounts or apps; it researches and plans only.
 - Generated guides are stored in **Vercel Blob** when `BLOB_READ_WRITE_TOKEN` is set (durable, so share links keep working). Without it they go to local disk (`.data/generated`), which is ephemeral on Vercel.
 - 18 guides, not 100: the brief asks for a few varied apps plus the live flow.

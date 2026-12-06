@@ -115,7 +115,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {g.meta.trace ? (
           <>
             <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-              A research agent built this live: <b>{g.meta.trace.searches.length}</b> searches, <b>{g.meta.trace.read.length}</b> pages read{g.meta.trace.fetchedPages ? <> (<b>{g.meta.trace.fetchedPages}</b> opened in full)</> : null}.
+              {g.meta.model === "keyless extractor" ? "A quick-scan agent built this live without an AI model: it searched, opened the provider's own pages and kept only sentences that matched OAuth keywords. It can miss or misread rules, so treat it as a first pass: " : "A research agent built this live: "}<b>{g.meta.trace.searches.length}</b> searches, <b>{g.meta.trace.read.length}</b> pages read{g.meta.trace.fetchedPages ? <> (<b>{g.meta.trace.fetchedPages}</b> opened in full)</> : null}.
               {g.meta.trace.downgraded > 0 && <> {g.meta.trace.downgraded} claim(s) were downgraded to Unverified because their source was not actually retrieved.</>} Nothing here was tested on a real account.
             </p>
             <details className="mt-3 text-sm">

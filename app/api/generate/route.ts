@@ -1,4 +1,5 @@
 import { generateGuide, friendlyError } from "@/lib/generate";
+import { extractGuide } from "@/lib/extractive";
 import { findGuide, saveGenerated } from "@/lib/store";
 
 export const maxDuration = 300;
@@ -36,10 +37,6 @@ export async function POST(req: Request) {
       try {
         const existing = await findGuide(q);
         if (existing) { emit({ type: "done", slug: existing.slug, cached: true }); return; }
-        if (!process.env.ANTHROPIC_API_KEY) {
-          console.error("ANTHROPIC_API_KEY is not set");
-          throw new Error("Live guide generation is unavailable right now. Pick one of the ready guides below.");
-        }
         const key = q.toLowerCase();
         const running = inflight.get(key);
         if (running) { emit({ type: "status", message: "Someone just asked for this app. Joining that run…" }); emit({ type: "done", slug: await running }); return; }
@@ -47,7 +44,7 @@ export async function POST(req: Request) {
         if (limited(ip)) throw new Error("You have reached the hourly limit for live generation. Pick one of the ready guides.");
         busyIps.add(ip);
         const job = (async () => {
-          const guide = await generateGuide(q, emit);
+          const guide = process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_API_KEY.includes("yourrealkey") ? await generateGuide(q, emit) : await extractGuide(q, emit);
           await saveGenerated(guide);
           return guide.slug;
         })();
