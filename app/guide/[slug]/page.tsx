@@ -96,6 +96,15 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       )}
 
       <section className="mt-10">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Who does what</h2>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-violet-200 bg-violet-50/50 p-4"><p className="text-sm font-semibold text-violet-800">An agent can</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.agentCan.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
+          <div className="rounded-xl border border-border bg-neutral-50 p-4"><p className="text-sm font-semibold">You must</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.youMust.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
+          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><p className="text-sm font-semibold text-amber-800">If you get blocked</p><p className="mt-2 text-sm text-neutral-700">{g.ifBlocked}</p></div>
+        </div>
+      </section>
+
+      <section className="mt-10">
         <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">Ready to paste</h2>
         <p className="mb-3 text-sm text-neutral-600">Drafts so you do not start from a blank form. Edit before you use them.</p>
         <div className="grid gap-3 sm:grid-cols-2">
@@ -141,9 +150,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <Block title="Requirements">
             {g.requirements.map((r, i) => <li key={i} className="flex items-start justify-between gap-4"><span>{r.text}</span><EvidenceTag e={r.evidence} source={r.source} /></li>)}
           </Block>
-          <Block title="Agent can">{g.agentCan.map((x, i) => <li key={i}>{x}</li>)}</Block>
-          <Block title="You must">{g.youMust.map((x, i) => <li key={i}>{x}</li>)}</Block>
-          <Block title="If blocked"><li>{g.ifBlocked}</li></Block>
           <Block title="Worth checking">{g.uncertain.map((u, i) => <li key={i}>{u}</li>)}</Block>
           <Block title="Sources">{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2">{s.title}<ExternalLink className="h-3 w-3" /></a></li>)}</Block>
           {g.meta.testNote && <p className="text-xs text-muted">{g.meta.testNote}</p>}
