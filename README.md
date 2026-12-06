@@ -58,7 +58,7 @@ No other keys: web research uses Anthropic's server-side web search tool.
 - Google's pages do not state a scope tier for Sheets or Docs; the guide says so rather than guessing.
 
 ## Assistant
-The **Assistant** button (bottom right of every page) does tasks inside this app from a plain-language request: open a guide or a step ("open step 3 of Google Drive"), compare apps, filter by difficulty, review or Composio status ("which apps need no review?"), answer what an agent can do, draft a scope justification or demo outline, give the Composio redirect URI, or start a live scan of a new app ("scan Pipedrive"). It is rule-based (`lib/assistant.ts`, `POST /api/assistant`), needs no key and calls no model. It never touches provider accounts or consoles.
+The **Assistant** button (bottom right of every page) does tasks inside this app from a plain-language request: open a guide or a step ("open step 3 of Google Drive"), compare apps, filter by difficulty, review or Composio status ("which apps need no review?"), answer what an agent can do and give the Composio redirect URI, or start a live scan of a new app ("scan Pipedrive"). It is rule-based (`lib/assistant.ts`, `POST /api/assistant`), needs no key and calls no model. It never touches provider accounts or consoles.
 
 ## Agent bridge
 

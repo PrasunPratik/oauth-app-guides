@@ -6,7 +6,6 @@ import { ArrowLeft, BadgeCheck, AlertTriangle, ChevronDown, ExternalLink } from 
 import { getGuide } from "@/lib/store";
 import Logo from "@/components/Logo";
 import CopyLink from "@/components/CopyLink";
-import CopyField from "@/components/CopyField";
 import StepPlayer from "@/components/StepPlayer";
 import { D, DifficultyBadge, EvidenceTag, WhoIcon, reviewColor } from "@/components/ui";
 
@@ -104,19 +103,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </section>
 
       <div className="mt-8 space-y-3">
-        <Fold title="Ready to paste">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <CopyField label="Redirect URI if you connect through Composio" value="https://backend.composio.dev/api/v3/toolkits/auth/callback" />
-            {g.needsApproval && (
-              <CopyField multiline label="Scope justification (review form)" value={`${"<Your app>"} lets users connect their ${name} account so an AI agent can act for them. We request only the scopes listed below, and only to: <one sentence per scope on what the user sees or gets>. We do not store data beyond what the feature needs, and users can disconnect at any time. Privacy policy: <URL>.`} />
-            )}
-          </div>
-          {g.needsApproval && (
-            <div className="mt-3"><CopyField multiline label="Demo video outline (about 2 minutes)" value={`1. Show your app and the user clicking Connect ${name}.\n2. Show the ${name} consent screen with your app name and every requested scope visible.\n3. Approve, and show where the data or action appears in your app.\n4. For each scope, show the feature that uses it.\n5. Show how a user disconnects and revokes access.`} /></div>
-          )}
-          <p className="mt-2 text-xs text-neutral-500">Drafts, edit before use. The redirect URI is from Composio&apos;s <a className="underline" href="https://docs.composio.dev/docs/authentication/white-labeling-authentication" target="_blank" rel="noreferrer">docs</a> and must match exactly.</p>
-        </Fold>
-
         <Fold title="Requirements, sources and open questions">
           <div className="space-y-5 text-sm">
             <Block title="Requirements">

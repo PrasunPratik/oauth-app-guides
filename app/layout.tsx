@@ -26,7 +26,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <nav className="flex items-center gap-5 text-sm text-neutral-600">
               <Link href="/verification" className="hover:text-foreground">How we tested</Link>
-              <Link href="/llms.txt" className="hidden hover:text-foreground sm:inline">For agents</Link>
             </nav>
           </div>
         </header>
