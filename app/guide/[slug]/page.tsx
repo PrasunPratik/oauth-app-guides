@@ -95,6 +95,18 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </>
       )}
 
+      {g.composio && (
+        <section className="mt-10 rounded-2xl border border-border bg-card p-5">
+          <h2 className="text-sm font-semibold">Do you need your own {name} OAuth app?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+            {g.composio.status === "own"
+              ? <>Composio has <b>no managed OAuth app</b> for {name}, so you must register your own and bring its client ID and secret. Everything on this page applies to you.</>
+              : <>Composio offers a <b>managed OAuth app</b> for {name}{g.composio.status === "both" ? " for some auth methods" : ""}, so you can start without registering one. Register your own when you want your name on the consent screen, scopes outside Composio&apos;s default set, or your own rate limits.</>}
+          </p>
+          <a href={g.composio.source} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary underline">Composio&apos;s managed OAuth apps list<ExternalLink className="h-3 w-3" /></a>
+        </section>
+      )}
+
       <section className="mt-10">
         <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Who does what</h2>
         <div className="grid gap-3 sm:grid-cols-3">

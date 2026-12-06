@@ -274,5 +274,9 @@
     "wait": "Unknown",
     "review": "Optional"
   },
-  "logo": "/logos/googlesheets.svg"
+  "logo": "/logos/googlesheets.svg",
+  "composio": {
+    "status": "managed",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }

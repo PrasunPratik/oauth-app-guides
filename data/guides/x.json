@@ -198,5 +198,9 @@
     "generatedAt": "2026-12-06T20:00:35.000Z",
     "tested": false,
     "verifiedAt": "2026-12-07"
+  },
+  "composio": {
+    "status": "own",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
   }
 }

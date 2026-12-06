@@ -184,5 +184,9 @@
     "wait": "None",
     "review": "None"
   },
-  "logo": "/logos/notion.svg"
+  "logo": "/logos/notion.svg",
+  "composio": {
+    "status": "managed",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }

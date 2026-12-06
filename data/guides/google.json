@@ -306,5 +306,9 @@
       "note": "Basic sign-in scopes. Google's pages we read did not state a tier, so confirm in the console.",
       "evidence": "unverified"
     }
-  ]
+  ],
+  "composio": {
+    "status": "both",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }

@@ -6,7 +6,11 @@
   "category": "Storage",
   "summary": "Create an app in the Dropbox Developer Console, pick permissions and get an app key and secret. Development apps work immediately for up to 500 users, but any app that links users needs production approval from Dropbox.",
   "headline": "Self-serve to start. Production approval is needed to scale.",
-  "quick": { "setup": "~15 min", "wait": "Not published", "review": "Required" },
+  "quick": {
+    "setup": "~15 min",
+    "wait": "Not published",
+    "review": "Required"
+  },
   "difficulty": "medium",
   "difficultyWhy": "Setup is self-serve, but production approval is required once 50 users link, and Dropbox publishes no review time.",
   "timeEstimate": {
@@ -159,13 +163,23 @@
     "Setup times for you are estimates."
   ],
   "sources": [
-    { "title": "Dropbox OAuth guide", "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth" },
-    { "title": "Dropbox developer guide (production approval)", "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide" }
+    {
+      "title": "Dropbox OAuth guide",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth"
+    },
+    {
+      "title": "Dropbox developer guide (production approval)",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+    }
   ],
   "meta": {
     "origin": "library",
     "generatedAt": "2026-12-06T20:00:44.000Z",
     "tested": false,
     "verifiedAt": "2026-12-07"
+  },
+  "composio": {
+    "status": "managed",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
   }
 }

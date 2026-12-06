@@ -198,5 +198,9 @@
     "wait": "None",
     "review": "Optional"
   },
-  "logo": "/logos/slack.svg"
+  "logo": "/logos/slack.svg",
+  "composio": {
+    "status": "managed",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }

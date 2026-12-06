@@ -66,6 +66,7 @@ export const Guide = z.object({
       }),
     )
     .optional(),
+  composio: z.object({ status: z.enum(["managed", "own", "both"]), source: z.string() }).optional(),
   agentCan: z.array(z.string()),
   youMust: z.array(z.string()),
   ifBlocked: z.string(),

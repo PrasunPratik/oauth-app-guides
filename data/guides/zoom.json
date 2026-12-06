@@ -6,7 +6,11 @@
   "category": "Video",
   "summary": "Create a General app in the Zoom App Marketplace to get OAuth credentials and test on your own account. Public or unlisted distribution goes through Zoom's multi-stage review, including a security review.",
   "headline": "Easy to build; public release needs a security review.",
-  "quick": { "setup": "~30 min", "wait": "Not published", "review": "Required" },
+  "quick": {
+    "setup": "~30 min",
+    "wait": "Not published",
+    "review": "Required"
+  },
   "difficulty": "hard",
   "difficultyWhy": "Public release needs verified domains, a technical design, minimal scopes and a multi-stage security review with no published timeline.",
   "timeEstimate": {
@@ -85,12 +89,36 @@
     }
   ],
   "requirements": [
-    { "text": "Account owner, admin, or the Zoom for developers role is needed to create the app.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/integrations/create/" },
-    { "text": "An OAuth redirect URL and an OAuth allow list of redirect URLs are required.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/integrations/create/" },
-    { "text": "Domain verification covers privacy policy, terms of use, redirect, webhook, chat bot and home URLs, using a TXT record, HTML file, meta tag or a manual request to Zoom support.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/" },
-    { "text": "A completed Technical Design section, a test plan and test credentials per role are needed for submission.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/distribute/app-review-process/" },
-    { "text": "Public and unlisted apps are reviewed; private and beta apps are not. Beta apps cannot be published.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/distribute/app-review-process/" },
-    { "text": "Apps for users inside your own Zoom account skip the standard Marketplace review.", "evidence": "sourced", "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/" }
+    {
+      "text": "Account owner, admin, or the Zoom for developers role is needed to create the app.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/integrations/create/"
+    },
+    {
+      "text": "An OAuth redirect URL and an OAuth allow list of redirect URLs are required.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/integrations/create/"
+    },
+    {
+      "text": "Domain verification covers privacy policy, terms of use, redirect, webhook, chat bot and home URLs, using a TXT record, HTML file, meta tag or a manual request to Zoom support.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+    },
+    {
+      "text": "A completed Technical Design section, a test plan and test credentials per role are needed for submission.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/distribute/app-review-process/"
+    },
+    {
+      "text": "Public and unlisted apps are reviewed; private and beta apps are not. Beta apps cannot be published.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/distribute/app-review-process/"
+    },
+    {
+      "text": "Apps for users inside your own Zoom account skip the standard Marketplace review.",
+      "evidence": "sourced",
+      "source": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+    }
   ],
   "blockers": [
     {
@@ -133,10 +161,31 @@
     "Setup times for you are estimates. Nobody ran this flow."
   ],
   "sources": [
-    { "title": "Create a General app", "url": "https://developers.zoom.us/docs/integrations/create/" },
-    { "title": "App review process", "url": "https://developers.zoom.us/docs/distribute/app-review-process/" },
-    { "title": "Submit apps for review", "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/" },
-    { "title": "How long does app review take (blog)", "url": "https://developers.zoom.us/blog/how-long-does-app-review-take/" }
+    {
+      "title": "Create a General app",
+      "url": "https://developers.zoom.us/docs/integrations/create/"
+    },
+    {
+      "title": "App review process",
+      "url": "https://developers.zoom.us/docs/distribute/app-review-process/"
+    },
+    {
+      "title": "Submit apps for review",
+      "url": "https://developers.zoom.us/docs/distribute/app-submission/submit-apps-review/"
+    },
+    {
+      "title": "How long does app review take (blog)",
+      "url": "https://developers.zoom.us/blog/how-long-does-app-review-take/"
+    }
   ],
-  "meta": { "origin": "library", "generatedAt": "2026-12-06T20:01:17.000Z", "tested": false, "verifiedAt": "2026-12-07" }
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T20:01:17.000Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07"
+  },
+  "composio": {
+    "status": "managed",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }

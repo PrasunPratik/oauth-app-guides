@@ -275,5 +275,9 @@
     "wait": "Weeks",
     "review": "Required"
   },
-  "logo": "/logos/gmail.svg"
+  "logo": "/logos/gmail.svg",
+  "composio": {
+    "status": "managed",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }

@@ -275,5 +275,9 @@
     "wait": "Days-weeks",
     "review": "Required"
   },
-  "logo": "/logos/youtube.svg"
+  "logo": "/logos/youtube.svg",
+  "composio": {
+    "status": "managed",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }

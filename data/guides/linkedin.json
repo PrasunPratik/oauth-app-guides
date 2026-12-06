@@ -150,5 +150,9 @@
     "wait": "Varies",
     "review": "Required"
   },
-  "logo": "/logos/linkedin.svg"
+  "logo": "/logos/linkedin.svg",
+  "composio": {
+    "status": "managed",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }

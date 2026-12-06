@@ -275,5 +275,9 @@
     "wait": "Days-weeks",
     "review": "Required"
   },
-  "logo": "/logos/googlecontacts.svg"
+  "logo": "/logos/googlecontacts.svg",
+  "composio": {
+    "status": "own",
+    "source": "https://docs.composio.dev/toolkits/managed-auth"
+  }
 }
