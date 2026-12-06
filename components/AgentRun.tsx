@@ -6,7 +6,7 @@ import type { GuideT } from "@/lib/schema";
 type Step = GuideT["steps"][number];
 type Row = { i: number; kind: "agent" | "handoff" | "done" | "stop"; text: string; note?: string };
 
-// Prototype: replays THIS guide's own steps as an agent run. Nothing is executed and no provider account is touched.
+// Preview: replays THIS guide's own steps as an agent run. Nothing is executed and no provider account is touched.
 export default function AgentRun({ app, steps, blocked }: { app: string; steps: Step[]; blocked?: string }) {
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<Row[]>([]);
@@ -43,10 +43,10 @@ export default function AgentRun({ app, steps, blocked }: { app: string; steps: 
     <section className="no-print mt-8 rounded-2xl border border-dashed border-violet-300 bg-violet-50/40 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="flex items-center gap-2 text-sm font-semibold"><FlaskConical className="h-4 w-4 text-violet-600" />Watch an agent attempt this setup <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-800">Prototype, simulated</span></p>
-          <p className="mt-1 text-sm text-neutral-600">Replays this guide&apos;s steps: the agent does its part, then hands over to you. No account is touched and nothing is created.</p>
+          <p className="flex items-center gap-2 text-sm font-semibold"><FlaskConical className="h-4 w-4 text-violet-600" />See how an agent would run this <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-800">Preview</span></p>
+          <p className="mt-1 text-sm text-neutral-600">The agent does its steps, then hands over to you where a person is needed.</p>
         </div>
-        <button onClick={() => { setOpen(true); start(); }} className="inline-flex items-center gap-2 rounded-xl bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800">{open ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4" />}{open ? "Replay" : "Run simulation"}</button>
+        <button onClick={() => { setOpen(true); start(); }} className="inline-flex items-center gap-2 rounded-xl bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800">{open ? <RotateCcw className="h-4 w-4" /> : <Play className="h-4 w-4" />}{open ? "Replay" : "Play"}</button>
       </div>
       {open && (
         <ol className="mt-4 space-y-2">
@@ -63,7 +63,7 @@ export default function AgentRun({ app, steps, blocked }: { app: string; steps: 
             </li>
           ))}
           {running && <li className="flex items-center gap-2 pl-1 text-sm text-neutral-500"><Loader2 className="h-4 w-4 animate-spin" />Agent working on step {pos + 1} of {steps.length}…</li>}
-          <li className="pl-1 text-xs text-neutral-500">Simulated from this guide&apos;s {app} steps. Real execution is not built: agents here research and plan, and a person signs in, accepts terms and submits.</li>
+          <li className="pl-1 text-xs text-neutral-500">Preview of the {app} steps. Nothing runs on your account: you sign in, accept terms and submit.</li>
         </ol>
       )}
     </section>

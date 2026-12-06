@@ -15,7 +15,7 @@ export default function MockShot({ step, app }: { step: Step; app: string }) {
       <div className="flex items-center gap-2 border-b border-border bg-white px-3 py-2">
         <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /><span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /><span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
         <span className="ml-2 min-w-0 flex-1 truncate rounded bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-500">{host}</span>
-        <span className="shrink-0 rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold text-violet-800">Illustrative mockup, not a real screenshot</span>
+        <span className="shrink-0 rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold text-violet-800">Example layout</span>
       </div>
       <div className="flex min-h-[220px] gap-4 p-4">
         <div className="hidden w-32 shrink-0 space-y-3 border-r border-border pr-3 sm:block">{bar("w-20")}{bar("w-24")}{bar("w-16")}{bar("w-24")}{bar("w-12")}</div>
