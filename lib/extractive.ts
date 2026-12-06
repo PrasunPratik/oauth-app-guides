@@ -130,6 +130,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
     if (pages.length <= 3) for (const l of links(html, u).slice(0, 4)) if (!tried.has(l.url)) queue.push(l.url);
   }
   const named = pages.filter((p) => hostOk(p.url) || p.title.toLowerCase().replace(/[^a-z0-9]/g, "").includes(key));
+  if (named.length === 0 && hits.length > 0) throw new Error(`We found ${display}'s developer site but could not read its pages from our server (it may block automated access or load content with scripts). Try another docs address for it.`);
   if (named.length === 0) throw new Error(`We could not find developer pages for "${q}". Try its website, for example ${key}.com.`);
   if (!named.some((p) => /oauth/i.test(p.text))) throw new Error(`Quick scan could not reach ${display}'s OAuth docs (they may be behind a login or built with scripts). Try pasting its developer-docs address, for example developers.${key}.com.`);
   pages.splice(0, pages.length, ...named);
