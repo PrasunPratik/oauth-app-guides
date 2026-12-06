@@ -55,7 +55,7 @@ export async function saveGenerated(g: GuideT) {
 }
 
 const norm = (v: string) =>
-  v.toLowerCase().trim().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.(com|io|so|dev|app|co|net|org|ai)$/, "").replace(/[^a-z0-9]/g, "");
+  v.toLowerCase().trim().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.[a-z]{2,6}$/, "").replace(/[^a-z0-9]/g, "");
 /** Match "github", "github.com", "Google Workspace", "slack.com/apps" to a ready guide. */
 export async function findGuide(q: string) {
   const n = norm(q);

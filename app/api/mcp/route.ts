@@ -13,6 +13,7 @@ const text = (v: unknown, isError = false) => ({ content: [{ type: "text", text:
 
 async function call(name: string, a: Record<string, unknown>) {
   if (name === "list_guides") return text([...libraryGuides(), ...(await generatedGuides())].map((g) => ({ slug: g.slug, app: g.app, difficulty: g.difficulty, headline: g.headline })));
+  if (name !== "lookup_guide" && name !== "get_step") return text(`Unknown tool: ${name}. Call tools/list.`, true);
   const g = await findGuide(String(a.app ?? ""));
   if (!g) return text("No guide for that app. Call list_guides.", true);
   if (name === "lookup_guide") return text(g);
@@ -26,6 +27,7 @@ async function call(name: string, a: Record<string, unknown>) {
 export async function POST(req: Request) {
   let m: { id?: number | string; method?: string; params?: { name?: string; arguments?: Record<string, unknown> } };
   try { m = await req.json(); } catch { return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, { status: 400 }); }
+  if (!m || typeof m !== "object" || Array.isArray(m)) return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } }, { status: 400 });
   if (m.id === undefined) return new Response(null, { status: 202 });
   const ok = (result: unknown) => Response.json({ jsonrpc: "2.0", id: m.id, result });
   switch (m.method) {

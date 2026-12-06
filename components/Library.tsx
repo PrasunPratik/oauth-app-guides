@@ -25,8 +25,8 @@ export default function Library({ guides }: { guides: Card[] }) {
   const byLevel = guides.filter((g) => f === "all" || g.difficulty === f);
   const present = new Set(byLevel.map(first));
   const letter = present.has(L) ? L : "";
-  const setF = (o: (typeof order)[number]) => router.replace(url(o, letter), { scroll: false });
-  const setL = (l: string) => router.replace(url(f, l === letter ? "" : l), { scroll: false });
+  const setF = (o: (typeof order)[number]) => router.push(url(o, letter), { scroll: false });
+  const setL = (l: string) => router.push(url(f, l === letter ? "" : l), { scroll: false });
   const shown = byLevel.filter((g) => !letter || first(g) === letter);
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   return (
@@ -37,7 +37,7 @@ export default function Library({ guides }: { guides: Card[] }) {
           const on = f === o;
           return (
             <button key={o} onClick={() => setF(o)} aria-pressed={on}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${on ? "border-primary bg-primary text-white" : "border-border bg-card text-neutral-700 hover:border-neutral-400"}`}>
+              className={`rounded-full border px-4 py-2 text-sm font-medium transition ${on ? "border-primary bg-primary text-white" : "border-border bg-card text-neutral-700 hover:border-neutral-400"}`}>
               {o === "all" ? "All" : D[o].label} <span className={on ? "opacity-60" : "text-muted"}>{n}</span>
             </button>
           );
@@ -51,7 +51,7 @@ export default function Library({ guides }: { guides: Card[] }) {
           const on = letter === l;
           return (
             <button key={l} onClick={() => has && setL(l)} disabled={!has} aria-pressed={on} aria-label={has ? `Apps starting with ${l}` : `${l}: no apps`}
-              className={`grid h-7 w-7 place-items-center rounded-md text-xs font-semibold transition ${on ? "bg-primary text-white" : has ? "text-neutral-800 hover:bg-primary/10 hover:text-primary" : "cursor-default text-neutral-300"}`}>{l}</button>
+              className={`grid h-8 w-8 place-items-center rounded-md text-xs font-semibold transition ${on ? "bg-primary text-white" : has ? "text-neutral-800 hover:bg-primary/10 hover:text-primary" : "cursor-default text-neutral-300/80"}`}>{l}</button>
           );
         })}
       </div>

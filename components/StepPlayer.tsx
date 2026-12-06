@@ -10,8 +10,13 @@ const instant = (w?: string) => !w || /^(instant|-|none)$/i.test(w.trim());
 export default function StepPlayer({ steps }: { steps: Step[] }) {
   const [i, setI] = useState(0);
   useEffect(() => {
-    const n = parseInt(location.hash.replace("#step-", ""), 10);
-    if (n >= 1 && n <= steps.length) setI(n - 1);
+    const read = () => {
+      const n = parseInt(location.hash.replace("#step-", ""), 10);
+      if (n >= 1 && n <= steps.length) setI(n - 1);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
   }, [steps.length]);
   const go = (n: number) => {
     const k = Math.max(0, Math.min(steps.length - 1, n));
@@ -31,10 +36,10 @@ export default function StepPlayer({ steps }: { steps: Step[] }) {
   const totalWait = steps.filter((x) => !instant(x.waitAfter)).length;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+    <div className="grid min-w-0 max-w-full gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
       {/* Step rail */}
-      <nav aria-label="Steps" className="lg:sticky lg:top-6 lg:self-start">
-        <ol className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
+      <nav aria-label="Steps" className="min-w-0 max-w-full lg:sticky lg:top-6 lg:self-start">
+        <ol aria-label="Step list" className="flex min-w-0 max-w-full gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
           {steps.map((x, k) => {
             const on = k === i;
             return (
@@ -54,7 +59,7 @@ export default function StepPlayer({ steps }: { steps: Step[] }) {
       </nav>
 
       {/* Active step */}
-      <article className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <article aria-live="polite" className="min-w-0 max-w-full rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Step {i + 1} of {steps.length}</span>
           <WhoIcon who={s.who} />
