@@ -29,19 +29,19 @@ export default function Library({ guides }: { guides: Card[] }) {
           );
         })}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((g) => (
           <Link key={g.slug} href={`/guide/${g.slug}`}
-            className={`group relative flex flex-col rounded-2xl border border-border border-l-4 ${D[g.difficulty].border} bg-card p-5 transition hover:-translate-y-0.5 hover:shadow-lg`}>
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <Logo src={g.logo} name={g.app} />
-                <h3 className="font-display text-xl font-semibold leading-tight">{g.app.replace(/ \(.*\)/, "")}</h3>
+            className={`group flex flex-col rounded-xl border border-border border-l-2 ${D[g.difficulty].border} bg-card p-3.5 transition hover:border-neutral-400 hover:shadow-md`}>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <Logo src={g.logo} name={g.app} size={32} />
+                <h3 className="truncate text-[15px] font-semibold leading-tight">{g.app.replace(/ \(.*\)/, "")}</h3>
               </div>
               <DifficultyBadge d={g.difficulty} />
             </div>
-            <p className="mt-3 text-[15px] leading-snug text-neutral-700">{g.headline}</p>
-            <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-border pt-4">
+            <p className="mt-2 line-clamp-2 text-[13px] leading-snug text-neutral-600">{g.headline}</p>
+            <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-2.5">
               <Stat k="Setup" v={g.quick.setup} />
               <Stat k="Wait" v={g.quick.wait} />
               <Stat k="Review" v={g.quick.review} cls={reviewColor(g.quick.review)} />
@@ -53,5 +53,5 @@ export default function Library({ guides }: { guides: Card[] }) {
   );
 }
 const Stat = ({ k, v, cls = "" }: { k: string; v: string; cls?: string }) => (
-  <div><dt className="text-xs font-medium uppercase tracking-wide text-neutral-500">{k}</dt><dd className={`mt-0.5 text-sm font-semibold ${cls}`}>{v}</dd></div>
+  <div><dt className="text-[10px] font-medium uppercase tracking-wide text-neutral-500">{k}</dt><dd className={`text-[13px] font-semibold ${cls}`}>{v}</dd></div>
 );
