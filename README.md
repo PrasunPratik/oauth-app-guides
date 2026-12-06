@@ -39,6 +39,7 @@ No other keys: web research uses Anthropic's server-side web search tool.
 ## What it does
 - **Library** (`data/guides/*.json`): 18 guides across Easy / Medium / Hard, including GitHub, Notion, Discord (easy); Slack, HubSpot, Dropbox, Microsoft, X and five Google apps (medium); LinkedIn, Gmail, Shopify, Zoom (hard). The 7 added last (HubSpot, Zoom, Microsoft, Dropbox, Shopify, X, Discord) are doc-sourced only: nothing in them is Tested. Salesforce was researched but dropped: its official docs could not be fetched, so nothing could be sourced. Google is split per app because the review tier depends on the scopes (Gmail and Drive full access are restricted, Calendar, Contacts and YouTube are sensitive).
 - **Live generation** (`POST /api/generate`, streamed): agent searches, reads sources, emits a guide in a fixed schema (`lib/schema.ts`). Saved and shareable at `/guide/<slug>`.
+- **Composio tag**: each library guide says whether Composio already offers a managed OAuth app for that app or you must bring your own, taken from Composio's managed-OAuth list (read 2026-12-07). Microsoft is mixed (Outlook, Teams and OneDrive managed; Entra ID own) and so is the Google overview (Contacts is own).
 - **Guide format**: difficulty, setup time, approval wait, steps (each marked agent / you), requirements, blockers with what to do, agent-vs-you handoff, what to do if blocked, uncertainties, sources.
 
 ## Key decisions
