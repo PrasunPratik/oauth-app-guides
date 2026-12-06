@@ -1,0 +1,154 @@
+{
+  "slug": "linkedin",
+  "app": "LinkedIn",
+  "website": "developer.linkedin.com",
+  "category": "Social",
+  "summary": "Sign in and Share are self-serve 'Open Permissions'. Most other products, including the Advertising API, need LinkedIn's explicit approval.",
+  "difficulty": "hard",
+  "difficultyWhy": "Most APIs need LinkedIn's approval, with no published timeline.",
+  "timeEstimate": {
+    "setup": "20 minutes to create the app (estimate)",
+    "approval": "Varies by product",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open My apps and click Create app",
+      "caption": "developer.linkedin.com > My apps > Create app",
+      "detail": "My apps is empty on a new account. Click the blue Create app button (top right). Next to it, a Develop with MCP button is new.",
+      "who": "you",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "image": "/steps/linkedin/1.png",
+      "hotspot": {
+        "x": 85.2,
+        "y": 8.2,
+        "w": 8.4,
+        "h": 3.6
+      },
+      "hotspotLabel": "Click here",
+      "agentTime": "1.6 s",
+      "verified": "tested",
+      "url": "https://www.linkedin.com/developers/apps"
+    },
+    {
+      "title": "Fill in the Create an app form",
+      "caption": "App name, LinkedIn Page, logo",
+      "detail": "Required: App name, LinkedIn Page (must be a Company Page, not a member profile) and App logo. Privacy policy URL is optional. The Page choice cannot be undone after saving.",
+      "who": "you",
+      "activeTime": "~10 min",
+      "waitAfter": "Page admin must verify",
+      "image": "/steps/linkedin/2.png",
+      "hotspot": {
+        "x": 6.4,
+        "y": 35.9,
+        "w": 65.3,
+        "h": 3.6
+      },
+      "hotspotLabel": "Needs a Company Page",
+      "agentTime": "1.0 s",
+      "verified": "tested",
+      "url": "https://www.linkedin.com/developers/apps/new"
+    },
+    {
+      "title": "Add self-serve products",
+      "detail": "Products tab: add Sign In with LinkedIn using OpenID Connect and Share on LinkedIn (w_member_social).",
+      "who": "you",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "caption": "Products tab",
+      "activeTime": "2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Request restricted products",
+      "detail": "Most permissions and partner programs require explicit approval from LinkedIn; Advertising API access must be approved.",
+      "who": "you",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "caption": "Request access",
+      "activeTime": "15 min",
+      "waitAfter": "Varies",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Sign In with LinkedIn (OIDC) and Share on LinkedIn are 'Open Permissions' added self-service from the Products tab.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "text": "Developers building on Advertising API permissions must be approved; most permissions and partner programs need explicit approval.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "text": "App is associated with a Company Page and a Page admin verifies it.",
+      "evidence": "unverified"
+    },
+    {
+      "text": "Community Management API access is requested separately.",
+      "evidence": "unverified"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "No Company Page",
+      "detail": "Typically required to finish app setup.",
+      "whatToDo": "Create a Page for your product first.",
+      "evidence": "unverified"
+    },
+    {
+      "title": "Restricted API access",
+      "detail": "Advertising API and most other permissions are approval-gated.",
+      "whatToDo": "Describe your use case precisely and plan for rejection and resubmission.",
+      "evidence": "sourced",
+      "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    }
+  ],
+  "agentCan": [
+    "Write the use-case description for product requests",
+    "Tell you which products you actually need",
+    "Spot the Develop with MCP button, which LinkedIn now shows beside Create app"
+  ],
+  "youMust": [
+    "Create the Page and the app",
+    "Get Page admin verification",
+    "Submit access requests"
+  ],
+  "ifBlocked": "If a request is rejected, resubmit with a narrower, concrete use case; use LinkedIn developer support for status.",
+  "uncertain": [
+    "LinkedIn publishes no approval timeframe for restricted products.",
+    "Check LinkedIn's product page for Community Management API requirements.",
+    "Setup times are estimates."
+  ],
+  "sources": [
+    {
+      "title": "Getting access",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+    },
+    {
+      "title": "Authorization code flow",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow"
+    },
+    {
+      "title": "Marketing getting started",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/getting-started"
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T18:26:58.503Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07",
+    "testNote": "Tested on a real LinkedIn account on Dec 7, 2026, up to the Create app form. Nothing was created."
+  },
+  "headline": "Sign-in is self-serve. Most APIs need LinkedIn's approval.",
+  "quick": {
+    "setup": "~20 min",
+    "wait": "Varies",
+    "review": "Required"
+  },
+  "logo": "/logos/linkedin.svg"
+}

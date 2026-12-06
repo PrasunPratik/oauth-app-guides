@@ -1,0 +1,188 @@
+{
+  "slug": "notion",
+  "app": "Notion",
+  "website": "app.notion.com",
+  "category": "Productivity",
+  "summary": "Create an OAuth integration in the Notion developer portal. You can start authorization as soon as client credentials and a redirect URI are set; Marketplace review is not required.",
+  "difficulty": "easy",
+  "difficultyWhy": "Self-serve; no review gate documented, but public integrations need company and policy details.",
+  "timeEstimate": {
+    "setup": "~5 minutes for a person (estimate)",
+    "approval": "None required to start authorization; Marketplace listing is separate",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open Developer connections",
+      "caption": "Open Developer connections",
+      "detail": "Go to Developer tools > Developer connections. OAuth connections only show in the workspace they were created in.",
+      "who": "you",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "url": "https://app.notion.com/developers/connections",
+      "image": "/steps/notion/1.png",
+      "hotspot": {
+        "x": 31.2,
+        "y": 13.8,
+        "w": 17,
+        "h": 3.1
+      },
+      "hotspotLabel": "You land here",
+      "agentTime": "0.6 s",
+      "verified": "tested",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "title": "Start a new connection",
+      "caption": "Click New connection",
+      "detail": "The list starts empty with \"No connections yet\".",
+      "who": "you",
+      "activeTime": "~10 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/notion/2.png",
+      "hotspot": {
+        "x": 76.5,
+        "y": 30.7,
+        "w": 14,
+        "h": 3.1
+      },
+      "agentTime": "<0.1 s",
+      "verified": "tested"
+    },
+    {
+      "title": "Name your connection",
+      "caption": "Name it, check the workspace",
+      "detail": "Enter a name. The development workspace is set here and can't be changed later.",
+      "who": "either",
+      "activeTime": "~30 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/notion/3.png",
+      "hotspot": {
+        "x": 13.9,
+        "y": 38.2,
+        "w": 45.5,
+        "h": 2.2
+      },
+      "hotspotLabel": "Your connection name",
+      "agentTime": "<0.1 s",
+      "verified": "tested"
+    },
+    {
+      "title": "Choose OAuth",
+      "caption": "Select OAuth, not API token",
+      "detail": "API token is selected by default and is limited to one workspace and not Marketplace-eligible. OAuth is user-scoped, works across workspaces, and reveals Installable in and Redirect URIs.",
+      "who": "either",
+      "activeTime": "~10 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/notion/4.png",
+      "hotspot": {
+        "x": 14,
+        "y": 62.1,
+        "w": 44.8,
+        "h": 5.8
+      },
+      "hotspotLabel": "Choose OAuth",
+      "agentTime": "<0.1 s",
+      "verified": "tested"
+    },
+    {
+      "title": "Add redirect URI and create",
+      "caption": "Add redirect URI, Create connection",
+      "detail": "Leave Installable in on Any workspace for a public integration, add your Redirect URI, then click Create connection.",
+      "who": "you",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "image": "/steps/notion/5.png",
+      "hotspot": {
+        "x": 46,
+        "y": 88,
+        "w": 14.4,
+        "h": 3.6
+      },
+      "verified": "unverified"
+    },
+    {
+      "title": "Copy client ID and secret",
+      "caption": "Copy them from Configuration",
+      "detail": "Open the connection's Configuration tab and store the client secret in your secret manager.",
+      "who": "you",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "source": "https://developers.notion.com/docs/authorization",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A new connection needs a name and a development workspace, which can't be changed later.",
+      "evidence": "tested"
+    },
+    {
+      "text": "API token is the default. OAuth is user-scoped, supports multiple workspaces and is Marketplace-eligible.",
+      "evidence": "tested"
+    },
+    {
+      "text": "Choosing OAuth shows Installable in (Any workspace by default) and a Redirect URIs field.",
+      "evidence": "tested"
+    },
+    {
+      "text": "Marketplace submission or review is not required to start authorization.",
+      "evidence": "sourced",
+      "source": "https://developers.notion.com/docs/authorization"
+    },
+    {
+      "text": "Public listings may require company, privacy policy and terms URLs.",
+      "evidence": "unverified"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "API token is the default",
+      "detail": "Creating the connection with API token gives a workspace-only token that can't do OAuth.",
+      "whatToDo": "Select OAuth before you click Create connection. The type can't be assumed to change later.",
+      "evidence": "tested"
+    },
+    {
+      "title": "Page-level access",
+      "detail": "Users choose which pages to share during authorization.",
+      "whatToDo": "Explain page selection in your onboarding copy.",
+      "evidence": "sourced",
+      "source": "https://developers.notion.com/docs/authorization"
+    }
+  ],
+  "agentCan": [
+    "Draft privacy/terms placeholders to review",
+    "Test the token exchange with your credentials"
+  ],
+  "youMust": [
+    "Create the integration in your Notion workspace",
+    "Publish real legal pages"
+  ],
+  "ifBlocked": "Use Notion developer support if an integration cannot be made public.",
+  "uncertain": [
+    "Where the client ID and secret appear after creating follows Notion's docs.",
+    "Marketplace listing details are managed separately, in Notion's Listings section.",
+    "Setup times for you are estimates."
+  ],
+  "sources": [
+    {
+      "title": "Authorization",
+      "url": "https://developers.notion.com/docs/authorization"
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T18:26:58.503Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07",
+    "testNote": "Tested on a real Notion account on Dec 7, 2026, up to the Create connection step."
+  },
+  "headline": "Self-serve. No review needed to start authorizing.",
+  "quick": {
+    "setup": "~5 min",
+    "wait": "None",
+    "review": "None"
+  },
+  "logo": "/logos/notion.svg"
+}

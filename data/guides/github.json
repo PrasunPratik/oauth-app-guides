@@ -1,0 +1,198 @@
+{
+  "slug": "github",
+  "app": "GitHub",
+  "website": "github.com",
+  "category": "Developer tools",
+  "summary": "Self-serve. Register an OAuth App in developer settings; no review step is documented. Org owners may restrict third-party apps.",
+  "difficulty": "easy",
+  "difficultyWhy": "Self-serve registration with no approval gate.",
+  "timeEstimate": {
+    "setup": "~5 minutes for a person (estimate)",
+    "approval": "None documented",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open Developer settings",
+      "caption": "Settings > Developer settings (last item in sidebar)",
+      "detail": "Click your profile picture > Settings. Developer settings is the LAST item in the left sidebar, so you have to scroll down to see it.",
+      "who": "you",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "image": "/steps/github/1.png",
+      "hotspot": {
+        "x": 1.3,
+        "y": 48.4,
+        "w": 21.3,
+        "h": 3.3
+      },
+      "hotspotLabel": "Click here",
+      "agentTime": "0.5 s",
+      "verified": "tested",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "url": "https://github.com/settings/developers"
+    },
+    {
+      "title": "Switch to OAuth Apps",
+      "caption": "Click OAuth Apps",
+      "detail": "You land on the GitHub Apps tab first, which is a different thing. Click OAuth Apps in the left menu.",
+      "who": "you",
+      "activeTime": "~10 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/github/2.png",
+      "hotspot": {
+        "x": 1.3,
+        "y": 12.1,
+        "w": 21.3,
+        "h": 3.3
+      },
+      "hotspotLabel": "Click here",
+      "agentTime": "0.6 s",
+      "verified": "tested",
+      "url": "https://github.com/settings/developers"
+    },
+    {
+      "title": "Start a new OAuth app",
+      "caption": "Click New OAuth app",
+      "detail": "With no apps yet, the page says \"No OAuth apps\" and shows a green New OAuth app button.",
+      "who": "you",
+      "activeTime": "~10 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/github/3.png",
+      "hotspot": {
+        "x": 51.2,
+        "y": 33.1,
+        "w": 10.1,
+        "h": 3.2
+      },
+      "hotspotLabel": "Click here",
+      "agentTime": "0.6 s",
+      "verified": "tested",
+      "url": "https://github.com/settings/applications/new"
+    },
+    {
+      "title": "Fill in the form",
+      "caption": "Name, homepage, redirect URI",
+      "detail": "Required: Application name and Homepage URL. Add at least one Redirect URI (up to 10; optional wildcard matching). Device Flow is off by default. Expire user access tokens is ON by default, so you will receive a refresh_token.",
+      "who": "either",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "image": "/steps/github/4.png",
+      "hotspot": {
+        "x": 21.3,
+        "y": 62.3,
+        "w": 51.5,
+        "h": 3.2
+      },
+      "hotspotLabel": "Your callback URL",
+      "agentTime": "<0.1 s",
+      "verified": "tested",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "url": "https://github.com/settings/applications/new"
+    },
+    {
+      "title": "Register the app",
+      "caption": "Click Register application",
+      "detail": "After registering, GitHub shows the client ID and a Generate a new client secret button.",
+      "who": "you",
+      "activeTime": "~10 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/github/5.png",
+      "hotspot": {
+        "x": 21.3,
+        "y": 84.4,
+        "w": 12.9,
+        "h": 3.2
+      },
+      "hotspotLabel": "Click here",
+      "verified": "unverified"
+    },
+    {
+      "title": "Copy the client secret",
+      "caption": "Generate and copy the secret",
+      "detail": "Store it in your secret manager. GitHub shows a secret only once.",
+      "who": "you",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "verified": "unverified"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "The form has Application name and Homepage URL (both required), an optional description, and a Redirect URIs section.",
+      "evidence": "tested"
+    },
+    {
+      "text": "You can add up to 10 redirect URIs; wildcard matching is an optional checkbox, off by default.",
+      "evidence": "tested",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    },
+    {
+      "text": "Enable Device Flow is off by default; Expire user access tokens is on by default (you get a refresh_token).",
+      "evidence": "tested"
+    },
+    {
+      "text": "Starting January 5, 2027, new OAuth apps on GitHub.com only support expiring user access tokens.",
+      "evidence": "sourced",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    },
+    {
+      "text": "A user or organization can own up to 100 OAuth apps.",
+      "evidence": "sourced",
+      "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    },
+    {
+      "text": "Organization owners can enable OAuth app access restrictions; members then request access and owners approve or deny.",
+      "evidence": "sourced",
+      "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Org access restrictions",
+      "detail": "If an org has enabled access restrictions, members request your app's access and an org owner must approve or deny it.",
+      "whatToDo": "Tell the user to request approval from their org owner, or use a GitHub App installed by the org.",
+      "evidence": "sourced",
+      "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data"
+    }
+  ],
+  "agentCan": [
+    "Generate the checklist and exact callback URL",
+    "Validate scopes against your use case",
+    "Test the authorize and token exchange once you paste credentials"
+  ],
+  "youMust": [
+    "Be logged in to GitHub and create the app",
+    "Approve org access if restricted"
+  ],
+  "ifBlocked": "If a user's org blocks the app, send their org owner the app name, homepage and requested scopes and ask for approval.",
+  "uncertain": [
+    "Apps owned by an organization are created from that organization's settings instead.",
+    "Setup times for you are estimates."
+  ],
+  "sources": [
+    {
+      "title": "Creating an OAuth app",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+    },
+    {
+      "title": "Managing OAuth access to your organization",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data"
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T18:26:58.503Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07",
+    "testNote": "Tested on a real GitHub account on Dec 7, 2026, up to the Register step."
+  },
+  "headline": "Self-serve. Minutes to set up, no review.",
+  "quick": {
+    "setup": "~5 min",
+    "wait": "None",
+    "review": "None"
+  },
+  "logo": "/logos/github.svg"
+}

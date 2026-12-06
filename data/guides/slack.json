@@ -1,0 +1,202 @@
+{
+  "slug": "slack",
+  "app": "Slack",
+  "website": "docs.slack.dev",
+  "category": "Communication",
+  "summary": "Self-serve app creation. Any workspace can install it once distribution is enabled. Marketplace review is optional but affects rate limits and discoverability.",
+  "difficulty": "medium",
+  "difficultyWhy": "Fast to start; distribution settings and Marketplace review add nuance.",
+  "timeEstimate": {
+    "setup": "15-30 minutes (estimate)",
+    "approval": "None to install. Optional Marketplace review: preliminary up to 10 business days, functional up to 10 weeks for new submissions (Slack's estimates)",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open Your Apps",
+      "caption": "Click Create an App",
+      "detail": "Go to api.slack.com/apps. With no apps yet, the page says \"Build something amazing\".",
+      "who": "you",
+      "activeTime": "~1 min",
+      "waitAfter": "Instant",
+      "url": "https://api.slack.com/apps",
+      "image": "/steps/slack/1.png",
+      "hotspot": {
+        "x": 41.7,
+        "y": 42.6,
+        "w": 15,
+        "h": 6.2
+      },
+      "hotspotLabel": "Click here",
+      "agentTime": "1.1 s",
+      "verified": "tested",
+      "source": "https://docs.slack.dev/app-management/quickstart-app-settings"
+    },
+    {
+      "title": "Choose how to create it",
+      "caption": "Choose Pick features",
+      "detail": "Options are templates (AI agent, Starter app), Paste a manifest, or Pick features. Paste a manifest lets an agent or a file define the whole app, which is the path an agent can automate.",
+      "who": "either",
+      "activeTime": "~20 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/slack/2.png",
+      "hotspot": {
+        "x": 25.6,
+        "y": 67.9,
+        "w": 26,
+        "h": 8.5
+      },
+      "hotspotLabel": "Pick features",
+      "agentTime": "<0.1 s",
+      "verified": "tested"
+    },
+    {
+      "title": "Name the app, pick a workspace",
+      "caption": "Name it, choose a workspace",
+      "detail": "The wizard has 4 steps. The workspace can't be changed later; if you leave that workspace, you lose access to the app.",
+      "who": "either",
+      "activeTime": "~30 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/slack/4.png",
+      "hotspot": {
+        "x": 27.2,
+        "y": 37.8,
+        "w": 45.6,
+        "h": 4.5
+      },
+      "hotspotLabel": "App name",
+      "agentTime": "<0.1 s",
+      "verified": "tested"
+    },
+    {
+      "title": "Add redirect URLs and scopes",
+      "detail": "OAuth & Permissions: add HTTPS redirect URLs and the bot/user scopes you need.",
+      "who": "either",
+      "source": "https://docs.slack.dev/authentication/installing-with-oauth",
+      "caption": "OAuth & Permissions",
+      "activeTime": "5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Implement the OAuth 2.0 flow",
+      "detail": "Other workspaces install through the OAuth flow, so your app must handle redirect_uri and token exchange.",
+      "who": "either",
+      "source": "https://docs.slack.dev/app-management/distribution",
+      "caption": "Handle redirect and token",
+      "activeTime": "15 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Activate public distribution",
+      "detail": "Manage Distribution: complete every checklist item, then click Activate Public Distribution.",
+      "who": "you",
+      "source": "https://docs.slack.dev/app-management/distribution",
+      "caption": "Manage Distribution",
+      "activeTime": "5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Expect workspace admin approval",
+      "detail": "Workspaces can require admin approval; users request installs and admins approve.",
+      "who": "you",
+      "source": "https://docs.slack.dev/app-management/distribution",
+      "caption": "Admin approves install",
+      "activeTime": "-",
+      "waitAfter": "Hours-days",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Create new app offers templates (AI agent, Starter app), Paste a manifest, and Pick features.",
+      "evidence": "tested"
+    },
+    {
+      "text": "The wizard asks for an app name and a workspace; the workspace can't be changed later.",
+      "evidence": "tested"
+    },
+    {
+      "text": "Slack also shows a prompt to paste into a coding agent that sets up an app for you.",
+      "evidence": "tested"
+    },
+    {
+      "text": "redirect_uri and Redirect URLs must use HTTPS.",
+      "evidence": "sourced",
+      "source": "https://docs.slack.dev/authentication/installing-with-oauth"
+    },
+    {
+      "text": "Marketplace listing is optional for unlisted distribution, but listing submission needs 10 or more active workspaces.",
+      "evidence": "sourced",
+      "source": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+    },
+    {
+      "text": "Slack documents rate limits per method, per workspace, per app; all plans share the same tier per method (e.g. conversations.history is Tier 3, 50+/min).",
+      "evidence": "sourced",
+      "source": "https://docs.slack.dev/apis/web-api/rate-limits"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Workspace admin approval",
+      "detail": "A workspace can enable admin approval, so users cannot install directly; they send a request.",
+      "whatToDo": "Give the user a short description and scope justification to send to their admin.",
+      "evidence": "sourced",
+      "source": "https://docs.slack.dev/app-management/distribution"
+    }
+  ],
+  "agentCan": [
+    "Create the app from a manifest you or an agent write",
+    "Draft your admin-approval justification",
+    "Run the OAuth install flow with your credentials"
+  ],
+  "youMust": [
+    "Create the app while logged in to Slack",
+    "Complete the distribution checklist"
+  ],
+  "ifBlocked": "For admin-approval blocks, send the admin your app description and scopes. For Marketplace review, follow the review guide's checklist and use Slack developer support.",
+  "uncertain": [
+    "Rate limits differ by method; check Slack's rate-limit page before building around them.",
+    "Marketplace review time varies with volume.",
+    "Setup times are estimates."
+  ],
+  "sources": [
+    {
+      "title": "Installing with OAuth",
+      "url": "https://docs.slack.dev/authentication/installing-with-oauth"
+    },
+    {
+      "title": "Distributing apps",
+      "url": "https://docs.slack.dev/app-management/distribution"
+    },
+    {
+      "title": "Create an app (quickstart)",
+      "url": "https://docs.slack.dev/app-management/quickstart-app-settings"
+    },
+    {
+      "title": "Marketplace review guide",
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
+    },
+    {
+      "title": "Rate limits",
+      "url": "https://docs.slack.dev/apis/web-api/rate-limits"
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T18:26:58.503Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07",
+    "testNote": "Tested on a real Slack account on Dec 7, 2026, up to the app name step. No app was created."
+  },
+  "headline": "Easy to install anywhere. Marketplace review is optional.",
+  "quick": {
+    "setup": "~30 min",
+    "wait": "None",
+    "review": "Optional"
+  },
+  "logo": "/logos/slack.svg"
+}

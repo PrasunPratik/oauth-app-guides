@@ -1,0 +1,98 @@
+import { notFound, redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { connection } from "next/server";
+import Link from "next/link";
+import { ArrowLeft, BadgeCheck, AlertTriangle, ChevronDown, ExternalLink } from "lucide-react";
+import { getGuide } from "@/lib/store";
+import Logo from "@/components/Logo";
+import CopyLink from "@/components/CopyLink";
+import StepList from "@/components/StepList";
+import { D, DifficultyBadge, EvidenceTag, WhoIcon, reviewColor } from "@/components/ui";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const g = getGuide((await params).slug.toLowerCase());
+  if (!g) return { title: "Guide not found" };
+  const name = g.app.replace(/ \(.*\)/, "");
+  const title = `${name} OAuth app: ${D[g.difficulty].label}, ${g.quick.setup} setup, review ${g.quick.review.toLowerCase()}`;
+  return { title, description: g.headline, openGraph: { title, description: g.headline, type: "article" }, twitter: { card: "summary_large_image", title, description: g.headline } };
+}
+
+export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
+  await connection();
+  const slug = (await params).slug;
+  if (slug !== slug.toLowerCase()) redirect(`/guide/${slug.toLowerCase()}`);
+  const g = getGuide(slug);
+  if (!g) notFound();
+  const testedN = g.steps.filter((x) => x.verified === "tested").length;
+  const count = (w: string) => g.steps.filter((x) => x.who === w).length;
+  const d = D[g.difficulty];
+
+  return (
+    <main className="mx-auto w-full min-w-0 max-w-3xl px-6 py-8">
+      <div className="mb-5 flex items-center justify-between"><Link href="/" className="no-print inline-flex items-center gap-1.5 text-sm text-neutral-500 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link><CopyLink /></div>
+
+      <section className={`rounded-3xl ${d.soft} p-6 ring-1 sm:p-8 ${d.ring}`}>
+        <div className="flex flex-wrap items-center gap-3">
+          <Logo src={g.logo} name={g.app} size={52} />
+          <h1 className="font-display text-4xl font-semibold tracking-tight">{g.app.replace(/ \(.*\)/, "")}</h1>
+          <DifficultyBadge d={g.difficulty} big />
+          {testedN > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200"><BadgeCheck className="h-4 w-4" />{testedN === g.steps.length ? "All steps tested" : `${testedN} of ${g.steps.length} steps tested`}</span>}
+        </div>
+        <p className="mt-3 text-xl font-medium leading-snug">{g.headline}</p>
+        <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <Big k="Setup" v={g.quick.setup} />
+          <Big k="Wait" v={g.quick.wait} />
+          <Big k="Review" v={g.quick.review} cls={reviewColor(g.quick.review)} />
+        </div>
+      </section>
+
+      <h2 className="mb-5 mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Step by step</h2>
+      <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
+        {count("agent") > 0 && <span className="rounded-full bg-violet-100 px-3 py-1 font-medium text-violet-800">Agent can do {count("agent")}</span>}
+        <span className="rounded-full bg-neutral-900 px-3 py-1 font-medium text-white">You do {count("you")}</span>
+        {count("either") > 0 && <span className="rounded-full bg-neutral-100 px-3 py-1 font-medium text-neutral-700">Either {count("either")}</span>}
+        <span className="text-neutral-500">Measured = automated click-through. Person time = typical.</span>
+      </div>
+      <StepList steps={g.steps} />
+
+      {g.blockers.length > 0 && (
+        <>
+          <h2 className="mb-3 mt-10 text-sm font-semibold uppercase tracking-wide text-muted">Watch out</h2>
+          <div className="space-y-2">
+            {g.blockers.map((b, i) => (
+              <div key={i} className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+                <p className="flex items-center gap-2.5 font-semibold"><AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />{b.title}</p>
+                <p className="mt-1.5 pl-[26px] text-sm text-neutral-700">{b.whatToDo}</p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      <details className="group mt-10 rounded-xl border border-border bg-card">
+        <summary className="flex cursor-pointer list-none items-center justify-between p-4 text-sm font-semibold">More details<ChevronDown className="h-4 w-4 text-neutral-400 transition group-open:rotate-180" /></summary>
+        <div className="space-y-5 border-t border-border p-4 text-sm">
+          <Block title="Requirements">
+            {g.requirements.map((r, i) => <li key={i} className="flex items-start justify-between gap-4"><span>{r.text}</span><EvidenceTag e={r.evidence} source={r.source} /></li>)}
+          </Block>
+          <Block title="Agent can">{g.agentCan.map((x, i) => <li key={i}>{x}</li>)}</Block>
+          <Block title="You must">{g.youMust.map((x, i) => <li key={i}>{x}</li>)}</Block>
+          <Block title="If blocked"><li>{g.ifBlocked}</li></Block>
+          <Block title="Worth checking">{g.uncertain.map((u, i) => <li key={i}>{u}</li>)}</Block>
+          <Block title="Sources">{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2">{s.title}<ExternalLink className="h-3 w-3" /></a></li>)}</Block>
+          {g.meta.testNote && <p className="text-xs text-muted">{g.meta.testNote}</p>}
+        </div>
+      </details>
+    </main>
+  );
+}
+
+const Big = ({ k, v, cls = "" }: { k: string; v: string; cls?: string }) => (
+  <div className="min-w-0 rounded-2xl bg-white/80 p-4">
+    <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">{k}</p>
+    <p className={`mt-1 break-words text-2xl font-semibold tracking-tight sm:text-3xl ${cls}`}>{v}</p>
+  </div>
+);
+const Block = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <div><p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">{title}</p><ul className="space-y-2 text-neutral-700">{children}</ul></div>
+);
