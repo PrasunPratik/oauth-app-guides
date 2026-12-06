@@ -12,12 +12,26 @@ export default function Library({ guides }: { guides: Card[] }) {
   const router = useRouter();
   const sp = useSearchParams();
   const q = sp.get("level");
+  const L = (sp.get("letter") || "").toUpperCase();
   const f = (order as readonly string[]).includes(q || "") ? (q as (typeof order)[number]) : "all";
-  const setF = (o: (typeof order)[number]) => router.replace(o === "all" ? "/" : `/?level=${o}`, { scroll: false });
-  const shown = guides.filter((g) => f === "all" || g.difficulty === f);
+  const url = (level: string, letter: string) => {
+    const p = new URLSearchParams();
+    if (level !== "all") p.set("level", level);
+    if (letter) p.set("letter", letter);
+    const qs = p.toString();
+    return qs ? `/?${qs}` : "/";
+  };
+  const first = (g: Card) => g.app.trim()[0].toUpperCase();
+  const byLevel = guides.filter((g) => f === "all" || g.difficulty === f);
+  const present = new Set(byLevel.map(first));
+  const letter = present.has(L) ? L : "";
+  const setF = (o: (typeof order)[number]) => router.replace(url(o, letter), { scroll: false });
+  const setL = (l: string) => router.replace(url(f, l === letter ? "" : l), { scroll: false });
+  const shown = byLevel.filter((g) => !letter || first(g) === letter);
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   return (
     <>
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mb-4 flex flex-wrap gap-2">
         {order.map((o) => {
           const n = o === "all" ? guides.length : guides.filter((g) => g.difficulty === o).length;
           const on = f === o;
@@ -29,19 +43,32 @@ export default function Library({ guides }: { guides: Card[] }) {
           );
         })}
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div role="group" aria-label="Filter by first letter" className="mb-8 flex flex-wrap items-center gap-1">
+        <button onClick={() => setL(letter)} aria-pressed={!letter}
+          className={`mr-1 rounded-md px-2.5 py-1 text-xs font-semibold transition ${!letter ? "bg-neutral-950 text-white" : "text-neutral-600 hover:bg-neutral-100"}`}>All</button>
+        {letters.map((l) => {
+          const has = present.has(l);
+          const on = letter === l;
+          return (
+            <button key={l} onClick={() => has && setL(l)} disabled={!has} aria-pressed={on} aria-label={has ? `Apps starting with ${l}` : `${l}: no apps`}
+              className={`grid h-7 w-7 place-items-center rounded-md text-xs font-semibold transition ${on ? "bg-primary text-white" : has ? "text-neutral-800 hover:bg-primary/10 hover:text-primary" : "cursor-default text-neutral-300"}`}>{l}</button>
+          );
+        })}
+      </div>
+      {shown.length === 0 && <p className="py-10 text-center text-sm text-neutral-500">No apps start with that letter at this difficulty.</p>}
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((g) => (
           <Link key={g.slug} href={`/guide/${g.slug}`}
-            className={`group flex flex-col rounded-xl border border-border bg-card p-3.5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_30px_-12px_rgba(0,56,216,0.25)]`}>
+            className={`group flex flex-col rounded-2xl border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_30px_-12px_rgba(0,56,216,0.25)]`}>
             <div className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2.5">
-                <Logo src={g.logo} name={g.app} size={32} />
+                <Logo src={g.logo} name={g.app} size={36} />
                 <h3 className="truncate text-[15px] font-semibold leading-tight">{g.app.replace(/ \(.*\)/, "")}</h3>
               </div>
               <DifficultyBadge d={g.difficulty} />
             </div>
-            <p className="mt-2 line-clamp-2 text-[13px] leading-snug text-neutral-600">{g.headline}</p>
-            <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-2.5">
+            <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-neutral-600">{g.headline}</p>
+            <dl className="mt-4 grid grid-cols-3 gap-3 border-t border-border pt-3.5">
               <Stat k="Setup" v={g.quick.setup} />
               <Stat k="Wait" v={g.quick.wait} />
               <Stat k="Review" v={g.quick.review} cls={reviewColor(g.quick.review)} />
