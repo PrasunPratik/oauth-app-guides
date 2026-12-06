@@ -57,6 +57,9 @@ No other keys: web research uses Anthropic's server-side web search tool.
 - 18 guides, not 100: the brief asks for a few varied apps plus the live flow.
 - Google's pages do not state a scope tier for Sheets or Docs; the guide says so rather than guessing.
 
+## Simulated agent run (prototype)
+Each guide page has **Watch an agent attempt this setup**. It replays that guide's own steps as an agent run: the agent does the steps marked Agent, then pauses at each step marked You and waits for you to continue, and it stops before the final submit. It is **a simulation, labelled as such on the page**: nothing is executed, no provider account is touched, and nothing is created. Real execution is not built; it shows where the handoff would happen.
+
 ## Assistant
 The **Assistant** button (bottom right of every page) does tasks inside this app from a plain-language request: open a guide or a step ("open step 3 of Google Drive"), compare apps, filter by difficulty, review or Composio status ("which apps need no review?"), answer what an agent can do and give the Composio redirect URI, or start a live scan of a new app ("scan Pipedrive"). It is rule-based (`lib/assistant.ts`, `POST /api/assistant`), needs no key and calls no model. It never touches provider accounts or consoles.
 

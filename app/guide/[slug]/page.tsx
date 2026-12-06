@@ -7,6 +7,7 @@ import { getGuide } from "@/lib/store";
 import Logo from "@/components/Logo";
 import CopyLink from "@/components/CopyLink";
 import StepPlayer from "@/components/StepPlayer";
+import AgentRun from "@/components/AgentRun";
 import { D, DifficultyBadge, EvidenceTag, WhoIcon, reviewColor } from "@/components/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -88,6 +89,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
+
+      <AgentRun app={name} steps={g.steps} blocked={g.ifBlocked} />
 
       {g.composio && (
         <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-border bg-card px-4 py-3 text-sm text-neutral-700">
