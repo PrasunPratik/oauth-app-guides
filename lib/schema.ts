@@ -57,6 +57,7 @@ export const Guide = z.object({
     .array(
       z.object({
         name: z.string(),
+        slug: z.string().optional(),
         tier: z.enum(["open", "sensitive", "restricted", "unknown"]),
         scopes: z.string(),
         note: z.string(),

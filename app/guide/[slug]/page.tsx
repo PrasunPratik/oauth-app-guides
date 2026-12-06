@@ -64,7 +64,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               const t = { open: ["No review", "bg-emerald-50 text-emerald-700 ring-emerald-200"], sensitive: ["Review", "bg-amber-50 text-amber-700 ring-amber-200"], restricted: ["Review + security audit", "bg-red-50 text-red-700 ring-red-200"], unknown: ["Check in console", "bg-neutral-100 text-neutral-600 ring-neutral-200"] }[v.tier];
               return (
                 <div key={i} className="flex flex-col gap-1 border-b border-border p-4 last:border-b-0 sm:flex-row sm:items-start sm:gap-4">
-                  <p className="w-32 shrink-0 font-semibold">{v.name}</p>
+                  <p className="w-32 shrink-0 font-semibold">{v.slug ? <Link href={`/guide/${v.slug}`} className="text-primary hover:underline">{v.name} →</Link> : v.name}</p>
                   <div className="min-w-0 flex-1">
                     <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${t[1]}`}>{t[0]}</span>
                     <p className="mt-1.5 break-words text-sm text-neutral-600">{v.note}</p>

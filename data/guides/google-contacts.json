@@ -1,0 +1,279 @@
+{
+  "slug": "google-contacts",
+  "app": "Google Contacts",
+  "website": "console.cloud.google.com",
+  "category": "Productivity",
+  "summary": "Contacts scopes are sensitive: verification, no security assessment.",
+  "difficulty": "medium",
+  "difficultyWhy": "Contacts scopes are sensitive: verification, no security assessment.",
+  "timeEstimate": {
+    "setup": "1 hour (estimate)",
+    "approval": "Days-weeks",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Pick a Cloud project",
+      "caption": "Create or pick a Cloud project",
+      "detail": "Use an existing Google Cloud project or create a new one.",
+      "who": "you",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "url": "https://console.cloud.google.com/projectcreate",
+      "verified": "sourced",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "title": "Enable the People API",
+      "caption": "APIs & Services > Library",
+      "detail": "Search for People API in the library and click Enable. The API must be on before any request works.",
+      "who": "you",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced",
+      "source": "https://developers.google.com/people/v1/how-tos/authorizing",
+      "url": "https://console.cloud.google.com/apis/library"
+    },
+    {
+      "title": "Open Google Auth Platform",
+      "caption": "Open Google Auth Platform",
+      "detail": "The old \"OAuth consent screen\" is now split into Overview, Branding, Audience, Clients, Data Access, Verification Center and Settings.",
+      "who": "you",
+      "activeTime": "~30 sec",
+      "waitAfter": "Instant",
+      "url": "https://console.cloud.google.com/auth/overview",
+      "image": "/steps/google/1.png",
+      "hotspot": {
+        "x": 3.8,
+        "y": 15.7,
+        "w": 13,
+        "h": 4
+      },
+      "hotspotLabel": "Start with Branding",
+      "agentTime": "1.0 s",
+      "verified": "tested"
+    },
+    {
+      "title": "Set up the consent screen",
+      "caption": "Fill Branding, Audience, Data Access",
+      "detail": "Branding: app name, support email, domain and privacy policy. Audience: Testing or In production. Data Access: choose scopes. Fewer sensitive scopes means less review.",
+      "who": "you",
+      "activeTime": "~10 min",
+      "waitAfter": "Instant",
+      "verified": "sourced",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "title": "Add the Google Contacts scopes",
+      "caption": "Data Access > Add or remove scopes",
+      "detail": "Request the narrowest scope: contacts, contacts.readonly. The console labels each one as non-sensitive, sensitive or restricted.",
+      "who": "you",
+      "activeTime": "~3 min",
+      "waitAfter": "Instant",
+      "verified": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "url": "https://console.cloud.google.com/auth/scopes"
+    },
+    {
+      "title": "Start a new client",
+      "caption": "Clients > Create client",
+      "detail": "Open Clients and click Create client. The form starts with Application type.",
+      "who": "you",
+      "activeTime": "~20 sec",
+      "waitAfter": "Instant",
+      "url": "https://console.cloud.google.com/auth/clients/create",
+      "image": "/steps/google/2.png",
+      "hotspot": {
+        "x": 23.1,
+        "y": 26.2,
+        "w": 40,
+        "h": 4.2
+      },
+      "hotspotLabel": "Pick a type",
+      "agentTime": "3.2 s",
+      "verified": "tested"
+    },
+    {
+      "title": "Choose Web application",
+      "caption": "Select Web application",
+      "detail": "Types: Web application, Android, Chrome Extension, iOS, TVs and Limited Input devices, Desktop app. For a server that handles OAuth, choose Web application.",
+      "who": "either",
+      "activeTime": "~10 sec",
+      "waitAfter": "Instant",
+      "image": "/steps/google/3.png",
+      "hotspot": {
+        "x": 24.1,
+        "y": 28.0,
+        "w": 38,
+        "h": 3.6
+      },
+      "hotspotLabel": "Choose this",
+      "verified": "tested"
+    },
+    {
+      "title": "Add your redirect URIs",
+      "caption": "Name it, add redirect URIs",
+      "detail": "Add a name, Authorized JavaScript origins (browser requests) and Authorized redirect URIs (web server requests). A checkbox lets you mark the client for an AI-powered agent.",
+      "who": "either",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "image": "/steps/google/4.png",
+      "hotspot": {
+        "x": 23.1,
+        "y": 74.4,
+        "w": 18.8,
+        "h": 3.1
+      },
+      "hotspotLabel": "Add exact URIs",
+      "verified": "tested"
+    },
+    {
+      "title": "Create the client",
+      "caption": "Click Create",
+      "detail": "Google notes that settings may take 5 minutes to a few hours to take effect.",
+      "who": "you",
+      "activeTime": "~10 sec",
+      "waitAfter": "5 min to a few hours",
+      "verified": "unverified"
+    },
+    {
+      "title": "Verify your domain",
+      "caption": "Verify the domain in Search Console",
+      "detail": "Prove domain ownership; host the privacy policy on the same domain as your homepage.",
+      "who": "you",
+      "activeTime": "~10 min",
+      "waitAfter": "A few minutes",
+      "url": "https://search.google.com/search-console",
+      "verified": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "title": "Submit for verification",
+      "caption": "Submit with a demo video",
+      "detail": "Required for sensitive or restricted scopes. Include a demo video showing how users grant access and how each scope is used.",
+      "who": "you",
+      "activeTime": "~30 min",
+      "waitAfter": "Days to weeks",
+      "verified": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "title": "Security assessment (restricted scopes)",
+      "caption": "Third-party security review",
+      "detail": "Needed if the app stores or transmits restricted-scope data on servers. A Google-approved independent assessor does it, repeated at least every 12 months.",
+      "who": "you",
+      "activeTime": "Days",
+      "waitAfter": "Several weeks",
+      "verified": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "The consent screen is now configured in Google Auth Platform: Overview, Branding, Audience, Clients, Data Access, Verification Center, Settings.",
+      "evidence": "tested"
+    },
+    {
+      "text": "Client types: Web application, Android, Chrome Extension, iOS, TVs and Limited Input devices, Desktop app.",
+      "evidence": "tested"
+    },
+    {
+      "text": "A web client takes a name, Authorized JavaScript origins and Authorized redirect URIs, plus an optional AI-agent checkbox.",
+      "evidence": "tested"
+    },
+    {
+      "text": "Google notes settings may take 5 minutes to a few hours to take effect after creating a client.",
+      "evidence": "tested"
+    },
+    {
+      "text": "Apps requesting sensitive or restricted scopes must complete OAuth app verification before being granted access.",
+      "evidence": "sourced",
+      "source": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "text": "Verification asks for a domain verified in Search Console, a privacy policy on the same domain as the homepage, and a demo video of scope use.",
+      "evidence": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "text": "Restricted-scope apps that store or transmit data via servers need an independent security assessment (CASA), repeated at least every 12 months.",
+      "evidence": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    },
+    {
+      "text": "In Testing status, apps have a test-user cap and a limited refresh-token lifetime.",
+      "evidence": "unverified",
+      "source": "https://support.google.com/cloud/answer/10311615"
+    },
+    {
+      "text": "Google Contacts scopes: contacts, contacts.readonly. Tier: sensitive.",
+      "evidence": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Restricted scope assessment",
+      "detail": "Broad Gmail and Drive scopes are restricted; server-side handling triggers a third-party security assessment, with reassessment yearly.",
+      "whatToDo": "Request only the scopes you need. Google's guidance: if an app only occasionally sends email, don't request the full-access Gmail scope. Plan the assessment early if you need restricted scopes.",
+      "evidence": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    },
+    {
+      "title": "Testing-mode token limits",
+      "detail": "Testing status limits users and refresh-token lifetime, so dev integrations can break.",
+      "whatToDo": "Publish and verify before real users, or accept re-auth in dev.",
+      "evidence": "unverified"
+    }
+  ],
+  "agentCan": [
+    "Audit your requested scopes and classify them by tier",
+    "Draft the scope justification and demo-video script",
+    "Prepare the verification submission checklist"
+  ],
+  "youMust": [
+    "Own the domain and verify it",
+    "Submit verification and answer Google's emails",
+    "Commission the security assessment if required"
+  ],
+  "ifBlocked": "Reply in the verification email thread with the specific requested change; if stuck, reduce scopes and resubmit.",
+  "uncertain": [
+    "Check Google's Testing-status page for the exact user cap and token lifetime.",
+    "Check Google's assessment page for security-assessment cost.",
+    "Check Google's scope list to see whether a scope is sensitive or restricted.",
+    "Review times are Google's estimates, not guarantees."
+  ],
+  "sources": [
+    {
+      "title": "OAuth app verification (hub)",
+      "url": "https://support.google.com/cloud/answer/13463073"
+    },
+    {
+      "title": "Sensitive scope verification",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+    },
+    {
+      "title": "Restricted scope verification",
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+    },
+    {
+      "title": "Google Contacts auth guide",
+      "url": "https://developers.google.com/people/v1/how-tos/authorizing"
+    }
+  ],
+  "meta": {
+    "origin": "library",
+    "generatedAt": "2026-12-06T18:26:58.503Z",
+    "tested": false,
+    "verifiedAt": "2026-12-07",
+    "testNote": "Console steps tested on a real Google account on Dec 7, 2026, up to the Create client form. Nothing was created."
+  },
+  "headline": "Contacts scopes are sensitive. Verification, no security audit.",
+  "quick": {
+    "setup": "~1 hr",
+    "wait": "Days-weeks",
+    "review": "Required"
+  },
+  "logo": "/logos/googlecontacts.svg"
+}

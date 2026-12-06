@@ -35,8 +35,12 @@ export function findGuide(q: string) {
   const n = norm(q);
   const first = norm(q.split(/\s+/)[0] || "");
   if (!n) return undefined;
-  return [...libraryGuides(), ...generatedGuides()].find((g) => {
-    const keys = [g.slug, norm(g.app), norm(g.app.split(/[\s(]/)[0]), norm(g.website)];
-    return keys.includes(n) || keys.includes(first);
-  });
+  const all = [...libraryGuides(), ...generatedGuides()];
+  const full = (g: GuideT) => [g.slug, norm(g.app), norm(g.website)];
+  const loose = (g: GuideT) => [norm(g.app.split(/[\s(]/)[0])];
+  return (
+    all.find((g) => full(g).includes(n)) ||
+    all.find((g) => full(g).includes(first) && first === n) ||
+    all.find((g) => loose(g).includes(n) || loose(g).includes(first))
+  );
 }
