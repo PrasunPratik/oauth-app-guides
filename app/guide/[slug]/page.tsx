@@ -28,6 +28,16 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const testedN = g.steps.filter((x) => x.verified === "tested").length;
   const count = (w: string) => g.steps.filter((x) => x.who === w).length;
   const d = D[g.difficulty];
+  // Put each blocker on the step it affects (matched by shared words; review-type blockers go to the last step, the rest to step 1).
+  const words = (t: string) => new Set(t.toLowerCase().match(/[a-z]{5,}/g) || []);
+  const notes: Record<number, { title: string; text: string }[]> = {};
+  for (const b of g.blockers) {
+    const bw = words(`${b.title} ${b.whatToDo}`);
+    let best = -1, score = 0;
+    g.steps.forEach((st, k) => { const sc = [...words(`${st.title} ${st.caption} ${st.detail}`)].filter((w) => bw.has(w)).length; if (sc > score) { score = sc; best = k; } });
+    if (best < 0 || score < 2) best = /(review|verif|approv|video|submit|audit|assess)/i.test(`${b.title} ${b.detail}`) ? g.steps.length - 1 : 0;
+    (notes[best] ||= []).push({ title: b.title, text: b.whatToDo });
+  }
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-6 py-8">
@@ -54,7 +64,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <span className="rounded-full bg-neutral-900 px-3 py-1 font-medium text-white">You do {count("you")}</span>
         {count("either") > 0 && <span className="rounded-full bg-neutral-100 px-3 py-1 font-medium text-neutral-700">Either {count("either")}</span>}
       </div>
-      <StepPlayer steps={g.steps} />
+      <StepPlayer steps={g.steps} notes={notes} />
 
       {g.variants && g.variants.length > 0 && (
         <section className="mt-10">
@@ -79,20 +89,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
-
-      {g.blockers.length > 0 && (
-        <>
-          <h2 className="mb-3 mt-10 text-sm font-semibold uppercase tracking-wide text-muted">Watch out</h2>
-          <div className="space-y-2">
-            {g.blockers.map((b, i) => (
-              <div key={i} className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
-                <p className="flex items-center gap-2.5 font-semibold"><AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />{b.title}</p>
-                <p className="mt-1.5 pl-[26px] text-sm text-neutral-700">{b.whatToDo}</p>
-              </div>
-            ))}
-          </div>
-        </>
-      )}
 
       {g.composio && (
         <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-border bg-card px-4 py-3 text-sm text-neutral-700">

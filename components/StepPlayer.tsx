@@ -7,7 +7,8 @@ import type { GuideT } from "@/lib/schema";
 type Step = GuideT["steps"][number];
 const instant = (w?: string) => !w || /^(instant|-|none)$/i.test(w.trim());
 
-export default function StepPlayer({ steps }: { steps: Step[] }) {
+export type Note = { title: string; text: string };
+export default function StepPlayer({ steps, notes = {} }: { steps: Step[]; notes?: Record<number, Note[]> }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     const read = () => {
@@ -49,6 +50,7 @@ export default function StepPlayer({ steps }: { steps: Step[] }) {
                   <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-semibold ${on ? "bg-white text-black" : k < i ? "bg-primary/10 text-primary" : "bg-neutral-100 text-neutral-500"}`}>{k + 1}</span>
                   <span className="hidden min-w-0 flex-1 truncate lg:block">{x.caption || x.title}</span>
                   {x.verified === "tested" && <span title="Tested on a real account" className={`hidden h-1.5 w-1.5 shrink-0 rounded-full lg:block ${on ? "bg-emerald-400" : "bg-emerald-500"}`} />}
+                  {notes[k]?.length ? <span title="Watch out on this step" className={`hidden h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] font-bold lg:grid ${on ? "bg-amber-300 text-black" : "bg-amber-100 text-amber-800"}`}>!</span> : null}
                   {!instant(x.waitAfter) && <Hourglass className={`hidden h-3 w-3 shrink-0 lg:block ${on ? "text-amber-300" : "text-amber-500"}`} />}
                 </button>
               </li>
@@ -68,6 +70,9 @@ export default function StepPlayer({ steps }: { steps: Step[] }) {
         </div>
         <h3 className="mt-2 text-xl font-semibold leading-tight tracking-tight">{s.caption || s.title}</h3>
         <p className="mt-2 max-w-prose break-words text-sm leading-relaxed text-neutral-600">{s.detail}</p>
+        {notes[i]?.map((n, k) => (
+          <p key={k} className="mt-3 max-w-prose rounded-lg border-l-4 border-amber-400 bg-amber-50 px-3 py-2 text-sm text-neutral-800"><b className="font-semibold">Watch out: {n.title}.</b> {n.text}</p>
+        ))}
         {s.url && (
           <a href={s.url} target="_blank" rel="noreferrer" className="no-print mt-3 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-white hover:bg-primary/90">
             Open this page<ExternalLink className="h-3.5 w-3.5" />
