@@ -51,11 +51,14 @@ No other keys: web research uses Anthropic's server-side web search tool.
 ## Limitations (read these)
 - **Evidence differs per step.** Steps tagged Tested were run on a real logged-in account with a screenshot and a measured click-through time: GitHub steps 1-4, Notion 1-4, Slack 1-3, Google console steps, LinkedIn 1-2. Every flow was stopped before its final submit button, so **no app was created and no client secret or approval step was observed**. Those steps are Sourced (a provider doc was read) or Unverified. Details and doc corrections are in `VERIFICATION.md`.
 - Setup times for people are estimates. Only the automated click-through times are measured.
-- **Live generation:** the keyless quick-scan path was run on real apps (Asana, Calendly, Xero, Airtable, Pipedrive) and rejects junk input. It searches with Brave's HTML results (DuckDuckGo as fallback); if both block the server it falls back to guessing the provider's developer hosts, which finds less. It is deliberately shallow, can pick a loosely related sentence, and says so on every page it makes. The Claude-powered path needs `ANTHROPIC_API_KEY` and has only been tested offline with a stubbed client.
+- **Live generation:** the keyless quick-scan path produced guides on the live site for Asana, Calendly, Zendesk, Typeform, Mailchimp, Airtable and Intercom, failed for Xero and sometimes Pipedrive (its search or the provider's site did not return readable pages), and rejects junk input. Its sentences are picked by keyword, so a step can be loosely related; each is tagged with the page it came from. It searches with Brave's HTML results (DuckDuckGo as fallback); if both block the server it falls back to guessing the provider's developer hosts, which finds less. It is deliberately shallow, can pick a loosely related sentence, and says so on every page it makes. The Claude-powered path needs `ANTHROPIC_API_KEY` and has only been tested offline with a stubbed client.
 - The agent does not create provider accounts or apps; it researches and plans only.
 - Generated guides are stored in **Vercel Blob** when `BLOB_READ_WRITE_TOKEN` is set (durable, so share links keep working). Without it they go to local disk (`.data/generated`), which is ephemeral on Vercel.
 - 18 guides, not 100: the brief asks for a few varied apps plus the live flow.
 - Google's pages do not state a scope tier for Sheets or Docs; the guide says so rather than guessing.
+
+## Assistant
+The **Assistant** button (bottom right of every page) does tasks inside this app from a plain-language request: open a guide or a step ("open step 3 of Google Drive"), compare apps, filter by difficulty, review or Composio status ("which apps need no review?"), answer what an agent can do, draft a scope justification or demo outline, give the Composio redirect URI, or start a live scan of a new app ("scan Pipedrive"). It is rule-based (`lib/assistant.ts`, `POST /api/assistant`), needs no key and calls no model. It never touches provider accounts or consoles.
 
 ## Agent bridge
 

@@ -100,7 +100,8 @@ function links(html: string, base: string) {
 }
 
 export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
-  const q = query.trim();
+  let q = query.trim();
+  if (/^https?:\/\//i.test(q)) { try { q = new URL(q).host; } catch {} }
   const name = q.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.[a-z]{2,6}$/, "").split(".").pop() || "";
   const key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
   if (!/[a-z]/i.test(name) || key.length < 3 || q.length > 80) throw new Error("Enter an app name or website, for example HubSpot or hubspot.com.");
@@ -135,27 +136,33 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   if (!named.some((p) => /oauth/i.test(p.text))) throw new Error(`Quick scan could not reach ${display}'s OAuth docs (they may be behind a login or built with scripts). Try pasting its developer-docs address, for example developers.${key}.com.`);
   pages.splice(0, pages.length, ...named);
 
-  const pick = (re: RegExp, max = 2, also?: RegExp) => {
+  // Drop pages that are clearly not about OAuth setup, then prefer the page whose address matches the step.
+  const NOISE_PATH = /(embed|release-?notes|changelog|cheat-?sheet|mobile-apps|activity-reports|webhooks?\b|blog|pricing|status)/i;
+  const onTopic = pages.filter((p) => !NOISE_PATH.test(new URL(p.url).pathname) && (/(oauth|auth|scope|app|register|getting-started|review|publish)/i.test(new URL(p.url).pathname) || (p.text.match(/oauth/gi) || []).length >= 3));
+  const readPages = onTopic.length ? onTopic : pages;
+  const BAD = /\b(MCP|llms\.txt|Dynamic Client Registration|DCR|do not need to|don.t need to|you don.t have to|query parameters?|token metadata|docs index)\b/i;
+  const pick = (re: RegExp, max = 2, also?: RegExp, urlRe?: RegExp) => {
     const hits: { s: string; p: Page }[] = [];
-    for (const p of pages) for (const sn of sentences(p.text)) if (re.test(sn) && (!also || also.test(sn)) && !hits.some((h) => h.s === sn)) hits.push({ s: sn, p });
+    const ordered = urlRe ? [...readPages].sort((a, b) => Number(urlRe.test(b.url)) - Number(urlRe.test(a.url))) : readPages;
+    for (const p of ordered) for (const sn of sentences(p.text)) if (re.test(sn) && !BAD.test(sn) && (!also || also.test(sn)) && !hits.some((h) => h.s === sn)) hits.push({ s: sn, p });
     return hits.slice(0, max);
   };
-  const create = pick(/\b(register|create)\b[^.]{0,30}\b(oauth\s+)?(app|application|integration)\b/i);
-  const redirect = pick(/redirect\s*(uri|url)|callback\s*(uri|url)/i);
-  const scopes = pick(/\bscopes?\b/i, 2);
-  const review = pick(/(app\s+(review|approval|verification)|(review|verify)\s+(of\s+)?(your|the)\s+(app|application|integration)|submit\s+(your\s+)?(app|application|integration)\s+for|oauth\s+verification|verified\s+(app|application)|security\s+(assessment|review)|certification\s+(process|program)|marketplace\s+(listing|review|submission))/i, 3);
+  const create = pick(/\b(register|create)\b[^.]{0,30}\b(oauth\s+)?(app|application|integration)\b/i, 2, undefined, /(creat|regist|getting-started|oauth)/i);
+  const redirect = pick(/redirect\s*(uri|url)|callback\s*(uri|url)/i, 2, /(oauth|auth|register|authoriz|callback|redirect)/i, /(oauth|regist|creat|authoriz)/i);
+  const scopes = pick(/\bscopes?\b/i, 2, /(request|specify|select|choose|grant|permission|define|limit|determine)/i, /scope/i);
+  const review = pick(/(app\s+(review|approval|verification)|submit\s+(your\s+)?(app|application|integration)\s+for|oauth\s+verification|verified\s+(app|application)|security\s+(assessment|review)|certification\s+(process|program)|marketplace\s+(listing|review|submission))/i, 3);
   const timed = pick(TIMEWORD, 2, /(review|approval|verification|certification|submission)/i);
 
   const reviewNeeded = review.some((r) => /\b(must|required|requires?|need)\b/i.test(r.s));
-  const heavy = pages.some((p) => /(security\s+assessment|penetration\s+test|invite[- ]only|by\s+invitation)/i.test(p.text)) || timed.some((t) => /(weeks?|months?)/i.test(t.s));
+  const heavy = readPages.some((p) => /(security\s+assessment|penetration\s+test)/i.test(p.text)) || timed.some((t) => /(weeks?|months?)/i.test(t.s));
   const difficulty: GuideT["difficulty"] = heavy ? "hard" : "medium";
   const wait = timed[0] ? (timed[0].s.match(TIMEWORD)?.[0] ?? "Not published") : "Not published";
   const reviewTag: GuideT["quick"]["review"] = reviewNeeded ? "Required" : review.length ? "Optional" : "Unknown";
 
-  const first = pages[0];
+  const first = readPages[0];
   const found = (h?: { s: string; p: Page }) => (h ? { source: h.p.url, url: h.p.url, verified: "sourced" as const } : { verified: "unverified" as const });
   const steps = [
-    { title: "Open the developer docs", caption: "Start at the provider's docs", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "agent", waitAfter: "Instant", url: first.url },
+    { title: "Open the developer docs", caption: "Start at the provider's docs", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "agent", waitAfter: "Instant", url: first.url, source: first.url, verified: "sourced" as const },
     { title: "Create the app", caption: "Create or register an app", detail: create[0]?.s ?? `Look for a "create app" or "register application" option in ${display}'s developer console. No matching sentence was found on the pages read.`, who: "you", waitAfter: "Instant", ...found(create[0]) },
     { title: "Add the redirect URI", caption: "Set redirect / callback URL", detail: redirect[0]?.s ?? "Register the exact redirect URI your integration uses. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(redirect[0]) },
     { title: "Choose scopes", caption: "Pick the narrowest scopes", detail: scopes[0]?.s ?? "Request only the permissions you need. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(scopes[0]) },
@@ -165,8 +172,8 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const claim = (h: { s: string; p: Page }) => ({ text: h.s, evidence: "sourced" as const, source: h.p.url });
   const raw = {
     app: display, website: new URL(first.url).host.replace(/^(www|developers?|docs)\./, ""), category: "Quick scan",
-    summary: `A quick scan of ${pages.length} page(s) from ${display}'s own documentation. Sentences were extracted by keyword, not written by a model.`,
-    headline: heavy ? "Heavy review signals found. Plan for a wait." : review.length ? "A review step is mentioned in the docs." : "Review and approval time not stated on the pages read.",
+    summary: `A quick scan of ${readPages.length} page(s) from ${display}'s own documentation. Sentences were extracted by keyword, not written by a model.`,
+    headline: heavy ? "Heavy review signals found. Plan for a wait." : review.length ? "A review step is mentioned. Confirm on the cited page whether it applies to you." : "Review and approval time not stated on the pages read.",
     quick: { setup: "Unknown", wait: wait.slice(0, 14), review: reviewTag }, difficulty,
     difficultyWhy: heavy ? "The pages mention a security assessment, invite-only access or a wait of weeks." : "Provisional: a quick scan cannot rate this with confidence, so it defaults to Medium. Confirm on the cited pages.",
     timeEstimate: { setup: "Unknown", approval: timed[0] ? wait : "Not published", approvalEvidence: timed[0] ? "sourced" : "unverified" },
@@ -182,14 +189,14 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
       ...(timed[0] ? [] : ["No approval time was found on the pages read."]),
       "Setup time is unknown. Nothing was tested on a real account.",
     ],
-    sources: pages.map((p) => ({ title: p.title.slice(0, 90), url: p.url })),
+    sources: readPages.map((p) => ({ title: p.title.slice(0, 90), url: p.url })),
   };
   const taken = new Set(libraryGuides().map((g) => g.slug));
   const base = slugify(display) || `app-${Date.now().toString(36)}`;
   const parsed = Guide.safeParse({
     ...raw, slug: taken.has(base) ? `${base}-guide` : base,
     logo: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(raw.website)}&sz=128`,
-    meta: { origin: "generated", generatedAt: new Date().toISOString(), model: "keyless extractor", tested: false, trace: { searches, read: pages.map((p) => ({ title: p.title.slice(0, 90), url: p.url })), downgraded: 0, fetchedPages: pages.length, searchOnly: false } },
+    meta: { origin: "generated", generatedAt: new Date().toISOString(), model: "keyless extractor", tested: false, trace: { searches, read: readPages.map((p) => ({ title: p.title.slice(0, 90), url: p.url })), downgraded: 0, fetchedPages: pages.length, searchOnly: false } },
   });
   if (!parsed.success) throw new Error("Could not build a guide from those pages. Try the app's website, for example acme.com.");
   return parsed.data;

@@ -53,7 +53,6 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         {count("agent") > 0 && <span className="rounded-full bg-violet-100 px-3 py-1 font-medium text-violet-800">Agent can do {count("agent")}</span>}
         <span className="rounded-full bg-neutral-900 px-3 py-1 font-medium text-white">You do {count("you")}</span>
         {count("either") > 0 && <span className="rounded-full bg-neutral-100 px-3 py-1 font-medium text-neutral-700">Either {count("either")}</span>}
-        <span className="text-neutral-500">Measured = automated click-through. Person time = typical.</span>
       </div>
       <StepPlayer steps={g.steps} />
 
@@ -96,81 +95,75 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       )}
 
       {g.composio && (
-        <section className="mt-10 rounded-2xl border border-border bg-card p-5">
-          <h2 className="text-sm font-semibold">Do you need your own {name} OAuth app?</h2>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-            {g.composio.status === "own"
-              ? <>Composio has <b>no managed OAuth app</b> for {name}, so you must register your own and bring its client ID and secret. Everything on this page applies to you.</>
-              : <>Composio offers a <b>managed OAuth app</b> for {name}{g.composio.status === "both" ? " for some auth methods" : ""}, so you can start without registering one. Register your own when you want your name on the consent screen, scopes outside Composio&apos;s default set, or your own rate limits.</>}
-          </p>
-          <a href={g.composio.source} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary underline">Composio&apos;s managed OAuth apps list<ExternalLink className="h-3 w-3" /></a>
-        </section>
+        <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-border bg-card px-4 py-3 text-sm text-neutral-700">
+          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${g.composio.status === "own" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>{g.composio.status === "own" ? "Bring your own app" : g.composio.status === "both" ? "Composio managed app for some auth" : "Composio managed app available"}</span>
+          {g.composio.status === "own" ? `Composio has no managed ${name} app, so you register your own.` : `Start without registering. Register your own for your branding, extra scopes or your own rate limits.`}
+          <a href={g.composio.source} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-primary underline">Source<ExternalLink className="h-3 w-3" /></a>
+        </p>
       )}
 
-      <section className="mt-10">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted">Who does what</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-violet-200 bg-violet-50/50 p-4"><p className="text-sm font-semibold text-violet-800">An agent can</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.agentCan.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
-          <div className="rounded-xl border border-border bg-neutral-50 p-4"><p className="text-sm font-semibold">You must</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.youMust.map((x, i) => <li key={i}>{x}</li>)}</ul></div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><p className="text-sm font-semibold text-amber-800">If you get blocked</p><p className="mt-2 text-sm text-neutral-700">{g.ifBlocked}</p></div>
-        </div>
+      <section className="mt-8 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-violet-200 bg-violet-50/50 p-4"><p className="text-sm font-semibold text-violet-800">An agent can</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.agentCan.slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
+        <div className="rounded-xl border border-border bg-neutral-50 p-4"><p className="text-sm font-semibold">You must</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.youMust.slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
       </section>
 
-      <section className="mt-10">
-        <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">Ready to paste</h2>
-        <p className="mb-3 text-sm text-neutral-600">Drafts so you do not start from a blank form. Edit before you use them.</p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <CopyField label="Redirect URI if you connect through Composio" value="https://backend.composio.dev/api/v3/toolkits/auth/callback" />
+      <div className="mt-8 space-y-3">
+        <Fold title="Ready to paste">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <CopyField label="Redirect URI if you connect through Composio" value="https://backend.composio.dev/api/v3/toolkits/auth/callback" />
+            {g.needsApproval && (
+              <CopyField multiline label="Scope justification (review form)" value={`${"<Your app>"} lets users connect their ${name} account so an AI agent can act for them. We request only the scopes listed below, and only to: <one sentence per scope on what the user sees or gets>. We do not store data beyond what the feature needs, and users can disconnect at any time. Privacy policy: <URL>.`} />
+            )}
+          </div>
           {g.needsApproval && (
-            <CopyField multiline label="Scope justification (review form)" value={`${"<Your app>"} lets users connect their ${name} account so an AI agent can act for them. We request only the scopes listed below, and only to: <one sentence per scope on what the user sees or gets>. We do not store data beyond what the feature needs, and users can disconnect at any time. Privacy policy: <URL>.`} />
+            <div className="mt-3"><CopyField multiline label="Demo video outline (about 2 minutes)" value={`1. Show your app and the user clicking Connect ${name}.\n2. Show the ${name} consent screen with your app name and every requested scope visible.\n3. Approve, and show where the data or action appears in your app.\n4. For each scope, show the feature that uses it.\n5. Show how a user disconnects and revokes access.`} /></div>
           )}
-        </div>
-        {g.needsApproval && (
-          <div className="mt-3"><CopyField multiline label="Demo video outline (about 2 minutes)" value={`1. Show your app and the user clicking Connect ${name}.\n2. Show the ${name} consent screen with your app name and every requested scope visible.\n3. Approve, and show where the data or action appears in your app.\n4. For each scope, show the feature that uses it.\n5. Show how a user disconnects and revokes access.`} /></div>
-        )}
-        <p className="mt-2 text-xs text-neutral-500">The redirect URI is from Composio&apos;s docs (<a className="underline" href="https://docs.composio.dev/docs/authentication/white-labeling-authentication" target="_blank" rel="noreferrer">white-labeling</a>) and must match exactly. If you do not use Composio, register your own.</p>
-      </section>
+          <p className="mt-2 text-xs text-neutral-500">Drafts, edit before use. The redirect URI is from Composio&apos;s <a className="underline" href="https://docs.composio.dev/docs/authentication/white-labeling-authentication" target="_blank" rel="noreferrer">docs</a> and must match exactly.</p>
+        </Fold>
 
-      <section className="mt-10 rounded-2xl border border-border bg-neutral-50 p-5">
-        <h2 className="text-sm font-semibold">How this guide was made</h2>
-        {g.meta.trace ? (
-          <>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-              {g.meta.model === "keyless extractor" ? "A quick-scan agent built this live without an AI model: it searched, opened the provider's own pages and kept only sentences that matched OAuth keywords. It can miss or misread rules, so treat it as a first pass: " : "A research agent built this live: "}<b>{g.meta.trace.searches.length}</b> searches, <b>{g.meta.trace.read.length}</b> pages read{g.meta.trace.fetchedPages ? <> (<b>{g.meta.trace.fetchedPages}</b> opened in full)</> : null}.
-              {g.meta.trace.downgraded > 0 && <> {g.meta.trace.downgraded} claim(s) were downgraded to Unverified because their source was not actually retrieved.</>} Nothing here was tested on a real account.
-            </p>
-            <details className="mt-3 text-sm">
-              <summary className="cursor-pointer font-medium text-primary">What the agent searched and read</summary>
-              <ul className="mt-2 space-y-1 break-words text-neutral-600">
-                {g.meta.trace.searches.map((q, i) => <li key={`q${i}`}>Searched: {q}</li>)}
+        <Fold title="Requirements, sources and open questions">
+          <div className="space-y-5 text-sm">
+            <Block title="Requirements">
+              {g.requirements.map((r, i) => <li key={i} className="flex items-start justify-between gap-4"><span>{r.text}</span><EvidenceTag e={r.evidence} source={r.source} /></li>)}
+            </Block>
+            {g.ifBlocked && <Block title="If you get blocked"><li>{g.ifBlocked}</li></Block>}
+            <Block title="Worth checking">{g.uncertain.map((u, i) => <li key={i}>{u}</li>)}</Block>
+            <Block title="Sources">{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2">{s.title}<ExternalLink className="h-3 w-3" /></a></li>)}</Block>
+          </div>
+        </Fold>
+
+        <Fold title="How this guide was made">
+          {g.meta.trace ? (
+            <>
+              <p className="text-sm leading-relaxed text-neutral-700">
+                {g.meta.model === "keyless extractor" ? "Quick scan, no AI model: it searched, opened the provider's own pages and kept sentences that matched OAuth keywords. A first pass that can miss rules. " : "A research agent built this live. "}
+                {g.meta.trace.searches.length} searches, {g.meta.trace.read.length} pages read. Nothing here was tested on a real account.
+                {g.meta.trace.downgraded > 0 && <> {g.meta.trace.downgraded} claim(s) downgraded to Unverified.</>}
+              </p>
+              <ul className="mt-2 space-y-1 break-words text-sm text-neutral-600">
                 {g.meta.trace.read.map((r, i) => <li key={`r${i}`}>Read: <a href={r.url} target="_blank" rel="noreferrer" className="text-primary underline">{r.title || r.url}</a></li>)}
               </ul>
-            </details>
-          </>
-        ) : (
-          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
-            {testedN > 0 ? <><b>{testedN} of {g.steps.length}</b> steps were clicked through in a real browser on a real account. </> : <>No step here was run on a real account. </>}
-            The rest come from the provider&apos;s own pages (Sourced) or could not be confirmed (Unverified).{g.meta.verifiedAt ? <> Checked {g.meta.verifiedAt}.</> : null}{" "}
-            <Link href="/verification" className="font-medium text-primary underline">How we tested</Link>
-          </p>
-        )}
-      </section>
-
-      <details className="group mt-10 rounded-xl border border-border bg-card">
-        <summary className="flex cursor-pointer list-none items-center justify-between p-4 text-sm font-semibold">More details<ChevronDown className="h-4 w-4 text-neutral-400 transition group-open:rotate-180" /></summary>
-        <div className="space-y-5 border-t border-border p-4 text-sm">
-          <Block title="Requirements">
-            {g.requirements.map((r, i) => <li key={i} className="flex items-start justify-between gap-4"><span>{r.text}</span><EvidenceTag e={r.evidence} source={r.source} /></li>)}
-          </Block>
-          <Block title="Worth checking">{g.uncertain.map((u, i) => <li key={i}>{u}</li>)}</Block>
-          <Block title="Sources">{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2">{s.title}<ExternalLink className="h-3 w-3" /></a></li>)}</Block>
-          {g.meta.testNote && <p className="text-xs text-muted">{g.meta.testNote}</p>}
-        </div>
-      </details>
+            </>
+          ) : (
+            <p className="text-sm leading-relaxed text-neutral-700">
+              {testedN > 0 ? <><b>{testedN} of {g.steps.length}</b> steps were clicked through in a real browser on a real account. </> : <>No step here was run on a real account. </>}
+              The rest come from the provider&apos;s own pages (Sourced) or could not be confirmed (Unverified).{g.meta.verifiedAt ? <> Checked {g.meta.verifiedAt}.</> : null}{" "}
+              <Link href="/verification" className="font-medium text-primary underline">How we tested</Link>
+              {g.meta.testNote && <span className="mt-2 block text-xs text-muted">{g.meta.testNote}</span>}
+            </p>
+          )}
+        </Fold>
+      </div>
     </main>
   );
 }
 
+const Fold = ({ title, children }: { title: string; children: React.ReactNode }) => (
+  <details className="group rounded-xl border border-border bg-card">
+    <summary className="flex cursor-pointer list-none items-center justify-between p-4 text-sm font-semibold">{title}<ChevronDown className="h-4 w-4 text-neutral-400 transition group-open:rotate-180" /></summary>
+    <div className="border-t border-border p-4">{children}</div>
+  </details>
+);
 const Big = ({ k, v, cls = "" }: { k: string; v: string; cls?: string }) => (
   <div className="flex min-w-0 items-baseline justify-between gap-3 rounded-xl bg-neutral-50 px-3.5 py-3 sm:block">
     <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">{k}</p>
