@@ -6,6 +6,7 @@ import { ArrowLeft, BadgeCheck, AlertTriangle, ChevronDown, ExternalLink } from 
 import { getGuide } from "@/lib/store";
 import Logo from "@/components/Logo";
 import CopyLink from "@/components/CopyLink";
+import CopyField from "@/components/CopyField";
 import StepPlayer from "@/components/StepPlayer";
 import { D, DifficultyBadge, EvidenceTag, WhoIcon, reviewColor } from "@/components/ui";
 
@@ -23,6 +24,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (slug !== slug.toLowerCase()) redirect(`/guide/${slug.toLowerCase()}`);
   const g = await getGuide(slug);
   if (!g) notFound();
+  const name = g.app.replace(/ \(.*\)/, "");
   const testedN = g.steps.filter((x) => x.verified === "tested").length;
   const count = (w: string) => g.steps.filter((x) => x.who === w).length;
   const d = D[g.difficulty];
@@ -92,6 +94,46 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </div>
         </>
       )}
+
+      <section className="mt-10">
+        <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted">Ready to paste</h2>
+        <p className="mb-3 text-sm text-neutral-600">Drafts so you do not start from a blank form. Edit before you use them.</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <CopyField label="Redirect URI if you connect through Composio" value="https://backend.composio.dev/api/v3/toolkits/auth/callback" />
+          {g.needsApproval && (
+            <CopyField multiline label="Scope justification (review form)" value={`${"<Your app>"} lets users connect their ${name} account so an AI agent can act for them. We request only the scopes listed below, and only to: <one sentence per scope on what the user sees or gets>. We do not store data beyond what the feature needs, and users can disconnect at any time. Privacy policy: <URL>.`} />
+          )}
+        </div>
+        {g.needsApproval && (
+          <div className="mt-3"><CopyField multiline label="Demo video outline (about 2 minutes)" value={`1. Show your app and the user clicking Connect ${name}.\n2. Show the ${name} consent screen with your app name and every requested scope visible.\n3. Approve, and show where the data or action appears in your app.\n4. For each scope, show the feature that uses it.\n5. Show how a user disconnects and revokes access.`} /></div>
+        )}
+        <p className="mt-2 text-xs text-neutral-500">The redirect URI is from Composio&apos;s docs (<a className="underline" href="https://docs.composio.dev/docs/authentication/white-labeling-authentication" target="_blank" rel="noreferrer">white-labeling</a>) and must match exactly. If you do not use Composio, register your own.</p>
+      </section>
+
+      <section className="mt-10 rounded-2xl border border-border bg-neutral-50 p-5">
+        <h2 className="text-sm font-semibold">How this guide was made</h2>
+        {g.meta.trace ? (
+          <>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+              A research agent built this live: <b>{g.meta.trace.searches.length}</b> searches, <b>{g.meta.trace.read.length}</b> pages read{g.meta.trace.fetchedPages ? <> (<b>{g.meta.trace.fetchedPages}</b> opened in full)</> : null}.
+              {g.meta.trace.downgraded > 0 && <> {g.meta.trace.downgraded} claim(s) were downgraded to Unverified because their source was not actually retrieved.</>} Nothing here was tested on a real account.
+            </p>
+            <details className="mt-3 text-sm">
+              <summary className="cursor-pointer font-medium text-primary">What the agent searched and read</summary>
+              <ul className="mt-2 space-y-1 break-words text-neutral-600">
+                {g.meta.trace.searches.map((q, i) => <li key={`q${i}`}>Searched: {q}</li>)}
+                {g.meta.trace.read.map((r, i) => <li key={`r${i}`}>Read: <a href={r.url} target="_blank" rel="noreferrer" className="text-primary underline">{r.title || r.url}</a></li>)}
+              </ul>
+            </details>
+          </>
+        ) : (
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+            {testedN > 0 ? <><b>{testedN} of {g.steps.length}</b> steps were clicked through in a real browser on a real account. </> : <>No step here was run on a real account. </>}
+            The rest come from the provider&apos;s own pages (Sourced) or could not be confirmed (Unverified).{g.meta.verifiedAt ? <> Checked {g.meta.verifiedAt}.</> : null}{" "}
+            <Link href="/verification" className="font-medium text-primary underline">How we tested</Link>
+          </p>
+        )}
+      </section>
 
       <details className="group mt-10 rounded-xl border border-border bg-card">
         <summary className="flex cursor-pointer list-none items-center justify-between p-4 text-sm font-semibold">More details<ChevronDown className="h-4 w-4 text-neutral-400 transition group-open:rotate-180" /></summary>

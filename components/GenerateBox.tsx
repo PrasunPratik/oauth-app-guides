@@ -66,7 +66,7 @@ export default function GenerateBox({ examples = [] }: { examples?: { slug: stri
             {log.slice(-8).map((l, i) => (
               <li key={i} className="flex items-start gap-2">
                 {l.type === "search" ? <Search className="mt-0.5 h-3 w-3 shrink-0 text-muted" /> : <Globe className="mt-0.5 h-3 w-3 shrink-0 text-muted" />}
-                <span className="truncate">{l.type === "search" ? `Searching: ${l.message}` : l.type === "source" ? `Read: ${l.message}` : l.message}</span>
+                <span className="truncate">{l.type === "search" ? `Searching: ${l.message}` : l.type === "fetch" ? `Opening: ${l.message}` : l.type === "source" ? `Read: ${l.message}` : l.message}</span>
               </li>
             ))}
             {busy && <li className="text-neutral-500">This takes about a minute.</li>}

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:generate": "npx tsx scripts/test-generate.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { D, DifficultyBadge, reviewColor } from "@/components/ui";
 import Logo from "@/components/Logo";
+import { RUBRIC, RUBRIC_NOTE } from "@/lib/rubric";
 import type { GuideT } from "@/lib/schema";
 
 type Card = Pick<GuideT, "slug" | "app" | "logo" | "category" | "difficulty" | "headline" | "quick"> & { generated: boolean };
@@ -43,6 +44,13 @@ export default function Library({ guides }: { guides: Card[] }) {
           );
         })}
       </div>
+      <details className="mb-4 text-sm text-neutral-600">
+        <summary className="cursor-pointer select-none text-xs font-medium text-neutral-500 hover:text-foreground">How we rate difficulty</summary>
+        <ul className="mt-2 max-w-2xl space-y-1.5">
+          {RUBRIC.map((r) => <li key={r.level}><b className="text-foreground">{D[r.level].label}:</b> {r.rule}</li>)}
+        </ul>
+        <p className="mt-2 max-w-2xl text-xs text-neutral-500">{RUBRIC_NOTE}</p>
+      </details>
       <div role="group" aria-label="Filter by first letter" className="mb-8 flex flex-wrap items-center gap-1">
         <button onClick={() => setL(letter)} aria-pressed={!letter}
           className={`mr-1 rounded-md px-2.5 py-1 text-xs font-semibold transition ${!letter ? "bg-neutral-950 text-white" : "text-neutral-600 hover:bg-neutral-100"}`}>All</button>

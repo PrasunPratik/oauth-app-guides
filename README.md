@@ -1,6 +1,20 @@
 # OAuth Guides
 
-Look up an app, get an honest guide to registering its OAuth app and getting it approved. Unknown app? An agent researches it live and generates a shareable guide.
+Look up an app, get an honest guide to registering its OAuth app and getting it approved. Unknown app? A research agent investigates it live and generates a shareable guide.
+
+**Live:** https://oauth-guides-two.vercel.app  ·  **For agents:** `/api/guides`, `/api/mcp`, `/llms.txt`
+
+## For reviewers: where to look
+1. **Open a guide** (e.g. `/guide/google-drive`): one step at a time, real screenshots with the click target highlighted, measured click-through time, wait after each step, who does it (agent or you), and a "How this guide was made" panel.
+2. **Type an unfamiliar app** in the box on the home page. The agent searches and opens the provider's pages live, then writes the guide. Claims whose cited page was not actually retrieved are downgraded to Unverified in code. (Needs `ANTHROPIC_API_KEY`, see Run.)
+3. **Read `/verification`** ("How we tested"): what was run on real accounts, what was only sourced, what could not be verified, and the difficulty rubric.
+
+## How agents were used
+- **Real-browser walkthroughs** (`verification/`): an agent drove a real logged-in Chrome through GitHub, Notion, Slack, Google and LinkedIn, timed each click, took screenshots and stopped before the final submit. What it found corrected the docs in several places (see `VERIFICATION.md`).
+- **Research agents** read official developer docs in parallel to write the 7 doc-sourced guides. Each had to cite only pages it fetched, and nothing could be marked Tested.
+- **The live generator** (`lib/generate.ts`): search + page-fetch agent, then code that enforces the evidence rules. `npm run test:generate` tests that pipeline offline with a stubbed client (no key needed).
+- **A tester agent** tried to break the UI and the JSON/MCP bridge over four rounds; its findings were fixed or listed below.
+- **Agent bridge:** other agents can read the same guides as JSON or over MCP, including which steps an agent can do and which need a human.
 
 ## The problem, as I understood it
 

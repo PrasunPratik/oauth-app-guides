@@ -4,6 +4,7 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, ChevronDown } from "lucide-react";
+import { RUBRIC, RUBRIC_NOTE } from "@/lib/rubric";
 
 export const metadata = { title: "How we tested · OAuth Guides", description: "What was tested on real accounts, what came from sources, and what could not be verified." };
 
@@ -21,6 +22,11 @@ export default function Verification() {
       <Link href="/" className="mb-5 inline-flex items-center gap-1.5 text-sm text-neutral-500 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link>
       <h1 className="mb-1 text-2xl font-semibold tracking-tight">How we tested</h1>
       <p className="mb-6 max-w-prose text-sm text-neutral-600">Each guide step is tagged <b>Tested</b> (run on a real account with a screenshot), <b>Sourced</b> (a provider doc was read) or <b>Unverified</b>. Below: what each check found, per provider. Scripts are in the repo under <code className="rounded bg-neutral-100 px-1">verification/</code>.</p>
+      <h2 className="mb-2 text-sm font-semibold">How difficulty is rated</h2>
+      <ul className="mb-6 max-w-prose list-disc space-y-1 pl-5 text-sm text-neutral-700">
+        {RUBRIC.map((r) => <li key={r.level}><b className="capitalize">{r.level}:</b> {r.rule}</li>)}
+      </ul>
+      <p className="mb-6 max-w-prose text-xs text-neutral-500">{RUBRIC_NOTE}</p>
       <div className="space-y-3">
         {sections.map((sec, i) => (
           <details key={i} open={i === 0} className="group rounded-xl border border-border bg-card">

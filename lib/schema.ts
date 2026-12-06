@@ -78,6 +78,14 @@ export const Guide = z.object({
     tested: z.boolean(),
     verifiedAt: z.string().optional(),
     testNote: z.string().optional(), // what was actually run, and when
+    trace: z
+      .object({
+        searches: z.array(z.string()),
+        read: z.array(z.object({ title: z.string(), url: z.string() })),
+        downgraded: z.number(),
+        fetchedPages: z.number(),
+      })
+      .optional(), // what the research agent actually did (generated guides)
   }),
 });
 export type GuideT = z.infer<typeof Guide>;

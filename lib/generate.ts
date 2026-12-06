@@ -5,7 +5,7 @@ export const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 
 const SYSTEM = `You are an integrations research agent. A developer building an AI agent wants their users to connect a third-party app via OAuth. Before launch they may need to register their OWN OAuth app with the provider and sometimes get it approved.
 
-Investigate the requested app using web search (official developer docs first; community reports only for approval timing). Then output ONE JSON object and nothing else (no markdown fences).
+Investigate the requested app using web search and by opening the official developer pages (docs first; community reports only for approval timing). Read the page that states each claim before you cite it. Then output ONE JSON object and nothing else (no markdown fences).
 
 Rules for honesty - these are enforced by code after you answer:
 - evidence = "sourced" ONLY if a page you actually retrieved states it; put that page's exact URL in "source". Otherwise evidence = "unverified".
@@ -27,58 +27,87 @@ JSON shape (all keys required):
 
 export type Emit = (e: { type: string; [k: string]: unknown }) => void;
 
-export async function generateGuide(query: string, emit: Emit): Promise<GuideT> {
-  const client = new Anthropic();
+type Client = Pick<Anthropic, "messages">;
+
+export async function generateGuide(query: string, emit: Emit, client: Client = new Anthropic()): Promise<GuideT> {
   const seen = new Set<string>();
+  const searches: string[] = [];
+  const read: { title: string; url: string }[] = [];
+  let fetchedPages = 0;
+
+  const note = (u: string, title: string) => {
+    if (!seen.has(u)) { seen.add(u); read.push({ title, url: u }); }
+  };
 
   emit({ type: "status", message: `Researching ${query}…` });
-  const stream = client.messages.stream({
-    model: MODEL,
-    max_tokens: 8000,
-    system: SYSTEM,
-    tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 10 }],
-    messages: [{ role: "user", content: `App to investigate (name or website): ${query}` }],
-  });
 
-  stream.on("contentBlock", (b) => {
-    if (b.type === "server_tool_use") {
-      const q = (b.input as { query?: string })?.query;
-      if (q) emit({ type: "search", message: q });
-    }
-    if (b.type === "web_search_tool_result" && Array.isArray(b.content)) {
-      for (const r of b.content) {
-        if (r.type === "web_search_result") {
-          seen.add(r.url);
-          emit({ type: "source", message: r.title, url: r.url });
+  const run = async (withFetch: boolean) => {
+    const tools: Anthropic.Messages.ToolUnion[] = [{ type: "web_search_20250305", name: "web_search", max_uses: 8 }];
+    if (withFetch) tools.push({ type: "web_fetch_20250910", name: "web_fetch", max_uses: 8 });
+    const messages: Anthropic.Messages.MessageParam[] = [{ role: "user", content: `App to investigate (name or website): ${query}` }];
+    let text = "";
+    // Server-side tools can pause a long turn; continue up to 4 times.
+    for (let turn = 0; turn < 5; turn++) {
+      const stream = client.messages.stream({ model: MODEL, max_tokens: 8000, system: SYSTEM, tools, messages });
+      stream.on("contentBlock", (blk) => {
+        const b = blk as any;
+        if (b.type === "server_tool_use") {
+          const q = b.input?.query ?? b.input?.url;
+          if (b.name === "web_search" && q) { searches.push(String(q)); emit({ type: "search", message: String(q) }); }
+          if (b.name === "web_fetch" && q) emit({ type: "fetch", message: String(q) });
         }
-      }
+        if (b.type === "web_search_tool_result" && Array.isArray(b.content)) {
+          for (const r of b.content) if (r.type === "web_search_result") { note(r.url, r.title); emit({ type: "source", message: r.title, url: r.url }); }
+        }
+        if (b.type === "web_fetch_tool_result" && b.content?.type === "web_fetch_result") {
+          fetchedPages++;
+          note(b.content.url, b.content.content?.title || b.content.url);
+          emit({ type: "source", message: `Opened ${b.content.url}`, url: b.content.url });
+        }
+      });
+      const final = await stream.finalMessage();
+      text = final.content.flatMap((c) => (c.type === "text" ? [c.text] : [])).join("");
+      if (final.stop_reason !== "pause_turn") return { text, stop: final.stop_reason };
+      messages.push({ role: "assistant", content: final.content as Anthropic.Messages.ContentBlockParam[] });
     }
-  });
+    return { text, stop: "pause_turn" as const };
+  };
 
-  const final = await stream.finalMessage();
-  const text = final.content.flatMap((c) => (c.type === "text" ? [c.text] : [])).join("");
+  let out;
+  try {
+    out = await run(true);
+  } catch (e) {
+    // If the fetch tool is not available for this account/model, fall back to search only.
+    const status = (e as { status?: number }).status;
+    if (status === 400) { emit({ type: "status", message: "Falling back to search-only research…" }); out = await run(false); }
+    else throw e;
+  }
+
+  const text = out.text;
   const start = text.indexOf("{");
   const end = text.lastIndexOf("}");
-  if (start < 0 || end < 0) throw new Error("Agent did not return a guide. Try a more specific app name.");
+  if (start < 0 || end < 0) throw new Error(out.stop === "max_tokens" ? "The guide was too long to finish. Try again." : "Agent did not return a guide. Try a more specific app name.");
 
   emit({ type: "status", message: "Checking claims against retrieved sources…" });
-  const raw = JSON.parse(text.slice(start, end + 1));
-  const enforced = enforceEvidence(raw, seen);
-  const guide = Guide.parse({
+  let raw;
+  try { raw = JSON.parse(text.slice(start, end + 1)); } catch { throw new Error("The agent returned a malformed guide. Try again."); }
+  const { guide: enforced, downgraded } = enforceEvidence(raw, seen);
+  const parsed = Guide.safeParse({
     ...enforced,
     slug: slugify(raw.app || query),
     logo: `https://www.google.com/s2/favicons?domain=${encodeURIComponent(String(raw.website || query).replace(/^https?:\/\//, "").split("/")[0])}&sz=128`,
-    meta: { origin: "generated", generatedAt: new Date().toISOString(), model: MODEL, tested: false },
+    meta: { origin: "generated", generatedAt: new Date().toISOString(), model: MODEL, tested: false, trace: { searches, read: read.slice(0, 40), downgraded, fetchedPages } },
   });
-  return guide;
+  if (!parsed.success) throw new Error("The agent's guide did not match the expected format. Try again.");
+  return parsed.data;
 }
 
 /** Downgrade any "sourced" claim whose URL was not actually retrieved in this run. */
-function enforceEvidence(g: any, seen: Set<string>) {
+export function enforceEvidence(g: any, seen: Set<string>) {
   let downgraded = 0;
   const fix = (o: any, key = "evidence") => {
     if (!o) return o;
-    if (o[key] === "tested") o[key] = "unverified";
+    if (o[key] === "tested") { o[key] = "unverified"; downgraded++; }
     if (o[key] === "sourced" && !(o.source && seen.has(o.source))) {
       o[key] = "unverified";
       downgraded++;
@@ -97,5 +126,5 @@ function enforceEvidence(g: any, seen: Set<string>) {
   g.sources = (g.sources || []).filter((s: any) => seen.has(s.url));
   g.uncertain = [...(g.uncertain || [])];
   if (downgraded) g.uncertain.push(`${downgraded} claim(s) were downgraded to "unverified" because their cited URL was not retrieved during research.`);
-  return g;
+  return { guide: g, downgraded };
 }
