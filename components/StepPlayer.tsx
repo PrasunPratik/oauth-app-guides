@@ -56,7 +56,7 @@ export default function StepPlayer({ steps, notes = {}, app = "the provider", sl
     <div className="no-print mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       <div className="h-1.5 w-32 overflow-hidden rounded-full bg-neutral-100"><div className="h-full bg-emerald-500 transition-all" style={{ width: `${(done.length / steps.length) * 100}%` }} /></div>
       <span className="font-medium">{done.length} of {steps.length} done</span>
-      {nextUp >= 0 ? <button onClick={() => go(nextUp)} className="text-primary hover:underline">Next: step {nextUp + 1}, {steps[nextUp].caption || steps[nextUp].title} →</button> : <span className="font-medium text-emerald-700">All steps done</span>}
+      {nextUp >= 0 ? <button onClick={() => go(nextUp)} className="inline-flex min-h-8 items-center text-left text-primary hover:underline">Next: step {nextUp + 1}, {steps[nextUp].caption || steps[nextUp].title} →</button> : <span className="font-medium text-emerald-700">All steps done</span>}
     </div>
     <div className="grid min-w-0 max-w-full gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
       {/* Step rail */}
@@ -71,7 +71,7 @@ export default function StepPlayer({ steps, notes = {}, app = "the provider", sl
                   <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-semibold ${done.includes(k) ? "bg-emerald-500 text-white" : on ? "bg-white text-black" : "bg-neutral-100 text-neutral-500"}`}>{done.includes(k) ? <Check className="h-3.5 w-3.5" /> : k + 1}</span>
                   <span className="hidden min-w-0 flex-1 truncate lg:block">{x.caption || x.title}</span>
                   {x.verified === "tested" && <span title="Tested on a real account" className={`hidden h-1.5 w-1.5 shrink-0 rounded-full lg:block ${on ? "bg-emerald-400" : "bg-emerald-500"}`} />}
-                  {notes[k]?.length ? <span title="Watch out on this step" className={`hidden h-4 w-4 shrink-0 place-items-center rounded-full text-[10px] font-bold lg:grid ${on ? "bg-amber-300 text-black" : "bg-amber-100 text-amber-800"}`}>!</span> : null}
+                  {notes[k]?.length ? <span title="Watch out on this step" className={`hidden h-4 w-4 shrink-0 place-items-center rounded-full text-[11px] font-bold lg:grid ${on ? "bg-amber-300 text-black" : "bg-amber-100 text-amber-800"}`}>!</span> : null}
                   {!instant(x.waitAfter) && <Hourglass className={`hidden h-3 w-3 shrink-0 lg:block ${on ? "text-amber-300" : "text-amber-500"}`} />}
                 </button>
               </li>

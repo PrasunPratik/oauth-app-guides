@@ -55,7 +55,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <Panel title="What could block you" tone="amber">
         {g.blockers.length ? (
           <ul className="space-y-3 text-sm">{g.blockers.map((b, k) => (
-            <li key={k}><p className="font-semibold text-neutral-900">{b.title} <a href={`#step-${blockerStep[k] + 1}`} className="ml-1 text-xs font-medium text-primary hover:underline">step {blockerStep[k] + 1} →</a></p><p className="mt-0.5 text-neutral-700">{b.whatToDo}</p></li>
+            <li key={k}><p className="font-semibold text-neutral-900">{b.title} <a href={`#step-${blockerStep[k] + 1}`} className="ml-1 inline-flex min-h-8 items-center px-1 text-xs font-medium text-primary hover:underline">step {blockerStep[k] + 1} →</a></p><p className="mt-0.5 text-neutral-700">{b.whatToDo}</p></li>
           ))}</ul>
         ) : <p className="text-sm text-neutral-600">Nothing found that blocks setup.</p>}
         {g.ifBlocked && <p className="mt-4 border-t border-amber-200 pt-3 text-sm text-neutral-700"><span className="font-semibold">If you get stuck:</span> {g.ifBlocked}</p>}
@@ -106,7 +106,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </Panel>
       {g.sources.length > 0 && (
         <Panel title="Sources">
-          <ul className="space-y-1.5 break-words text-sm">{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary underline underline-offset-2">{s.title}<ExternalLink className="h-3 w-3" /></a></li>)}</ul>
+          <ul className="space-y-0.5 break-words text-sm">{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1 py-1 text-primary underline underline-offset-2">{s.title}<ExternalLink className="h-3 w-3" /></a></li>)}</ul>
         </Panel>
       )}
     </div>
@@ -114,7 +114,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-6 py-8">
-      <div className="mb-5 flex items-center justify-between"><Link href="/" className="no-print inline-flex items-center gap-1.5 text-sm text-neutral-500 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link><CopyLink /></div>
+      <div className="mb-5 flex items-center justify-between"><Link href="/" className="no-print -ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-neutral-500 hover:bg-neutral-100 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link><CopyLink /></div>
 
       <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center gap-3">

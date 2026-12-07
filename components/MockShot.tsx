@@ -9,13 +9,13 @@ export default function MockShot({ step, app }: { step: Step; app: string }) {
   const t = `${step.title} ${step.caption} ${step.detail}`.toLowerCase();
   const kind = /(secret|key|token|credential)/.test(t) ? "secret" : /(scope|permission)/.test(t) ? "scopes" : /(redirect|callback|homepage|name|url|domain|website)/.test(t) ? "form" : /(review|verif|submit|approval|publish|video)/.test(t) ? "submit" : "menu";
   const host = (() => { try { const h = new URL(step.url || "").host; if (/(^|\.)google\.com$/.test(h) && !/google/i.test(app)) throw 0; return h; } catch { return `${app.toLowerCase().replace(/\s+/g, "")} developer console`; } })();
-  const target = <span className="relative inline-flex"><span className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white">{(step.caption || step.title).slice(0, 28)}</span><span className="pointer-events-none absolute -inset-1.5 rounded-lg border-2 border-red-500" /><span className="absolute -top-7 left-0 whitespace-nowrap rounded-md bg-red-500 px-2 py-0.5 text-[11px] font-semibold text-white">Click here</span></span>;
+  const target = <span className="relative inline-flex"><span className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white">{short(step.caption || step.title)}</span><span className="pointer-events-none absolute -inset-1.5 rounded-lg border-2 border-red-500" /><span className="absolute -top-7 left-0 whitespace-nowrap rounded-md bg-red-500 px-2 py-0.5 text-[11px] font-semibold text-white">Click here</span></span>;
   return (
     <figure className="mt-4 overflow-hidden rounded-xl border border-dashed border-neutral-300 bg-neutral-50">
       <div className="flex items-center gap-2 border-b border-border bg-white px-3 py-2">
         <span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /><span className="h-2.5 w-2.5 rounded-full bg-neutral-200" /><span className="h-2.5 w-2.5 rounded-full bg-neutral-200" />
         <span className="ml-2 min-w-0 flex-1 truncate rounded bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-500">{host}</span>
-        <span className="shrink-0 rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-semibold text-violet-800">Example layout</span>
+        <span className="shrink-0 rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-800">Example layout</span>
       </div>
       <div className="flex min-h-[220px] gap-4 p-4">
         <div className="hidden w-32 shrink-0 space-y-3 border-r border-border pr-3 sm:block">{bar("w-20")}{bar("w-24")}{bar("w-16")}{bar("w-24")}{bar("w-12")}</div>
@@ -30,3 +30,6 @@ export default function MockShot({ step, app }: { step: Step; app: string }) {
     </figure>
   );
 }
+
+// Fit the mock button label at a word boundary, never mid-word.
+function short(t: string) { if (t.length <= 28) return t; const c = t.slice(0, 27); return c.slice(0, c.lastIndexOf(" ") > 12 ? c.lastIndexOf(" ") : 27).replace(/[\s,>:-]+$/, "") + "…"; }

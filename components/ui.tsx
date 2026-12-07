@@ -35,7 +35,7 @@ const ev: Record<EvidenceT, { label: string; cls: string }> = {
 };
 export function EvidenceTag({ e, source }: { e: EvidenceT; source?: string }) {
   const t = <span className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${ev[e].cls}`}>{ev[e].label}</span>;
-  return source ? <a href={source} target="_blank" rel="noreferrer" title={source} className="hover:opacity-70">{t}</a> : t;
+  return source ? <a href={source} target="_blank" rel="noreferrer" title={source} className="-my-1.5 inline-flex min-h-8 items-center hover:opacity-70">{t}</a> : t;
 }
 
 export function WhoIcon({ who }: { who: "agent" | "you" | "either" }) {

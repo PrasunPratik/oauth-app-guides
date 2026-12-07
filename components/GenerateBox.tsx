@@ -56,7 +56,7 @@ export default function GenerateBox({ examples = [] }: { examples?: { slug: stri
         <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
           <span className="text-neutral-500">Ready guides:</span>
           {examples.map((e) => (
-            <a key={e.slug} href={`/guide/${e.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white py-1 pl-1.5 pr-3 font-medium hover:border-neutral-400">
+            <a key={e.slug} href={`/guide/${e.slug}`} className="inline-flex items-center gap-1.5 min-h-9 rounded-full border border-border bg-white py-1 pl-1.5 pr-3 font-medium hover:border-neutral-400">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {e.logo && <img src={e.logo} alt="" className="h-5 w-5 object-contain" />}{e.app}
             </a>

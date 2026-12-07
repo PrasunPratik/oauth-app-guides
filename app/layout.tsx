@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               OAuth Guides
             </Link>
             <nav className="flex items-center gap-5 text-sm text-neutral-600">
-              <Link href="/verification" className="hover:text-foreground">How we tested</Link>
+              <Link href="/verification" className="-mx-2 inline-flex min-h-10 items-center rounded-lg px-2 hover:bg-neutral-100 hover:text-foreground">How we tested</Link>
             </nav>
           </div>
         </header>
