@@ -37,7 +37,8 @@ export async function POST(req: Request) {
       const emit = (e: object) => { if (!open) return; try { controller.enqueue(enc.encode(JSON.stringify(e) + "\n")); } catch { open = false; } };
       try {
         const existing = await findGuide(q);
-        if (existing) { emit({ type: "done", slug: existing.slug, cached: true }); return; }
+        // A standard-setup template is a stand-in: asking again re-runs the research and replaces it.
+        if (existing && existing.meta.model !== "template") { emit({ type: "done", slug: existing.slug, cached: true }); return; }
         const key = q.toLowerCase();
         const running = inflight.get(key);
         if (running) { emit({ type: "status", message: "Someone just asked for this app. Joining that run…" }); emit({ type: "done", slug: await running }); return; }
