@@ -18,7 +18,7 @@ export default function Tabs({ tabs }: { tabs: { id: string; label: string; badg
   const pick = (k: number) => { setOn(k); history.replaceState(null, "", k === 0 ? location.pathname : `#${tabs[k].id}`); };
   return (
     <div className="mt-8">
-      <div role="tablist" aria-label="Guide sections" className="no-print -mx-6 flex gap-1 overflow-x-auto border-b border-border px-6 sm:mx-0 sm:px-0">
+      <div role="tablist" aria-label="Guide sections" className="no-print no-scrollbar -mx-6 flex gap-1 overflow-x-auto border-b border-border px-6 sm:mx-0 sm:px-0">
         {tabs.map((t, k) => (
           <button key={t.id} role="tab" aria-selected={on === k} onClick={() => pick(k)}
             className={`-mb-px shrink-0 border-b-2 px-3.5 py-2.5 text-sm font-medium transition ${on === k ? "border-neutral-950 text-foreground" : "border-transparent text-neutral-500 hover:text-foreground"}`}>

@@ -25,7 +25,9 @@ export default function Library({ guides }: { guides: Card[] }) {
     if (level !== "all") p.set("level", level);
     if (c !== "all") p.set("cat", c);
     history.replaceState(null, "", p.size ? `/?${p}#library` : "/#library");
-    document.getElementById("library")?.scrollIntoView({ block: "start" });
+    // Keep the filter bar where it is: if it has scrolled past the top, bring it back to the top, never further.
+    const el = document.getElementById("lib-filters");
+    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start", behavior: "instant" });
   };
 
   const n = name.trim().toLowerCase();
@@ -40,7 +42,8 @@ export default function Library({ guides }: { guides: Card[] }) {
   const chip = (on: boolean) => `shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${on ? "bg-neutral-950 text-white" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"}`;
   return (
     <>
-      <div className="mb-4 flex flex-wrap items-center gap-3">
+      <div id="lib-filters" className="sticky top-0 z-20 -mx-6 mb-6 scroll-mt-0 border-b border-transparent bg-background/95 px-6 pb-3 pt-3 backdrop-blur">
+      <div className="mb-3 flex flex-wrap items-center gap-3">
         <h2 className="mr-auto text-xl font-semibold tracking-tight">Browse {guides.length} apps</h2>
         <select aria-label="Difficulty" value={f} onChange={(e) => go(e.target.value as (typeof order)[number], cat)} className="h-10 rounded-lg border border-border bg-white px-3 text-sm">
           {order.map((o) => <option key={o} value={o}>{o === "all" ? "Any difficulty" : D[o].label}</option>)}
@@ -48,11 +51,13 @@ export default function Library({ guides }: { guides: Card[] }) {
         <input aria-label="Filter apps by name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Filter by name"
           className="h-10 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-primary sm:w-52" />
       </div>
-      <div role="group" aria-label="Category" className="-mx-6 mb-8 flex gap-2 overflow-x-auto px-6 pb-1">
+      <div role="group" aria-label="Category" className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         <button onClick={() => go(f, "all")} aria-pressed={cat === "all"} className={chip(cat === "all")}>All</button>
         <button onClick={() => go(f, "checked")} aria-pressed={cat === "checked"} className={chip(cat === "checked")}>Checked</button>
         {CATEGORIES.filter((c) => all.some((g) => g.cat === c)).map((c) => <button key={c} onClick={() => go(f, c)} aria-pressed={cat === c} className={chip(cat === c)}>{c}</button>)}
       </div>
+      </div>
+      <div className="min-h-screen">
 
       {list.length === 0 && <p className="py-10 text-center text-sm text-neutral-500">No guide matches. Type the app in the search box at the top and the agent will research it.</p>}
 
@@ -64,6 +69,7 @@ export default function Library({ guides }: { guides: Card[] }) {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{list.map((g) => <Tile key={g.slug} g={g} />)}</div>
       )}
+      </div>
     </>
   );
 }
@@ -77,7 +83,7 @@ function Shelf({ title, note, items, onAll }: { title: string; note?: string; it
         <h3 className="text-base font-semibold">{title}{note && <span className="ml-2 text-sm font-normal text-neutral-500">{note}</span>}</h3>
         {items.length > PER_ROW && <button onClick={onAll} className="shrink-0 text-sm font-medium text-primary hover:underline">See all {items.length} →</button>}
       </div>
-      <div className="-mx-6 flex snap-x gap-3 overflow-x-auto px-6 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      <div className="no-scrollbar -mx-6 flex snap-x gap-3 overflow-x-auto px-6 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {items.slice(0, PER_ROW).map((g) => <div key={g.slug} className="w-64 shrink-0 snap-start sm:w-auto"><Tile g={g} /></div>)}
       </div>
     </section>

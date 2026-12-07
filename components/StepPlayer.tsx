@@ -61,7 +61,7 @@ export default function StepPlayer({ steps, notes = {}, app = "the provider", sl
     <div className="grid min-w-0 max-w-full gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
       {/* Step rail */}
       <nav aria-label="Steps" className="min-w-0 max-w-full lg:sticky lg:top-6 lg:self-start">
-        <ol aria-label="Step list" className="flex min-w-0 max-w-full gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
+        <ol aria-label="Step list" className="no-scrollbar flex min-w-0 max-w-full gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0">
           {steps.map((x, k) => {
             const on = k === i;
             return (
