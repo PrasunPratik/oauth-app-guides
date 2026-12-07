@@ -1,0 +1,131 @@
+{
+  "slug": "front",
+  "app": "Front",
+  "website": "dev.frontapp.com",
+  "logo": "https://www.google.com/s2/favicons?domain=dev.frontapp.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 2 page(s) from Front's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "dev.frontapp.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://dev.frontapp.com/docs/oauth",
+      "url": "https://dev.frontapp.com/docs/oauth",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Look for a \"create app\" or \"register application\" option in Front's developer console. No matching sentence was found on the pages read.",
+      "who": "you",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "unverified"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "To request Front API access, you need to redirect the user to https://app.frontapp.com/oauth/authorize?response_type=code&client_id=<CLIENTID>&redirect_uri=<REDIRECTURI>. cURL.",
+      "who": "you",
+      "source": "https://dev.frontapp.com/docs/oauth",
+      "url": "https://dev.frontapp.com/docs/oauth",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "When you set up OAuth in your app, you specify which scopes the OAuth token will have access to.",
+      "who": "you",
+      "source": "https://dev.frontapp.com/docs/oauth",
+      "url": "https://dev.frontapp.com/docs/oauth",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "To request Front API access, you need to redirect the user to https://app.frontapp.com/oauth/authorize?response_type=code&client_id=<CLIENTID>&redirect_uri=<REDIRECTURI>. cURL.",
+      "evidence": "sourced",
+      "source": "https://dev.frontapp.com/docs/oauth"
+    },
+    {
+      "text": "When you set up OAuth in your app, you specify which scopes the OAuth token will have access to.",
+      "evidence": "sourced",
+      "source": "https://dev.frontapp.com/docs/oauth"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Front page for the exact rule you hit. If you are still stuck, ask Front's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth",
+      "url": "https://dev.frontapp.com/docs/oauth"
+    },
+    {
+      "title": "Authentication",
+      "url": "https://dev.frontapp.com/docs/authentication"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:55:59.383Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "front OAuth app create developer docs",
+        "front API OAuth 2.0 authorization client id",
+        "front OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth",
+          "url": "https://dev.frontapp.com/docs/oauth"
+        },
+        {
+          "title": "Authentication",
+          "url": "https://dev.frontapp.com/docs/authentication"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 3,
+      "searchOnly": false
+    }
+  }
+}

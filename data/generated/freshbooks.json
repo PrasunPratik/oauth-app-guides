@@ -1,0 +1,197 @@
+{
+  "slug": "freshbooks",
+  "app": "Freshbooks",
+  "website": "freshbooks.com",
+  "logo": "https://www.google.com/s2/favicons?domain=freshbooks.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 5 page(s) from Freshbooks's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. The docs mention a review step: check if it applies to you.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "Not published",
+    "review": "Optional"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is self-serve, and the docs mention a review or verification step.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "www.freshbooks.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://www.freshbooks.com/api/authentication",
+      "url": "https://www.freshbooks.com/api/authentication",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "How to create your FreshBooks app listing.",
+      "who": "you",
+      "source": "https://www.freshbooks.com/api/authentication",
+      "url": "https://www.freshbooks.com/api/authentication",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "They are redirected back to your website which you provided in the app settings (redirect URI), with a ‘code’ parameter in the URL known as the ‘authorization code’.",
+      "who": "you",
+      "source": "https://www.freshbooks.com/api/authentication",
+      "url": "https://www.freshbooks.com/api/authentication",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "The user reviews your app, the scopes it requests and provides consent to access their FreshBooks data on their behalf by clicking ‘Allow.’.",
+      "who": "you",
+      "source": "https://www.freshbooks.com/api/get-authenticated-on-the-freshbooks-api",
+      "url": "https://www.freshbooks.com/api/get-authenticated-on-the-freshbooks-api",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "When building your application, you have access to FreshBooks' App Review guide.",
+      "who": "you",
+      "source": "https://www.freshbooks.com/api/requirement-for-public-apps-on-the-freshbooks-app-store",
+      "url": "https://www.freshbooks.com/api/requirement-for-public-apps-on-the-freshbooks-app-store",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "How to create your FreshBooks app listing.",
+      "evidence": "sourced",
+      "source": "https://www.freshbooks.com/api/authentication"
+    },
+    {
+      "text": "They are redirected back to your website which you provided in the app settings (redirect URI), with a ‘code’ parameter in the URL known as the ‘authorization code’.",
+      "evidence": "sourced",
+      "source": "https://www.freshbooks.com/api/authentication"
+    },
+    {
+      "text": "The user reviews your app, the scopes it requests and provides consent to access their FreshBooks data on their behalf by clicking ‘Allow.’.",
+      "evidence": "sourced",
+      "source": "https://www.freshbooks.com/api/get-authenticated-on-the-freshbooks-api"
+    },
+    {
+      "text": "When building your application, you have access to FreshBooks' App Review guide.",
+      "evidence": "sourced",
+      "source": "https://www.freshbooks.com/api/requirement-for-public-apps-on-the-freshbooks-app-store"
+    },
+    {
+      "text": "We provide this guide so you have transparency, and are aware of the requirements before you submit your app for review.",
+      "evidence": "sourced",
+      "source": "https://www.freshbooks.com/api/requirement-for-public-apps-on-the-freshbooks-app-store"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "When building your application, you have access to FreshBooks' App Review guide.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://www.freshbooks.com/api/requirement-for-public-apps-on-the-freshbooks-app-store"
+    },
+    {
+      "title": "Review or verification",
+      "detail": "We provide this guide so you have transparency, and are aware of the requirements before you submit your app for review.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://www.freshbooks.com/api/requirement-for-public-apps-on-the-freshbooks-app-store"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Freshbooks page for the exact rule you hit. If you are still stuck, ask Freshbooks's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Authentication - FreshBooks",
+      "url": "https://www.freshbooks.com/api/authentication"
+    },
+    {
+      "title": "Get Authenticated On The FreshBooks API - FreshBooks",
+      "url": "https://www.freshbooks.com/api/get-authenticated-on-the-freshbooks-api"
+    },
+    {
+      "title": "Authorization Flow &mdash; freshbooks-sdk 1.3.0 documentation",
+      "url": "https://freshbooks-python-sdk.readthedocs.io/en/latest/user_guide/authorization.html"
+    },
+    {
+      "title": "Introduction - FreshBooks",
+      "url": "https://www.freshbooks.com/api/start"
+    },
+    {
+      "title": "Requirement for Public Apps on the FreshBooks AppStore - FreshBooks",
+      "url": "https://www.freshbooks.com/api/requirement-for-public-apps-on-the-freshbooks-app-store"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:45:55.024Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "freshbooks OAuth app create developer docs",
+        "freshbooks API OAuth 2.0 authorization client id",
+        "freshbooks OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Authentication - FreshBooks",
+          "url": "https://www.freshbooks.com/api/authentication"
+        },
+        {
+          "title": "Get Authenticated On The FreshBooks API - FreshBooks",
+          "url": "https://www.freshbooks.com/api/get-authenticated-on-the-freshbooks-api"
+        },
+        {
+          "title": "Authorization Flow &mdash; freshbooks-sdk 1.3.0 documentation",
+          "url": "https://freshbooks-python-sdk.readthedocs.io/en/latest/user_guide/authorization.html"
+        },
+        {
+          "title": "Introduction - FreshBooks",
+          "url": "https://www.freshbooks.com/api/start"
+        },
+        {
+          "title": "Requirement for Public Apps on the FreshBooks AppStore - FreshBooks",
+          "url": "https://www.freshbooks.com/api/requirement-for-public-apps-on-the-freshbooks-app-store"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

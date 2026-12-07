@@ -17,7 +17,7 @@ export const Guide = z.object({
   category: z.string(),
   summary: z.string(),
   headline: z.string(), // one line verdict, <= 80 chars
-  quick: z.object({ setup: z.string(), wait: z.string(), review: z.enum(["None", "Optional", "Required", "Unknown"]) }),
+  quick: z.object({ setup: z.string(), wait: z.string(), review: z.enum(["None", "Optional", "Required", "Unknown"]), now: z.string().optional(), approval: z.string().optional(), source: z.string().optional() }),
   difficulty: z.enum(["easy", "medium", "hard"]),
   difficultyWhy: z.string(),
   timeEstimate: z.object({
@@ -51,6 +51,7 @@ export const Guide = z.object({
       whatToDo: z.string(),
       evidence: Evidence,
       source: z.string().optional(),
+      step: z.number().optional(), // 1-based step it belongs to; steps.length + 2 = "Connect and test"
     }),
   ),
   variants: z

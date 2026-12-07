@@ -1,0 +1,201 @@
+{
+  "slug": "jira",
+  "app": "Jira",
+  "website": "atlassian.com",
+  "logo": "https://www.google.com/s2/favicons?domain=atlassian.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 7 page(s) from Jira's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. The docs mention a review step: check if it applies to you.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "Not published",
+    "review": "Required"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is self-serve, and the docs mention a review or verification step.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developer.atlassian.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "If not, this page will help you understand the details of our OAuth 2.0 implementation so you can create such an integration.",
+      "who": "you",
+      "source": "https://confluence.atlassian.com/adminjiraserver/jira-oauth-2-0-provider-api-1115659070.html",
+      "url": "https://confluence.atlassian.com/adminjiraserver/jira-oauth-2-0-provider-api-1115659070.html",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "If the user grants access, the user is directed to the callback URL with an authorization code.",
+      "who": "you",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "If the user granted access, the external service can now access data (within the specified scopes) from the Atlassian site on the user's behalf.",
+      "who": "you",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval.",
+      "who": "you",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "If not, this page will help you understand the details of our OAuth 2.0 implementation so you can create such an integration.",
+      "evidence": "sourced",
+      "source": "https://confluence.atlassian.com/adminjiraserver/jira-oauth-2-0-provider-api-1115659070.html"
+    },
+    {
+      "text": "If the user grants access, the user is directed to the callback URL with an authorization code.",
+      "evidence": "sourced",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+    },
+    {
+      "text": "If the user granted access, the external service can now access data (within the specified scopes) from the Atlassian site on the user's behalf.",
+      "evidence": "sourced",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+    },
+    {
+      "text": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval.",
+      "evidence": "sourced",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "Note, you don't need an informative Atlassian Marketplace listing to submit your integration for approval.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Jira page for the exact rule you hit. If you are still stuck, ask Jira's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth 2.0 (3LO) apps",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+    },
+    {
+      "title": "Jira OAuth 2.0 provider API | Administering Jira applications Data Center 11.3 | Atlassian",
+      "url": "https://confluence.atlassian.com/adminjiraserver/jira-oauth-2-0-provider-api-1115659070.html"
+    },
+    {
+      "title": "Setting up OAuth 2.0 integration | Atlassian Support | Atlassian Documentation",
+      "url": "https://confluence.atlassian.com/jiracore/setting-up-oauth-2-0-integration-1005784173.html"
+    },
+    {
+      "title": "Confluence",
+      "url": "https://appfire.atlassian.net/wiki/spaces/FD/pages/1801912394/Jira+OAuth+2.0+authentication+and+migration"
+    },
+    {
+      "title": "Create OAuth 2.0 credential for service accounts | Atlassian Support",
+      "url": "https://support.atlassian.com/user-management/docs/create-oauth-2-0-credential-for-service-accounts/"
+    },
+    {
+      "title": "Authenticate with a service account | Atlassian AI Gateway | Atlassian Support",
+      "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/authenticate-with-a-service-account/"
+    },
+    {
+      "title": "JIRA REST API Example OAuth Authentication 6291692",
+      "url": "https://developer.atlassian.com/server/jira/platform/jira-rest-api-example-oauth-authentication-6291692/"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:46:49.381Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "jira OAuth app create developer docs",
+        "jira API OAuth 2.0 authorization client id",
+        "jira OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth 2.0 (3LO) apps",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+        },
+        {
+          "title": "Jira OAuth 2.0 provider API | Administering Jira applications Data Center 11.3 | Atlassian",
+          "url": "https://confluence.atlassian.com/adminjiraserver/jira-oauth-2-0-provider-api-1115659070.html"
+        },
+        {
+          "title": "Setting up OAuth 2.0 integration | Atlassian Support | Atlassian Documentation",
+          "url": "https://confluence.atlassian.com/jiracore/setting-up-oauth-2-0-integration-1005784173.html"
+        },
+        {
+          "title": "Confluence",
+          "url": "https://appfire.atlassian.net/wiki/spaces/FD/pages/1801912394/Jira+OAuth+2.0+authentication+and+migration"
+        },
+        {
+          "title": "Create OAuth 2.0 credential for service accounts | Atlassian Support",
+          "url": "https://support.atlassian.com/user-management/docs/create-oauth-2-0-credential-for-service-accounts/"
+        },
+        {
+          "title": "Authenticate with a service account | Atlassian AI Gateway | Atlassian Support",
+          "url": "https://support.atlassian.com/atlassian-ai-gateway/docs/authenticate-with-a-service-account/"
+        },
+        {
+          "title": "JIRA REST API Example OAuth Authentication 6291692",
+          "url": "https://developer.atlassian.com/server/jira/platform/jira-rest-api-example-oauth-authentication-6291692/"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

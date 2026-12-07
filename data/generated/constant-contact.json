@@ -1,0 +1,178 @@
+{
+  "slug": "constant-contact",
+  "app": "Constant Contact",
+  "website": "constantcontact.com",
+  "logo": "https://www.google.com/s2/favicons?domain=constantcontact.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 7 page(s) from Constant Contact's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developer.constantcontact.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow",
+      "url": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "In order to use this flow, you must first create and configure a V3 API application.",
+      "who": "you",
+      "source": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow",
+      "url": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "After the user successfully grants your application access to their data, Constant Contact redirects the user to your chosen redirect URI and appends the access token.",
+      "who": "you",
+      "source": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow",
+      "url": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "Specify an arbitrary value. scope — Optional.",
+      "who": "you",
+      "source": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow",
+      "url": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "In order to use this flow, you must first create and configure a V3 API application.",
+      "evidence": "sourced",
+      "source": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow"
+    },
+    {
+      "text": "After the user successfully grants your application access to their data, Constant Contact redirects the user to your chosen redirect URI and appends the access token.",
+      "evidence": "sourced",
+      "source": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow"
+    },
+    {
+      "text": "Specify an arbitrary value. scope — Optional.",
+      "evidence": "sourced",
+      "source": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Constant Contact page for the exact rule you hit. If you are still stuck, ask Constant Contact's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth2 Implicit Flow",
+      "url": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow"
+    },
+    {
+      "title": "OAuth2 Overview",
+      "url": "https://developer.constantcontact.com/api_guide/auth_overview.html"
+    },
+    {
+      "title": "OAuth2 Authorization Code Flow",
+      "url": "https://developer.constantcontact.com/api_guide/server_flow.html"
+    },
+    {
+      "title": "Authentication | Constant Contact Developer",
+      "url": "https://v2.developer.constantcontact.com/docs/authentication/authentication.html"
+    },
+    {
+      "title": "OAuth 2.0 Server Flow | Constant Contact Developer",
+      "url": "https://v2.developer.constantcontact.com/docs/authentication/oauth-2.0-server-flow.html"
+    },
+    {
+      "title": "OAuth2 Authorization Code Flow",
+      "url": "https://v3.developer.constantcontact.com/api_guide/oauth2-authorization/server-flow"
+    },
+    {
+      "title": "OAuth2 PKCE Flow",
+      "url": "https://v3.developer.constantcontact.com/api_guide/oauth2-authorization/pkce-flow"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:44:55.099Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "constant contact OAuth app create developer docs",
+        "constant contact API OAuth 2.0 authorization client id",
+        "constant contact OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth2 Implicit Flow",
+          "url": "https://developer.constantcontact.com/api_guide/oauth2-authorization/client-flow"
+        },
+        {
+          "title": "OAuth2 Overview",
+          "url": "https://developer.constantcontact.com/api_guide/auth_overview.html"
+        },
+        {
+          "title": "OAuth2 Authorization Code Flow",
+          "url": "https://developer.constantcontact.com/api_guide/server_flow.html"
+        },
+        {
+          "title": "Authentication | Constant Contact Developer",
+          "url": "https://v2.developer.constantcontact.com/docs/authentication/authentication.html"
+        },
+        {
+          "title": "OAuth 2.0 Server Flow | Constant Contact Developer",
+          "url": "https://v2.developer.constantcontact.com/docs/authentication/oauth-2.0-server-flow.html"
+        },
+        {
+          "title": "OAuth2 Authorization Code Flow",
+          "url": "https://v3.developer.constantcontact.com/api_guide/oauth2-authorization/server-flow"
+        },
+        {
+          "title": "OAuth2 PKCE Flow",
+          "url": "https://v3.developer.constantcontact.com/api_guide/oauth2-authorization/pkce-flow"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

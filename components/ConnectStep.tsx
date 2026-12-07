@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
-import { Check, Copy, ExternalLink, Loader2, PartyPopper, Plug, ShieldCheck } from "lucide-react";
+import { Check, Copy, ExternalLink, Loader2, Plug, ShieldCheck } from "lucide-react";
 
 type Info = {
   title: string;
@@ -12,47 +11,43 @@ type Info = {
 
 // The last step of every guide: hand the new OAuth app to whatever runs the agent, then let a user approve.
 // "Test the connection" is a simulated consent screen: no account, credential or token is used.
-export default function ConnectStep({ app, logo, info, n, done, onDone, review }: { app: string; logo?: string; info: Info; n: number; done: boolean; onDone: () => void; review: boolean }) {
+export default function ConnectStep({ app, logo, info, done, onDone, after }: { app: string; logo?: string; info: Info; n: number; done: boolean; onDone: () => void; review: boolean; after?: string }) {
   const [mode, setMode] = useState<"composio" | "own">("composio");
   const [phase, setPhase] = useState<"idle" | "consent" | "exchanging" | "connected">(done ? "connected" : "idle");
-  const allow = () => { setPhase("exchanging"); setTimeout(() => { setPhase("connected"); onDone(); }, 1100); };
+  const allow = () => { setPhase("exchanging"); setTimeout(() => { setPhase("connected"); if (!after) onDone(); }, 1100); };
   const steps = mode === "composio" ? info.composio.steps : info.ownCode.steps;
   const uri = mode === "composio" ? info.composio.redirectUri : info.ownCode.redirectUri;
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Step {n} of {n} · Final</span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-medium text-violet-700"><Plug className="h-3 w-3" />Agent or you</span>
-      </div>
-      <h3 className="mt-2 text-xl font-semibold leading-tight tracking-tight">{info.title}</h3>
-      <p className="mt-2 max-w-prose text-sm leading-relaxed text-neutral-600">Your OAuth app exists. Give its client ID and secret to whatever runs your agent, then let a user approve access on {app}&apos;s consent screen.</p>
+      <p className="max-w-prose text-sm text-neutral-700">Paste this redirect URI in your {app} app, then add your keys where your agent runs.</p>
 
-      <div role="tablist" aria-label="Where your agent runs" className="mt-4 inline-flex rounded-lg bg-neutral-100 p-1 text-sm">
+      <div role="tablist" aria-label="Where your agent runs" className="mt-3 inline-flex rounded-lg bg-neutral-100 p-1 text-sm">
         {([["composio", "With Composio"], ["own", "Your own code"]] as const).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={mode === k} onClick={() => setMode(k)} className={`min-h-8 rounded-md px-3 font-medium ${mode === k ? "bg-white shadow-sm" : "text-neutral-600"}`}>{l}</button>
         ))}
       </div>
 
       <div className="mt-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Redirect URI to paste in the {app} OAuth app</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Redirect URI</p>
         <CopyField value={uri} />
       </div>
-      <ol className="mt-4 space-y-2 text-sm text-neutral-700">
-        {steps.map((s, i) => <li key={i} className="flex gap-2.5"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-neutral-100 text-[11px] font-semibold text-neutral-600">{i + 1}</span><span>{s}</span></li>)}
-      </ol>
+      <details className="mt-3 text-sm">
+        <summary className="cursor-pointer font-medium text-neutral-600 hover:text-foreground">How it works</summary>
+        <ol className="mt-2 space-y-2 text-neutral-700">
+          {steps.map((s, i) => <li key={i} className="flex gap-2.5"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-neutral-100 text-[11px] font-semibold text-neutral-600">{i + 1}</span><span>{s}</span></li>)}
+        </ol>
+      </details>
       {mode === "own" && <div className="mt-3"><p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Server-side environment variables</p><CopyField value={info.ownCode.env} multiline /></div>}
       {mode === "composio" && <a href={info.composio.docs} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-8 items-center gap-1 text-sm font-medium text-primary hover:underline">Composio docs: custom auth configs<ExternalLink className="h-3.5 w-3.5" /></a>}
 
       {/* Simulated end of the flow */}
       <div className="mt-5 rounded-xl border border-border bg-neutral-50 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-semibold">Test the connection</p>
-          <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-800" title="Simulated: no real account, credential or token is used">Demo</span>
+          <p className="text-sm font-semibold">Try it as your user</p>
         </div>
         {phase === "idle" && (
           <>
-            <p className="mt-1 text-sm text-neutral-600">See what your user sees when your agent asks to connect {app}.</p>
             <button onClick={() => setPhase("consent")} className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-neutral-950 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800"><Plug className="h-4 w-4" />Connect a test user</button>
           </>
         )}
@@ -82,18 +77,13 @@ export default function ConnectStep({ app, logo, info, n, done, onDone, review }
             <button onClick={() => setPhase("idle")} className="mt-1 text-xs font-medium text-neutral-500 underline">Run the test again</button>
           </div>
         )}
-        <p className="mt-3 text-xs text-neutral-500">{info.test}</p>
       </div>
 
       {phase === "connected" && (
-        <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-          <p className="flex items-center gap-2 text-lg font-semibold text-emerald-900"><PartyPopper className="h-5 w-5" />Setup complete</p>
-          <p className="mt-1 text-sm text-emerald-900">Your {app} OAuth app is created{review ? ", sent for review," : ""} and connected. Your agent can now act in {app} for every user who clicks Allow.</p>
-          {review && <p className="mt-1 text-sm text-emerald-900">Until the review is approved, test with your own account and the provider&apos;s test-user limits.</p>}
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/" className="rounded-lg bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-800">Set up another app</Link>
-            <Link href="/connect" className="rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-100">Let your AI tool do the next one</Link>
-          </div>
+        <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          <p className="font-semibold">Connected</p>
+          <p className="mt-0.5">It works for you and your test users now.{after ? ` Next, ${after.toLowerCase()} so every user can connect.` : ""}</p>
+          {after && !done && <button onClick={onDone} className="mt-3 inline-flex min-h-9 items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800">Next: {after}</button>}
         </div>
       )}
     </div>

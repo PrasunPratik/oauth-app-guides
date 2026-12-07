@@ -1,0 +1,213 @@
+{
+  "slug": "figma",
+  "app": "Figma",
+  "website": "figma.com",
+  "logo": "https://www.google.com/s2/favicons?domain=figma.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 7 page(s) from Figma's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. The docs mention a review step: check if it applies to you.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "Not published",
+    "review": "Required"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is self-serve, and the docs mention a review or verification step.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developers.figma.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developers.figma.com/docs/rest-api/authentication/",
+      "url": "https://developers.figma.com/docs/rest-api/authentication/",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "You’d create an OAuth app, configure OAuth 2, exchange tokens on behalf of the user, and then use the access token for that user to make requests to the Library Analytics API.",
+      "who": "you",
+      "source": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "This will involve configuring a redirect URL that points to your server.",
+      "who": "you",
+      "source": "https://developers.figma.com/docs/plugins/oauth-with-plugins/",
+      "url": "https://developers.figma.com/docs/plugins/oauth-with-plugins/",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "For OAuth apps and tokens, you’ll specify what scopes you want to permit.",
+      "who": "you",
+      "source": "https://developers.figma.com/docs/rest-api/authentication/",
+      "url": "https://developers.figma.com/docs/rest-api/authentication/",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.",
+      "who": "you",
+      "source": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps/",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "You’d create an OAuth app, configure OAuth 2, exchange tokens on behalf of the user, and then use the access token for that user to make requests to the Library Analytics API.",
+      "evidence": "sourced",
+      "source": "https://developers.figma.com/docs/rest-api/oauth-apps/"
+    },
+    {
+      "text": "This will involve configuring a redirect URL that points to your server.",
+      "evidence": "sourced",
+      "source": "https://developers.figma.com/docs/plugins/oauth-with-plugins/"
+    },
+    {
+      "text": "For OAuth apps and tokens, you’ll specify what scopes you want to permit.",
+      "evidence": "sourced",
+      "source": "https://developers.figma.com/docs/rest-api/authentication/"
+    },
+    {
+      "text": "Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.",
+      "evidence": "sourced",
+      "source": "https://developers.figma.com/docs/rest-api/oauth-apps/"
+    },
+    {
+      "text": "You should also read Figma's App review guidelines to ensure your application meets the requirements.",
+      "evidence": "sourced",
+      "source": "https://developers.figma.com/docs/rest-api/republish-oauth-apps/"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "Enter all the steps that are required for in order for the OAuth app reviewer to successfully test your application and understand its features.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developers.figma.com/docs/rest-api/oauth-apps/"
+    },
+    {
+      "title": "Review or verification",
+      "detail": "You should also read Figma's App review guidelines to ensure your application meets the requirements.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developers.figma.com/docs/rest-api/republish-oauth-apps/"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Figma page for the exact rule you hit. If you are still stuck, ask Figma's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Authentication | Developer Docs",
+      "url": "https://developers.figma.com/docs/rest-api/authentication/"
+    },
+    {
+      "title": "OAuth with Plugins | Developer Docs",
+      "url": "https://developers.figma.com/docs/plugins/oauth-with-plugins/"
+    },
+    {
+      "title": "OAuth apps | Developer Docs",
+      "url": "https://developers.figma.com/docs/rest-api/oauth-apps/"
+    },
+    {
+      "title": "Re-publish OAuth Apps | Developer Docs",
+      "url": "https://developers.figma.com/docs/rest-api/republish-oauth-apps/"
+    },
+    {
+      "title": "Unsure how to fill out the body of the POST in Oauth2.0 | Figma Forum",
+      "url": "https://forum.figma.com/ask-the-community-7/unsure-how-to-fill-out-the-body-of-the-post-in-oauth2-0-33052"
+    },
+    {
+      "title": "OAuth app with valid client_id returns &quot;doesn&#039;t exist&quot; on figma.com/oauth e",
+      "url": "https://forum.figma.com/report-a-problem-6/oauth-app-with-valid-client-id-returns-doesn-t-exist-on-figma-com-oauth-endpoint-private-app-published-to-team-53959"
+    },
+    {
+      "title": "How long does Figma OAuth app approval usually take, and is there any way to speed up the ",
+      "url": "https://forum.figma.com/report-a-problem-6/how-long-does-figma-oauth-app-approval-usually-take-and-is-there-any-way-to-speed-up-the-review-process-53759"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:45:45.019Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "figma OAuth app create developer docs",
+        "figma API OAuth 2.0 authorization client id",
+        "figma OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Authentication | Developer Docs",
+          "url": "https://developers.figma.com/docs/rest-api/authentication/"
+        },
+        {
+          "title": "OAuth with Plugins | Developer Docs",
+          "url": "https://developers.figma.com/docs/plugins/oauth-with-plugins/"
+        },
+        {
+          "title": "OAuth apps | Developer Docs",
+          "url": "https://developers.figma.com/docs/rest-api/oauth-apps/"
+        },
+        {
+          "title": "Re-publish OAuth Apps | Developer Docs",
+          "url": "https://developers.figma.com/docs/rest-api/republish-oauth-apps/"
+        },
+        {
+          "title": "Unsure how to fill out the body of the POST in Oauth2.0 | Figma Forum",
+          "url": "https://forum.figma.com/ask-the-community-7/unsure-how-to-fill-out-the-body-of-the-post-in-oauth2-0-33052"
+        },
+        {
+          "title": "OAuth app with valid client_id returns &quot;doesn&#039;t exist&quot; on figma.com/oauth e",
+          "url": "https://forum.figma.com/report-a-problem-6/oauth-app-with-valid-client-id-returns-doesn-t-exist-on-figma-com-oauth-endpoint-private-app-published-to-team-53959"
+        },
+        {
+          "title": "How long does Figma OAuth app approval usually take, and is there any way to speed up the ",
+          "url": "https://forum.figma.com/report-a-problem-6/how-long-does-figma-oauth-app-approval-usually-take-and-is-there-any-way-to-speed-up-the-review-process-53759"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "slug": "dialpad",
+  "app": "Dialpad",
+  "website": "dialpad.com",
+  "logo": "https://www.google.com/s2/favicons?domain=dialpad.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 2 page(s) from Dialpad's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developers.dialpad.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developers.dialpad.com/docs/oauth",
+      "url": "https://developers.dialpad.com/docs/oauth",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "In order to use OAuth you must first register an OAuth application with Dialpad.",
+      "who": "you",
+      "source": "https://developers.dialpad.com/docs/oauth",
+      "url": "https://developers.dialpad.com/docs/oauth",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "You will be asked to provide redirect URI(s) for the callback part of the OAuth flow and any special scopes you would like to use.",
+      "who": "you",
+      "source": "https://developers.dialpad.com/docs/oauth",
+      "url": "https://developers.dialpad.com/docs/oauth",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "(optional) scope: Additional scopes to request (space separated).",
+      "who": "you",
+      "source": "https://developers.dialpad.com/docs/oauth",
+      "url": "https://developers.dialpad.com/docs/oauth",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "In order to use OAuth you must first register an OAuth application with Dialpad.",
+      "evidence": "sourced",
+      "source": "https://developers.dialpad.com/docs/oauth"
+    },
+    {
+      "text": "You will be asked to provide redirect URI(s) for the callback part of the OAuth flow and any special scopes you would like to use.",
+      "evidence": "sourced",
+      "source": "https://developers.dialpad.com/docs/oauth"
+    },
+    {
+      "text": "(optional) scope: Additional scopes to request (space separated).",
+      "evidence": "sourced",
+      "source": "https://developers.dialpad.com/docs/oauth"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Dialpad page for the exact rule you hit. If you are still stuck, ask Dialpad's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Token Generation via OAuth",
+      "url": "https://developers.dialpad.com/docs/oauth"
+    },
+    {
+      "title": "Authentication Basics",
+      "url": "https://developers.dialpad.com/docs/authentication-basics"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:45:23.860Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "dialpad OAuth app create developer docs",
+        "dialpad API OAuth 2.0 authorization client id",
+        "dialpad OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Token Generation via OAuth",
+          "url": "https://developers.dialpad.com/docs/oauth"
+        },
+        {
+          "title": "Authentication Basics",
+          "url": "https://developers.dialpad.com/docs/authentication-basics"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 5,
+      "searchOnly": false
+    }
+  }
+}

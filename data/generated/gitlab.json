@@ -1,0 +1,178 @@
+{
+  "slug": "gitlab",
+  "app": "Gitlab",
+  "website": "gitlab.com",
+  "logo": "https://www.google.com/s2/favicons?domain=gitlab.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 7 page(s) from Gitlab's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "docs.gitlab.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://docs.gitlab.com/api/oauth2/",
+      "url": "https://docs.gitlab.com/api/oauth2/",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "To create a new application for your user:.",
+      "who": "you",
+      "source": "https://docs.gitlab.com/integration/oauth_provider/",
+      "url": "https://docs.gitlab.com/integration/oauth_provider/",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "For development, GitLab allows insecure HTTP redirect URIs.",
+      "who": "you",
+      "source": "https://docs.gitlab.com/api/oauth2/",
+      "url": "https://docs.gitlab.com/api/oauth2/",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "During registration, by enabling proper scopes, you can limit the range of resources which the application can access.",
+      "who": "you",
+      "source": "https://docs.gitlab.com/api/oauth2/",
+      "url": "https://docs.gitlab.com/api/oauth2/",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "To create a new application for your user:.",
+      "evidence": "sourced",
+      "source": "https://docs.gitlab.com/integration/oauth_provider/"
+    },
+    {
+      "text": "For development, GitLab allows insecure HTTP redirect URIs.",
+      "evidence": "sourced",
+      "source": "https://docs.gitlab.com/api/oauth2/"
+    },
+    {
+      "text": "During registration, by enabling proper scopes, you can limit the range of resources which the application can access.",
+      "evidence": "sourced",
+      "source": "https://docs.gitlab.com/api/oauth2/"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Gitlab page for the exact rule you hit. If you are still stuck, ask Gitlab's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth 2.0 identity provider API | GitLab Docs",
+      "url": "https://docs.gitlab.com/api/oauth2/"
+    },
+    {
+      "title": "Configure GitLab as an OAuth 2.0 authentication identity provider | GitLab Docs",
+      "url": "https://docs.gitlab.com/integration/oauth_provider/"
+    },
+    {
+      "title": "OAuth 2.0 identity provider API | GitLab",
+      "url": "https://docs.gitlab.co.jp/ee/api/oauth2.html"
+    },
+    {
+      "title": "Configure GitLab as an OAuth 2.0 authentication identity provider | GitLab",
+      "url": "https://docs.gitlab.co.jp/ee/integration/oauth_provider.html"
+    },
+    {
+      "title": "doc/api/rest/authentication.md · master · GitLab.org / GitLab · GitLab",
+      "url": "https://gitlab.com/gitlab-org/gitlab/-/blob/master/doc/api/rest/authentication.md"
+    },
+    {
+      "title": "Oauth2 · Api · Help · GitLab",
+      "url": "https://gitlab.ue-one.com/help/api/oauth2.md"
+    },
+    {
+      "title": "Oauth2 · Api · Help · GitLab",
+      "url": "https://git.rm-apps-gitlab.com/help/api/oauth2.md"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:46:28.571Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "gitlab OAuth app create developer docs",
+        "gitlab API OAuth 2.0 authorization client id",
+        "gitlab OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth 2.0 identity provider API | GitLab Docs",
+          "url": "https://docs.gitlab.com/api/oauth2/"
+        },
+        {
+          "title": "Configure GitLab as an OAuth 2.0 authentication identity provider | GitLab Docs",
+          "url": "https://docs.gitlab.com/integration/oauth_provider/"
+        },
+        {
+          "title": "OAuth 2.0 identity provider API | GitLab",
+          "url": "https://docs.gitlab.co.jp/ee/api/oauth2.html"
+        },
+        {
+          "title": "Configure GitLab as an OAuth 2.0 authentication identity provider | GitLab",
+          "url": "https://docs.gitlab.co.jp/ee/integration/oauth_provider.html"
+        },
+        {
+          "title": "doc/api/rest/authentication.md · master · GitLab.org / GitLab · GitLab",
+          "url": "https://gitlab.com/gitlab-org/gitlab/-/blob/master/doc/api/rest/authentication.md"
+        },
+        {
+          "title": "Oauth2 · Api · Help · GitLab",
+          "url": "https://gitlab.ue-one.com/help/api/oauth2.md"
+        },
+        {
+          "title": "Oauth2 · Api · Help · GitLab",
+          "url": "https://git.rm-apps-gitlab.com/help/api/oauth2.md"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

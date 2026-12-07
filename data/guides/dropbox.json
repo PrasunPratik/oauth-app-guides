@@ -5,16 +5,19 @@
   "logo": "/logos/dropbox.svg",
   "category": "Storage",
   "summary": "Create an app in the Dropbox Developer Console, pick permissions and get an app key and secret. Development apps work immediately for up to 500 users, but any app that links users needs production approval from Dropbox.",
-  "headline": "Self-serve to start. Production approval is needed to scale.",
+  "headline": "Instant to start. Production approval after 50 users.",
   "quick": {
-    "setup": "~15 min",
+    "setup": "~5 min",
     "wait": "Not published",
-    "review": "Required"
+    "review": "Required",
+    "now": "Development mode, early users",
+    "approval": "After 50 users: production approval within 2 weeks, time not published",
+    "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
   },
   "difficulty": "medium",
-  "difficultyWhy": "Setup is self-serve, but production approval is required once 50 users link, and Dropbox publishes no review time.",
+  "difficultyWhy": "Creating the app takes about 5 min. Approval: After 50 users: production approval within 2 weeks, time not published.",
   "timeEstimate": {
-    "setup": "~15 minutes for a person (estimate)",
+    "setup": "About 5 min",
     "approval": "Not published",
     "approvalEvidence": "sourced"
   },

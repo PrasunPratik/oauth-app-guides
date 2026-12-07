@@ -1,0 +1,178 @@
+{
+  "slug": "airtable",
+  "app": "Airtable",
+  "website": "airtable.com",
+  "logo": "https://www.google.com/s2/favicons?domain=airtable.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 7 page(s) from Airtable's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "airtable.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Refer to [this guide](/guides/oauth-integrations) for how to register an OAuth integration with Airtable.",
+      "who": "you",
+      "source": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "Must exactly match a redirect URI associated with your integration.",
+      "who": "you",
+      "source": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "url": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "Under Scopes, select the permissions that your integration requires.",
+      "who": "you",
+      "source": "https://docs.aws.amazon.com/quick/latest/userguide/airtable-integration.html",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/airtable-integration.html",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Refer to [this guide](/guides/oauth-integrations) for how to register an OAuth integration with Airtable.",
+      "evidence": "sourced",
+      "source": "https://airtable.com/developers/web/api/oauth-reference.md"
+    },
+    {
+      "text": "Must exactly match a redirect URI associated with your integration.",
+      "evidence": "sourced",
+      "source": "https://airtable.com/developers/web/api/oauth-reference.md"
+    },
+    {
+      "text": "Under Scopes, select the permissions that your integration requires.",
+      "evidence": "sourced",
+      "source": "https://docs.aws.amazon.com/quick/latest/userguide/airtable-integration.html"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Airtable page for the exact rule you hit. If you are still stuck, ask Airtable's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Airtable integration - AWS Quick",
+      "url": "https://docs.aws.amazon.com/quick/latest/userguide/airtable-integration.html"
+    },
+    {
+      "title": "https://airtable.com/developers/web/api/oauth-reference.md",
+      "url": "https://airtable.com/developers/web/api/oauth-reference.md"
+    },
+    {
+      "title": "Airtable Web API",
+      "url": "https://airtable.com/developers/web/api/oauth-reference"
+    },
+    {
+      "title": "Third-party integrations via OAuth overview | Airtable Help Center",
+      "url": "https://support.airtable.com/articles/6811769763-third-party-integrations-via-oauth-overview"
+    },
+    {
+      "title": "oAuth application | Airtable Community",
+      "url": "https://community.airtable.com/development-apis-11/oauth-application-6995"
+    },
+    {
+      "title": "New Beta: New API authentication methods, endpoints, and public API docs | Airtable Commun",
+      "url": "https://community.airtable.com/announcements-6/new-beta-new-api-authentication-methods-endpoints-and-public-api-docs-1442"
+    },
+    {
+      "title": "Test OAuth in Postman | Airtable Community",
+      "url": "https://community.airtable.com/development-apis-11/test-oauth-in-postman-3625"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:43:09.909Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "airtable OAuth app create developer docs",
+        "airtable API OAuth 2.0 authorization client id",
+        "airtable OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Airtable integration - AWS Quick",
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/airtable-integration.html"
+        },
+        {
+          "title": "https://airtable.com/developers/web/api/oauth-reference.md",
+          "url": "https://airtable.com/developers/web/api/oauth-reference.md"
+        },
+        {
+          "title": "Airtable Web API",
+          "url": "https://airtable.com/developers/web/api/oauth-reference"
+        },
+        {
+          "title": "Third-party integrations via OAuth overview | Airtable Help Center",
+          "url": "https://support.airtable.com/articles/6811769763-third-party-integrations-via-oauth-overview"
+        },
+        {
+          "title": "oAuth application | Airtable Community",
+          "url": "https://community.airtable.com/development-apis-11/oauth-application-6995"
+        },
+        {
+          "title": "New Beta: New API authentication methods, endpoints, and public API docs | Airtable Commun",
+          "url": "https://community.airtable.com/announcements-6/new-beta-new-api-authentication-methods-endpoints-and-public-api-docs-1442"
+        },
+        {
+          "title": "Test OAuth in Postman | Airtable Community",
+          "url": "https://community.airtable.com/development-apis-11/test-oauth-in-postman-3625"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

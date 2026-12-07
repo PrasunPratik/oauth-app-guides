@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 export function GET(req: Request) {
   const o = new URL(req.url).origin;
-  return new Response(`# OAuth Guides
+  return new Response(`# OG (OAuth Guide)
 Step-by-step guides for creating a provider OAuth app (so an AI agent can act in Gmail, Slack, HubSpot...) and getting it approved. Each step says whether an agent or a human does it and whether it was tested, sourced or unverified. Every guide ends with how to connect the agent.
 
 ## MCP server

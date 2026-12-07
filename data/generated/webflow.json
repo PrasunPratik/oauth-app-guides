@@ -1,0 +1,154 @@
+{
+  "slug": "webflow",
+  "app": "Webflow",
+  "website": "webflow.com",
+  "logo": "https://www.google.com/s2/favicons?domain=webflow.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 2 page(s) from Webflow's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. The docs mention a review step: check if it applies to you.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "Not published",
+    "review": "Optional"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is self-serve, and the docs mention a review or verification step.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developers.webflow.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developers.webflow.com/data/reference/oauth-app",
+      "url": "https://developers.webflow.com/data/reference/oauth-app",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Look for a \"create app\" or \"register application\" option in Webflow's developer console. No matching sentence was found on the pages read.",
+      "who": "you",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "unverified"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "User authorization: Once the user grants authorization, Webflow redirects them back to your App via a redirect URI specified during the app setup, adding a code parameter to the query string.",
+      "who": "you",
+      "source": "https://developers.webflow.com/data/reference/oauth-app",
+      "url": "https://developers.webflow.com/data/reference/oauth-app",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "At authorization time, Webflow only validates that the Install/OAuth URL doesn’t request scopes beyond those configured in your app settings — if it does, authorization fails with an error.",
+      "who": "you",
+      "source": "https://developers.webflow.com/data/reference/oauth-app",
+      "url": "https://developers.webflow.com/data/reference/oauth-app",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "App Marketplace Submission: Supply this link in your application to the App marketplace.",
+      "who": "you",
+      "source": "https://developers.webflow.com/data/reference/oauth-app",
+      "url": "https://developers.webflow.com/data/reference/oauth-app",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "User authorization: Once the user grants authorization, Webflow redirects them back to your App via a redirect URI specified during the app setup, adding a code parameter to the query string.",
+      "evidence": "sourced",
+      "source": "https://developers.webflow.com/data/reference/oauth-app"
+    },
+    {
+      "text": "At authorization time, Webflow only validates that the Install/OAuth URL doesn’t request scopes beyond those configured in your app settings — if it does, authorization fails with an error.",
+      "evidence": "sourced",
+      "source": "https://developers.webflow.com/data/reference/oauth-app"
+    },
+    {
+      "text": "App Marketplace Submission: Supply this link in your application to the App marketplace.",
+      "evidence": "sourced",
+      "source": "https://developers.webflow.com/data/reference/oauth-app"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "App Marketplace Submission: Supply this link in your application to the App marketplace.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developers.webflow.com/data/reference/oauth-app"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Webflow page for the exact rule you hit. If you are still stuck, ask Webflow's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth | Webflow Developer Documentation",
+      "url": "https://developers.webflow.com/data/reference/oauth-app"
+    },
+    {
+      "title": "Authentication | Webflow Developer Documentation",
+      "url": "https://developers.webflow.com/data/reference/authentication"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:58:52.887Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "webflow OAuth app create developer docs",
+        "webflow API OAuth 2.0 authorization client id",
+        "webflow OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth | Webflow Developer Documentation",
+          "url": "https://developers.webflow.com/data/reference/oauth-app"
+        },
+        {
+          "title": "Authentication | Webflow Developer Documentation",
+          "url": "https://developers.webflow.com/data/reference/authentication"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 3,
+      "searchOnly": false
+    }
+  }
+}

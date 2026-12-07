@@ -5,17 +5,20 @@
   "logo": "/logos/microsoft.svg",
   "category": "Productivity / Identity",
   "summary": "Register an app in Microsoft Entra ID for Microsoft Graph and Outlook sign-in. Registration is self-serve. Publisher verification and tenant admin consent are what gate multi-tenant use.",
-  "headline": "Self-serve to register. Verification and admin consent gate real use.",
+  "headline": "Instant. Other organizations may need admin consent.",
   "quick": {
-    "setup": "~15-30 min",
-    "wait": "Not published",
-    "review": "Optional"
+    "setup": "~5 min",
+    "wait": "Minutes once eligible",
+    "review": "Optional",
+    "now": "Your own organization",
+    "approval": "Other organizations: admin consent or a verified publisher (minutes once eligible)",
+    "source": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
   },
   "difficulty": "medium",
-  "difficultyWhy": "Registration is quick, but a multi-tenant app needs a verified Cloud Partner Program account, a matching domain and admin consent to avoid warnings and blocks.",
+  "difficultyWhy": "Creating the app takes about 5 min. Approval: Other organizations: admin consent or a verified publisher (minutes once eligible).",
   "timeEstimate": {
-    "setup": "~15-30 minutes for registration (estimate); more if you also verify the publisher",
-    "approval": "Not published for Cloud Partner Program account verification. Docs say developers who already meet the requirements can be verified in minutes.",
+    "setup": "About 5 min",
+    "approval": "Minutes once eligible",
     "approvalEvidence": "sourced"
   },
   "needsApproval": false,

@@ -1,0 +1,10 @@
+import { chromium } from "playwright-core";
+const BASE = "https://oauth-guides-two.vercel.app";
+const b = await chromium.launch({ channel: "chrome" }); const c = await b.newContext({ viewport: { width: 1300, height: 900 } });
+await c.addCookies([{ name: "og_user", value: encodeURIComponent(JSON.stringify({ name: "A B", email: "a@b.c", company: "x" })), url: BASE }]);
+const p = await c.newPage(); await p.goto(`${BASE}/guide/slack#agent`); await p.waitForTimeout(2500);
+await p.getByRole("button", { name: "Demo", exact: true }).click(); await p.waitForTimeout(500);
+console.log("Start demo visible:", await p.getByRole("button", { name: "Start demo" }).isVisible(), "| old:", (await p.content()).includes("Watch it run"));
+await p.getByText("See how an AI agent").scrollIntoViewIfNeeded();
+await p.screenshot({ path: "/private/tmp/claude-501/s/176293761011/scratchpad/demo-tab.png" });
+await b.close();

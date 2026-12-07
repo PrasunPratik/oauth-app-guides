@@ -1,0 +1,140 @@
+{
+  "slug": "mailchimp",
+  "app": "Mailchimp",
+  "website": "mailchimp.com",
+  "logo": "https://www.google.com/s2/favicons?domain=mailchimp.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 4 page(s) from Mailchimp's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "mailchimp.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+      "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Look for a \"create app\" or \"register application\" option in Mailchimp's developer console. No matching sentence was found on the pages read.",
+      "who": "you",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "unverified"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "A redirect URI for your application, the URL Mailchimp sends users back to after they authorize your application.",
+      "who": "you",
+      "source": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+      "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "Request only the permissions you need. No matching sentence was found on the pages read.",
+      "who": "you",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "unverified"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "A redirect URI for your application, the URL Mailchimp sends users back to after they authorize your application.",
+      "evidence": "sourced",
+      "source": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Mailchimp page for the exact rule you hit. If you are still stuck, ask Mailchimp's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Set up an OAuth app | Mailchimp | Developer",
+      "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app"
+    },
+    {
+      "title": "OAuth 2 | Mailchimp | Developer",
+      "url": "https://mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2"
+    },
+    {
+      "title": "Authentication | Mailchimp | Developer",
+      "url": "https://mailchimp.com/developer/marketing/api-concepts/authentication"
+    },
+    {
+      "title": "Generate your API key | Mailchimp | Developer",
+      "url": "https://mailchimp.com/developer/marketing/build/get-started/generate-your-api-key"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:47:24.710Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "mailchimp OAuth app create developer docs",
+        "mailchimp API OAuth 2.0 authorization client id",
+        "mailchimp OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Set up an OAuth app | Mailchimp | Developer",
+          "url": "https://mailchimp.com/developer/marketing/build/start-developing/set-up-an-oauth-app"
+        },
+        {
+          "title": "OAuth 2 | Mailchimp | Developer",
+          "url": "https://mailchimp.com/developer/marketing/api-concepts/authentication/oauth-2"
+        },
+        {
+          "title": "Authentication | Mailchimp | Developer",
+          "url": "https://mailchimp.com/developer/marketing/api-concepts/authentication"
+        },
+        {
+          "title": "Generate your API key | Mailchimp | Developer",
+          "url": "https://mailchimp.com/developer/marketing/build/get-started/generate-your-api-key"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

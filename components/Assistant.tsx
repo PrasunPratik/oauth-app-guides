@@ -49,7 +49,7 @@ export default function Assistant() {
   }
 
   return (
-    <div className="no-print fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 z-50 sm:bottom-4 sm:right-4 flex flex-col items-end gap-3">
+    <div className="no-print fixed bottom-20 right-3 z-50 md:bottom-4 md:right-4 flex flex-col items-end gap-3">
       {open && (
         <div className="flex h-[min(34rem,calc(100dvh-6rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
           <div className="flex items-center justify-between border-b border-border px-4 py-3">

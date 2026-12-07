@@ -5,16 +5,19 @@
   "logo": "/logos/shopify.svg",
   "category": "Commerce",
   "summary": "Build a public Shopify app that installs through OAuth, then submit it to the Shopify App Store review team. Development works on dev stores right away, but listing needs passing checks, a listing and a review with no published timeline.",
-  "headline": "Self-serve to build. App Store review has no published time.",
+  "headline": "Instant for one store. The App Store needs review.",
   "quick": {
-    "setup": "Days to weeks",
+    "setup": "~10 min",
     "wait": "Not published",
-    "review": "Required"
+    "review": "Required",
+    "now": "One store, no review",
+    "approval": "Shopify App Store: time not published",
+    "source": "https://shopify.dev/docs/apps/launch/distribution"
   },
-  "difficulty": "hard",
-  "difficultyWhy": "Many mandatory requirements (billing, webhooks, listing, screencast), submission limits for new apps, and no published review time.",
+  "difficulty": "medium",
+  "difficultyWhy": "Creating the app takes about 10 min. Approval: Shopify App Store: time not published.",
   "timeEstimate": {
-    "setup": "Days to weeks, mostly building and preparing the listing (estimate)",
+    "setup": "About 10 min",
     "approval": "Not published",
     "approvalEvidence": "sourced"
   },

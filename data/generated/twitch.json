@@ -1,0 +1,138 @@
+{
+  "slug": "twitch",
+  "app": "Twitch",
+  "website": "dev.twitch.tv",
+  "logo": "https://www.google.com/s2/favicons?domain=dev.twitch.tv&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 2 page(s) from Twitch's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "dev.twitch.tv is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://dev.twitch.tv/docs/authentication/register-app/",
+      "url": "https://dev.twitch.tv/docs/authentication/register-app/",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Select the Applications tab on the developer console and then click Register Your Application.",
+      "who": "you",
+      "source": "https://dev.twitch.tv/docs/authentication/register-app/",
+      "url": "https://dev.twitch.tv/docs/authentication/register-app/",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "Set OAuth Redirect URLs to the callback URL that your app uses for authorizations.",
+      "who": "you",
+      "source": "https://dev.twitch.tv/docs/authentication/register-app/",
+      "url": "https://dev.twitch.tv/docs/authentication/register-app/",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "A user access token (oftentimes called &ldquo;access token&rdquo;) allows your application to perform actions on behalf of the authenticated user given a set of **scopes **(permissions).",
+      "who": "you",
+      "source": "https://blog.twitch.tv/en/2019/11/06/twitch-authentication-understanding-which-protocol-and-flow-is-right-for-you/",
+      "url": "https://blog.twitch.tv/en/2019/11/06/twitch-authentication-understanding-which-protocol-and-flow-is-right-for-you/",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Select the Applications tab on the developer console and then click Register Your Application.",
+      "evidence": "sourced",
+      "source": "https://dev.twitch.tv/docs/authentication/register-app/"
+    },
+    {
+      "text": "Set OAuth Redirect URLs to the callback URL that your app uses for authorizations.",
+      "evidence": "sourced",
+      "source": "https://dev.twitch.tv/docs/authentication/register-app/"
+    },
+    {
+      "text": "A user access token (oftentimes called &ldquo;access token&rdquo;) allows your application to perform actions on behalf of the authenticated user given a set of **scopes **(permissions).",
+      "evidence": "sourced",
+      "source": "https://blog.twitch.tv/en/2019/11/06/twitch-authentication-understanding-which-protocol-and-flow-is-right-for-you/"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Twitch page for the exact rule you hit. If you are still stuck, ask Twitch's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "https://dev.twitch.tv/docs/authentication/register-app/",
+      "url": "https://dev.twitch.tv/docs/authentication/register-app/"
+    },
+    {
+      "title": "Twitch Authentication: Understanding Which Protocol and Flow is Right For You",
+      "url": "https://blog.twitch.tv/en/2019/11/06/twitch-authentication-understanding-which-protocol-and-flow-is-right-for-you/"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:58:39.470Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "twitch OAuth app create developer docs",
+        "twitch API OAuth 2.0 authorization client id",
+        "twitch OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "https://dev.twitch.tv/docs/authentication/register-app/",
+          "url": "https://dev.twitch.tv/docs/authentication/register-app/"
+        },
+        {
+          "title": "Twitch Authentication: Understanding Which Protocol and Flow is Right For You",
+          "url": "https://blog.twitch.tv/en/2019/11/06/twitch-authentication-understanding-which-protocol-and-flow-is-right-for-you/"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 2,
+      "searchOnly": false
+    }
+  }
+}

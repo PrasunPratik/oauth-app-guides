@@ -1,0 +1,213 @@
+{
+  "slug": "stripe",
+  "app": "Stripe",
+  "website": "stripe.com",
+  "logo": "https://www.google.com/s2/favicons?domain=stripe.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 7 page(s) from Stripe's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. The docs mention a review step: check if it applies to you.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "Not published",
+    "review": "Optional"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is self-serve, and the docs mention a review or verification step.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "docs.stripe.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Create your Stripe App by running stripe apps create <app-name> in the CLI.",
+      "who": "you",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "From your webpage, redirect to your OAuth install link with the following parameters: https://marketplace. stripe. com/oauth/v2/authorize?client_id=${clientId}&redirect_uri=${redirectUrl}&state=${state}.",
+      "who": "you",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "If a platform requests read_only or omits scope, Stripe displays an error directing you to use read_write or contact Stripe Support.",
+      "who": "you",
+      "source": "https://docs.stripe.com/connect/oauth-reference",
+      "url": "https://docs.stripe.com/connect/oauth-reference",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Submit your app for review when you’re ready to publish it to the Stripe App Marketplace.",
+      "who": "you",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Create your Stripe App by running stripe apps create <app-name> in the CLI.",
+      "evidence": "sourced",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    },
+    {
+      "text": "From your webpage, redirect to your OAuth install link with the following parameters: https://marketplace. stripe. com/oauth/v2/authorize?client_id=${clientId}&redirect_uri=${redirectUrl}&state=${state}.",
+      "evidence": "sourced",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    },
+    {
+      "text": "If a platform requests read_only or omits scope, Stripe displays an error directing you to use read_write or contact Stripe Support.",
+      "evidence": "sourced",
+      "source": "https://docs.stripe.com/connect/oauth-reference"
+    },
+    {
+      "text": "Submit your app for review when you’re ready to publish it to the Stripe App Marketplace.",
+      "evidence": "sourced",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    },
+    {
+      "text": "Make sure the install URL you provide to App Review uses the public OAuth links from the Settings tab.",
+      "evidence": "sourced",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "Submit your app for review when you’re ready to publish it to the Stripe App Marketplace.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    },
+    {
+      "title": "Review or verification",
+      "detail": "Make sure the install URL you provide to App Review uses the public OAuth links from the Settings tab.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Stripe page for the exact rule you hit. If you are still stuck, ask Stripe's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth 2.0 | Stripe Documentation",
+      "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+    },
+    {
+      "title": "Connect OAuth reference | Stripe Documentation",
+      "url": "https://docs.stripe.com/connect/oauth-reference"
+    },
+    {
+      "title": "Add authorisation flows | Stripe Documentation",
+      "url": "https://docs.stripe.com/stripe-apps/pkce-oauth-flow"
+    },
+    {
+      "title": "Getting started with Stripe Apps | Stripe Documentation",
+      "url": "https://docs.stripe.com/stripe-apps/create-app"
+    },
+    {
+      "title": "Using install links | Stripe Documentation",
+      "url": "https://docs.stripe.com/stripe-apps/install-links"
+    },
+    {
+      "title": "How Stripe Apps work | Stripe Documentation",
+      "url": "https://docs.stripe.com/stripe-apps/how-stripe-apps-work"
+    },
+    {
+      "title": "OAuth changes for platform-controlled Standard accounts | Stripe Documentation",
+      "url": "https://docs.stripe.com/connect/oauth-changes-for-standard-platforms"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:49:43.807Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "stripe OAuth app create developer docs",
+        "stripe API OAuth 2.0 authorization client id",
+        "stripe OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth 2.0 | Stripe Documentation",
+          "url": "https://docs.stripe.com/stripe-apps/api-authentication/oauth"
+        },
+        {
+          "title": "Connect OAuth reference | Stripe Documentation",
+          "url": "https://docs.stripe.com/connect/oauth-reference"
+        },
+        {
+          "title": "Add authorisation flows | Stripe Documentation",
+          "url": "https://docs.stripe.com/stripe-apps/pkce-oauth-flow"
+        },
+        {
+          "title": "Getting started with Stripe Apps | Stripe Documentation",
+          "url": "https://docs.stripe.com/stripe-apps/create-app"
+        },
+        {
+          "title": "Using install links | Stripe Documentation",
+          "url": "https://docs.stripe.com/stripe-apps/install-links"
+        },
+        {
+          "title": "How Stripe Apps work | Stripe Documentation",
+          "url": "https://docs.stripe.com/stripe-apps/how-stripe-apps-work"
+        },
+        {
+          "title": "OAuth changes for platform-controlled Standard accounts | Stripe Documentation",
+          "url": "https://docs.stripe.com/connect/oauth-changes-for-standard-platforms"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

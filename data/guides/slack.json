@@ -4,11 +4,11 @@
   "website": "docs.slack.dev",
   "category": "Communication",
   "summary": "Self-serve app creation. Any workspace can install it once distribution is enabled. Marketplace review is optional but affects rate limits and discoverability.",
-  "difficulty": "medium",
-  "difficultyWhy": "Fast to start; distribution settings and Marketplace review add nuance.",
+  "difficulty": "easy",
+  "difficultyWhy": "Creating the app takes about 5 min. Approval: Only for the Slack Marketplace (optional): up to 10 weeks.",
   "timeEstimate": {
-    "setup": "15-30 minutes (estimate)",
-    "approval": "None to install. Optional Marketplace review: preliminary up to 10 business days, functional up to 10 weeks for new submissions (Slack's estimates)",
+    "setup": "About 5 min",
+    "approval": "None",
     "approvalEvidence": "sourced"
   },
   "needsApproval": false,
@@ -192,11 +192,14 @@
     "verifiedAt": "2026-12-07",
     "testNote": "Tested on a real Slack account on Dec 7, 2026, up to the app name step. No app was created."
   },
-  "headline": "Easy to install anywhere. Marketplace review is optional.",
+  "headline": "Instant. Marketplace review is optional and slow.",
   "quick": {
-    "setup": "~30 min",
+    "setup": "~5 min",
     "wait": "None",
-    "review": "Optional"
+    "review": "Optional",
+    "now": "Your workspace, and public installs",
+    "approval": "Only for the Slack Marketplace (optional): up to 10 weeks",
+    "source": "https://docs.slack.dev/app-management/distribution"
   },
   "logo": "/logos/slack.svg",
   "composio": {

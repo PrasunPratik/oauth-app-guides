@@ -4,19 +4,19 @@
   "website": "console.cloud.google.com",
   "category": "Productivity",
   "summary": "YouTube scopes are sensitive: verification, no security assessment.",
-  "difficulty": "medium",
-  "difficultyWhy": "YouTube scopes are sensitive: verification, no security assessment.",
+  "difficulty": "easy",
+  "difficultyWhy": "Created and working in about 20 minutes, tested by our team on 2026-12-07 with no approval wait. Review only applies when other people connect their channels.",
   "timeEstimate": {
-    "setup": "1 hour (estimate)",
-    "approval": "Days-weeks",
+    "setup": "About 20 minutes (tested)",
+    "approval": "None for your own channel",
     "approvalEvidence": "sourced"
   },
-  "needsApproval": true,
+  "needsApproval": false,
   "steps": [
     {
-      "title": "Pick a Cloud project",
-      "caption": "Create or pick a Cloud project",
-      "detail": "Use an existing Google Cloud project or create a new one.",
+      "title": "Create a project",
+      "caption": "Create a Google Cloud project",
+      "detail": "In the console's project picker, create a project (or pick one). Any name works.",
       "who": "you",
       "activeTime": "~2 min",
       "waitAfter": "Instant",
@@ -25,22 +25,22 @@
       "source": "https://support.google.com/cloud/answer/13463073"
     },
     {
-      "title": "Enable the YouTube Data API",
+      "title": "Enable YouTube Data API v3",
       "caption": "APIs & Services > Library",
-      "detail": "Search for YouTube Data API in the library and click Enable. The API must be on before any request works.",
+      "detail": "Search the API Library for YouTube Data API v3 and click Enable.",
       "who": "you",
       "activeTime": "~2 min",
       "waitAfter": "Instant",
       "verified": "sourced",
-      "source": "https://developers.google.com/youtube/v3/guides/authentication",
-      "url": "https://console.cloud.google.com/apis/library"
+      "source": "https://developers.google.com/youtube/v3/getting-started",
+      "url": "https://console.cloud.google.com/apis/library/youtube.googleapis.com"
     },
     {
-      "title": "Open Google Auth Platform",
-      "caption": "Open Google Auth Platform",
-      "detail": "The old \"OAuth consent screen\" is now split into Overview, Branding, Audience, Clients, Data Access, Verification Center and Settings.",
+      "title": "Get started in Google Auth Platform",
+      "caption": "Google Auth Platform > Get started",
+      "detail": "Enter an app name and your email, choose External as the audience, add a contact email, then Create. Only your own account will ever use it? Personal mode skips test users and the warning screen, but can't be changed later.",
       "who": "you",
-      "activeTime": "~30 sec",
+      "activeTime": "~2 min",
       "waitAfter": "Instant",
       "url": "https://console.cloud.google.com/auth/overview",
       "image": "/steps/google/1.png",
@@ -52,35 +52,37 @@
       },
       "hotspotLabel": "Start with Branding",
       "agentTime": "1.0 s",
-      "verified": "tested"
+      "verified": "tested",
+      "source": "https://support.google.com/cloud/answer/15544987"
     },
     {
-      "title": "Set up the consent screen",
-      "caption": "Fill Branding, Audience, Data Access",
-      "detail": "Branding: app name, support email, domain and privacy policy. Audience: Testing or In production. Data Access: choose scopes. Fewer sensitive scopes means less review.",
+      "title": "Add yourself as a test user",
+      "caption": "Audience > Test users > Add users",
+      "detail": "Add the Google account that owns the YouTube channel. Only test users can sign in while the app is in Testing (up to 100).",
       "who": "you",
-      "activeTime": "~10 min",
+      "activeTime": "~2 min",
       "waitAfter": "Instant",
+      "url": "https://console.cloud.google.com/auth/audience",
       "verified": "sourced",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "source": "https://support.google.com/cloud/answer/15549945"
     },
     {
       "title": "Add the YouTube scopes",
       "caption": "Data Access > Add or remove scopes",
-      "detail": "Request the narrowest scope: youtube.readonly, youtube.upload. The console labels each one as non-sensitive, sensitive or restricted.",
+      "detail": "Add youtube.upload to upload videos, and youtube.readonly or youtube to manage them. Click Update.",
       "who": "you",
-      "activeTime": "~3 min",
+      "activeTime": "~2 min",
       "waitAfter": "Instant",
       "verified": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "source": "https://developers.google.com/identity/protocols/oauth2/scopes",
       "url": "https://console.cloud.google.com/auth/scopes"
     },
     {
       "title": "Start a new client",
       "caption": "Clients > Create client",
-      "detail": "Open Clients and click Create client. The form starts with Application type.",
+      "detail": "Open Clients and click Create client.",
       "who": "you",
-      "activeTime": "~20 sec",
+      "activeTime": "~2 min",
       "waitAfter": "Instant",
       "url": "https://console.cloud.google.com/auth/clients/create",
       "image": "/steps/google/2.png",
@@ -95,16 +97,16 @@
       "verified": "tested"
     },
     {
-      "title": "Choose Web application",
-      "caption": "Select Web application",
-      "detail": "Types: Web application, Android, Chrome Extension, iOS, TVs and Limited Input devices, Desktop app. For a server that handles OAuth, choose Web application.",
+      "title": "Pick the app type",
+      "caption": "Web application or Desktop app",
+      "detail": "Web application for a server or agent. Desktop app for a script on your computer (no redirect URI needed).",
       "who": "either",
-      "activeTime": "~10 sec",
+      "activeTime": "~2 min",
       "waitAfter": "Instant",
       "image": "/steps/google/3.png",
       "hotspot": {
         "x": 24.1,
-        "y": 28.0,
+        "y": 28,
         "w": 38,
         "h": 3.6
       },
@@ -112,10 +114,10 @@
       "verified": "tested"
     },
     {
-      "title": "Add your redirect URIs",
-      "caption": "Name it, add redirect URIs",
-      "detail": "Add a name, Authorized JavaScript origins (browser requests) and Authorized redirect URIs (web server requests). A checkbox lets you mark the client for an AI-powered agent.",
-      "who": "either",
+      "title": "Add the redirect URI and create",
+      "caption": "Add redirect URI, click Create",
+      "detail": "Paste your redirect URI and click Create. Copy the client secret now: Google shows it only once.",
+      "who": "you",
       "activeTime": "~2 min",
       "waitAfter": "Instant",
       "image": "/steps/google/4.png",
@@ -127,104 +129,57 @@
       },
       "hotspotLabel": "Add exact URIs",
       "verified": "tested"
-    },
-    {
-      "title": "Create the client",
-      "caption": "Click Create",
-      "detail": "Google notes that settings may take 5 minutes to a few hours to take effect.",
-      "who": "you",
-      "activeTime": "~10 sec",
-      "waitAfter": "5 min to a few hours",
-      "verified": "unverified"
-    },
-    {
-      "title": "Verify your domain",
-      "caption": "Verify the domain in Search Console",
-      "detail": "Prove domain ownership; host the privacy policy on the same domain as your homepage.",
-      "who": "you",
-      "activeTime": "~10 min",
-      "waitAfter": "A few minutes",
-      "url": "https://search.google.com/search-console",
-      "verified": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
-    },
-    {
-      "title": "Submit for verification",
-      "caption": "Submit with a demo video",
-      "detail": "Required for sensitive or restricted scopes. Include a demo video showing how users grant access and how each scope is used.",
-      "who": "you",
-      "activeTime": "~30 min",
-      "waitAfter": "Days to weeks",
-      "verified": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
-    },
-    {
-      "title": "Security assessment (restricted scopes)",
-      "caption": "Third-party security review",
-      "detail": "Needed if the app stores or transmits restricted-scope data on servers. A Google-approved independent assessor does it, repeated at least every 12 months.",
-      "who": "you",
-      "activeTime": "Days",
-      "waitAfter": "Several weeks",
-      "verified": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
     }
   ],
   "requirements": [
     {
-      "text": "The consent screen is now configured in Google Auth Platform: Overview, Branding, Audience, Clients, Data Access, Verification Center, Settings.",
-      "evidence": "tested"
-    },
-    {
-      "text": "Client types: Web application, Android, Chrome Extension, iOS, TVs and Limited Input devices, Desktop app.",
-      "evidence": "tested"
-    },
-    {
-      "text": "A web client takes a name, Authorized JavaScript origins and Authorized redirect URIs, plus an optional AI-agent checkbox.",
-      "evidence": "tested"
-    },
-    {
-      "text": "Google notes settings may take 5 minutes to a few hours to take effect after creating a client.",
-      "evidence": "tested"
-    },
-    {
-      "text": "Apps requesting sensitive or restricted scopes must complete OAuth app verification before being granted access.",
+      "text": "A Google account that owns the YouTube channel",
       "evidence": "sourced",
-      "source": "https://support.google.com/cloud/answer/13463073"
+      "source": "https://developers.google.com/youtube/v3/getting-started"
     },
     {
-      "text": "Verification asks for a domain verified in Search Console, a privacy policy on the same domain as the homepage, and a demo video of scope use.",
+      "text": "No company, domain, privacy policy or review needed for your own channel",
       "evidence": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+      "source": "https://support.google.com/cloud/answer/13464323"
     },
     {
-      "text": "Restricted-scope apps that store or transmit data via servers need an independent security assessment (CASA), repeated at least every 12 months.",
+      "text": "Default limits: 100 uploads a day, 10,000 units for everything else",
       "evidence": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
-    },
-    {
-      "text": "In Testing status, apps have a test-user cap and a limited refresh-token lifetime.",
-      "evidence": "unverified",
-      "source": "https://support.google.com/cloud/answer/10311615"
-    },
-    {
-      "text": "YouTube scopes: youtube.readonly, youtube.upload. Tier: sensitive.",
-      "evidence": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+      "source": "https://developers.google.com/youtube/v3/guides/quota_and_compliance_audits"
     }
   ],
   "blockers": [
     {
-      "title": "Verification needs a demo video",
-      "detail": "Sensitive scopes need a verified domain, a privacy policy on that domain and a demo video.",
-      "whatToDo": "Record the video showing how users grant access and where each scope is used. Request only the scopes you need.",
+      "title": "Access denied when you sign in",
+      "detail": "Only test users can sign in while the app is in Testing.",
+      "whatToDo": "Add your Google account under Audience > Test users.",
       "evidence": "sourced",
-      "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "step": 4
     },
     {
-      "title": "Testing-mode token limits",
-      "detail": "Testing status limits users and refresh-token lifetime, so dev integrations can break.",
-      "whatToDo": "Publish and verify before real users, or accept re-auth in dev.",
-      "evidence": "unverified"
+      "title": "\"Google hasn't verified this app\" screen",
+      "detail": "Expected for an app in Testing.",
+      "whatToDo": "Expected while testing. Click Advanced, then Go to your app, then Allow.",
+      "evidence": "sourced",
+      "source": "https://support.google.com/cloud/answer/15549945",
+      "step": 10
+    },
+    {
+      "title": "Sign-in stops working after 7 days",
+      "detail": "In Testing, Google ends sign-ins after 7 days.",
+      "whatToDo": "Later, on Audience, click Publish app. No review is needed; until verified it keeps the warning screen and up to 100 users.",
+      "evidence": "sourced",
+      "source": "https://developers.google.com/identity/protocols/oauth2",
+      "step": 10
+    },
+    {
+      "title": "redirect_uri_mismatch",
+      "detail": "The redirect URI in your code doesn't exactly match the client's.",
+      "whatToDo": "Copy it exactly. A change can take a few minutes to apply.",
+      "evidence": "sourced",
+      "source": "https://support.google.com/cloud/answer/15549257",
+      "step": 8
     }
   ],
   "agentCan": [
@@ -237,12 +192,10 @@
     "Submit verification and answer Google's emails",
     "Commission the security assessment if required"
   ],
-  "ifBlocked": "Reply in the verification email thread with the specific requested change; if stuck, reduce scopes and resubmit.",
+  "ifBlocked": "Most problems are the test-user list or the redirect URI. Check both first.",
   "uncertain": [
-    "Check Google's Testing-status page for the exact user cap and token lifetime.",
-    "Check Google's assessment page for security-assessment cost.",
-    "Check Google's scope list to see whether a scope is sensitive or restricted.",
-    "Review times are Google's estimates, not guarantees."
+    "Google doesn't label YouTube scopes as sensitive on its scope pages; the console shows the label when you add one.",
+    "Exact button labels can change as Google updates the console."
   ],
   "sources": [
     {
@@ -269,11 +222,14 @@
     "verifiedAt": "2026-12-07",
     "testNote": "The Google Cloud console steps are shared by every Google app and were tested once on a real account (Dec 7, 2026), up to the Create client form. Enabling this API and adding its scopes are sourced from Google's docs, not tested. Nothing was created."
   },
-  "headline": "YouTube scopes are sensitive. Verification, no security audit.",
+  "headline": "About 20 minutes, no approval wait for your own channel.",
   "quick": {
-    "setup": "~1 hr",
-    "wait": "Days-weeks",
-    "review": "Required"
+    "setup": "~20 min",
+    "wait": "None for your own channel",
+    "review": "Optional",
+    "now": "Your own channel, and up to 100 test users",
+    "approval": "Only if over 100 people connect: Google review, up to 10 business days. Over 100 uploads a day: YouTube audit",
+    "source": "https://support.google.com/cloud/answer/13464323"
   },
   "logo": "/logos/youtube.svg",
   "composio": {

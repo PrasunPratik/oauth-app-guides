@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { Bot, Code2, Globe, Hand, Loader2, Play, Plug, Terminal, Zap } from "lucide-react";
 import { CopyField } from "@/components/ConnectStep";
 import { appMethod } from "@/lib/methods";
+import AiToolPicker from "@/components/AiToolPicker";
 
 const ICON = { api: Zap, cli: Terminal, browser: Globe, human: Hand };
 
@@ -19,12 +19,11 @@ export default function HandToAgent({ app, slug }: { app: string; slug: string }
   const m = appMethod(slug);
   const MIcon = ICON[m.method];
   const startDemo = async () => {
+    // The demo runs in the browser: nothing is saved on the server, so it works on any server instance.
     setStarting(true);
-    const r = await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ app: slug, agent: "Demo agent", via: "demo", capabilities: ["api", "browser", "shell"] }) });
-    const j = await r.json().catch(() => null);
-    if (j?.session) router.push(`/session/${j.session}?demo=1`); else setStarting(false);
+    router.push(`/session/demo-${slug}`);
   };
-  const tabs = [["mcp", "MCP", Plug], ["api", "API", Code2], ["demo", "Demo agent", Play]] as const;
+  const tabs = [["mcp", "MCP", Plug], ["api", "API", Code2], ["demo", "Demo", Play]] as const;
   return (
     <div className="rounded-xl border border-violet-200 bg-violet-50/40 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -40,10 +39,8 @@ export default function HandToAgent({ app, slug }: { app: string; slug: string }
 
       {mode === "mcp" && (
         <div className="mt-3">
-          <p className="text-sm text-neutral-700">For Claude Code, Cursor, Claude Desktop or any MCP agent. Add it once:</p>
-          <CopyField value={`claude mcp add --transport http oauth-guides ${origin}/api/mcp`} />
-          <p className="mt-2 text-sm text-neutral-700">Then ask: <i>&quot;Set up a {app} OAuth app for my agent.&quot;</i> It starts a session, sends you a live link, and hands you the steps only a person can do.</p>
-          <Link href="/connect" className="mt-1 inline-flex min-h-8 items-center text-sm font-medium text-violet-800 hover:underline">Other AI tools →</Link>
+          <p className="mb-3 text-sm text-neutral-700">Pick your AI tool and add it once. Then ask it: <i>&quot;Set up a {app} OAuth app for my agent.&quot;</i></p>
+          <AiToolPicker app={app} compact />
         </div>
       )}
       {mode === "api" && (
@@ -56,8 +53,8 @@ export default function HandToAgent({ app, slug }: { app: string; slug: string }
       )}
       {mode === "demo" && (
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <p className="min-w-0 flex-1 text-sm text-neutral-700">See the whole flow with a stand-in agent. It uses the real session API but does no real work and touches no account.</p>
-          <button onClick={startDemo} disabled={starting} className="inline-flex items-center gap-1.5 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 disabled:opacity-60">{starting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}Start demo session</button>
+          <p className="min-w-0 flex-1 text-sm text-neutral-700">See how an AI agent sets up {app}: it does its steps and hands you yours.</p>
+          <button onClick={startDemo} disabled={starting} className="inline-flex items-center gap-1.5 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 disabled:opacity-60">{starting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}Start demo</button>
         </div>
       )}
     </div>

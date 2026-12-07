@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Link2 } from "lucide-react";
+import { Check, Share2 } from "lucide-react";
 
 async function copy(text: string) {
   try {
@@ -24,7 +24,7 @@ export default function CopyLink() {
       onClick={async () => { setState((await copy(window.location.href)) ? "done" : "fail"); setTimeout(() => setState("idle"), 2000); }}
       className="no-print inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-sm font-medium hover:border-neutral-400"
     >
-      {state === "done" ? <><Check className="h-4 w-4 text-emerald-600" />Link copied</> : state === "fail" ? <>Copy from the address bar</> : <><Link2 className="h-4 w-4" />Copy link</>}
+      {state === "done" ? <><Check className="h-4 w-4 text-emerald-600" />Link copied</> : state === "fail" ? <>Copy from the address bar</> : <><Share2 className="h-4 w-4" />Share</>}
     </button>
   );
 }

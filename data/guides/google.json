@@ -4,11 +4,11 @@
   "website": "console.cloud.google.com",
   "category": "Productivity",
   "summary": "One Cloud console setup covers all Google apps. Gmail and Drive scopes are restricted (verification plus security assessment), Calendar, Contacts and YouTube are sensitive (verification), and some are open.",
-  "difficulty": "hard",
-  "difficultyWhy": "Scope tier decides everything: basic scopes are quick; Gmail and Drive restricted scopes bring a security assessment.",
+  "difficulty": "medium",
+  "difficultyWhy": "Creating the app takes about 10 min. Approval: To go public: brand check 2–3 days; sensitive scopes up to 10 business days; restricted about 6 weeks.",
   "timeEstimate": {
-    "setup": "30-60 minutes for the consent screen (estimate)",
-    "approval": "Brand verification typically 2-3 business days; sensitive-scope review up to ~10 days; restricted-scope review potentially several weeks (Google's estimates)",
+    "setup": "About 10 min",
+    "approval": "Days to 6 weeks",
     "approvalEvidence": "sourced"
   },
   "needsApproval": true,
@@ -82,7 +82,7 @@
       "image": "/steps/google/3.png",
       "hotspot": {
         "x": 24.1,
-        "y": 28.0,
+        "y": 28,
         "w": 38,
         "h": 3.6
       },
@@ -238,11 +238,14 @@
     "verifiedAt": "2026-12-07",
     "testNote": "Tested on a real Google Cloud account on Dec 7, 2026, up to the Create client form. Nothing was created."
   },
-  "headline": "Same setup for every Google app. The review depends on the scopes.",
+  "headline": "Instant to create. Review only to go public, by scope.",
   "quick": {
-    "setup": "~1 hr",
-    "wait": "Days-weeks",
-    "review": "Required"
+    "setup": "~10 min",
+    "wait": "Days to 6 weeks",
+    "review": "Required",
+    "now": "Up to 100 test users",
+    "approval": "To go public: brand check 2–3 days; sensitive scopes up to 10 business days; restricted about 6 weeks",
+    "source": "https://support.google.com/cloud/answer/13463817"
   },
   "logo": "/logos/google.svg",
   "variants": [

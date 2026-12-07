@@ -1,0 +1,170 @@
+{
+  "slug": "withings",
+  "app": "Withings",
+  "website": "withings.com",
+  "logo": "https://www.google.com/s2/favicons?domain=withings.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 6 page(s) from Withings's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developer.withings.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/",
+      "url": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Create your application, authenticate with OAuth 2.0 and fetch your first measures — most teams get data flowing in under an hour.",
+      "who": "you",
+      "source": "https://developer.withings.com/developer-guide/v3/integration-guide/withings-rpm/get-access/oauth-authorization-url/",
+      "url": "https://developer.withings.com/developer-guide/v3/integration-guide/withings-rpm/get-access/oauth-authorization-url/",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "This string is returned to your application when the user is redirected back to your callback URL.",
+      "who": "you",
+      "source": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/",
+      "url": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "When someone navigates to this URL, they will be asked to authorize your application for the requested scopes.",
+      "who": "you",
+      "source": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/",
+      "url": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Create your application, authenticate with OAuth 2.0 and fetch your first measures — most teams get data flowing in under an hour.",
+      "evidence": "sourced",
+      "source": "https://developer.withings.com/developer-guide/v3/integration-guide/withings-rpm/get-access/oauth-authorization-url/"
+    },
+    {
+      "text": "This string is returned to your application when the user is redirected back to your callback URL.",
+      "evidence": "sourced",
+      "source": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/"
+    },
+    {
+      "text": "When someone navigates to this URL, they will be asked to authorize your application for the requested scopes.",
+      "evidence": "sourced",
+      "source": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Withings page for the exact rule you hit. If you are still stuck, ask Withings's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Authorization URL | Withings",
+      "url": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/"
+    },
+    {
+      "title": "OAuth web flow | Withings",
+      "url": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-web-flow/"
+    },
+    {
+      "title": "Partner Hub | Withings",
+      "url": "https://developer.withings.com/developer-guide/v3/integration-guide/withings-rpm/get-access/oauth-authorization-url/"
+    },
+    {
+      "title": "Partner Hub | Withings",
+      "url": "https://developer.withings.com/developer-guide/v3/integration-guide/dropship-only/get-access/oauth-web-flow/"
+    },
+    {
+      "title": "https://account.withings.com/doc/migration-oauth1-oauth2",
+      "url": "https://account.withings.com/doc/migration-oauth1-oauth2"
+    },
+    {
+      "title": "Partner Hub | Withings",
+      "url": "https://oauth.withings.com/"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:59:20.842Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "withings OAuth app create developer docs",
+        "withings API OAuth 2.0 authorization client id",
+        "withings OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Authorization URL | Withings",
+          "url": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-authorization-url/"
+        },
+        {
+          "title": "OAuth web flow | Withings",
+          "url": "https://developer.withings.com/developer-guide/v3/integration-guide/public-health-data-api/get-access/oauth-web-flow/"
+        },
+        {
+          "title": "Partner Hub | Withings",
+          "url": "https://developer.withings.com/developer-guide/v3/integration-guide/withings-rpm/get-access/oauth-authorization-url/"
+        },
+        {
+          "title": "Partner Hub | Withings",
+          "url": "https://developer.withings.com/developer-guide/v3/integration-guide/dropship-only/get-access/oauth-web-flow/"
+        },
+        {
+          "title": "https://account.withings.com/doc/migration-oauth1-oauth2",
+          "url": "https://account.withings.com/doc/migration-oauth1-oauth2"
+        },
+        {
+          "title": "Partner Hub | Withings",
+          "url": "https://oauth.withings.com/"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

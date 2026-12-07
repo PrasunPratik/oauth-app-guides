@@ -5,6 +5,8 @@ import { put, list } from "@vercel/blob";
 import { Guide, GuideT } from "./schema";
 
 const LIB = path.join(process.cwd(), "data", "guides");
+// Agent-generated guides that ship with the app (read-only).
+const BUNDLED = path.join(process.cwd(), "data", "generated");
 // Generated guides: writable dir. On serverless (read-only FS) fall back to tmp.
 const GEN = process.env.GENERATED_DIR || (process.env.VERCEL ? path.join(os.tmpdir(), "guides") : path.join(process.cwd(), ".data", "generated"));
 
@@ -19,7 +21,8 @@ function readDir(dir: string): GuideT[] {
     });
 }
 
-const useBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
+// Vercel Blob is off unless OG_BLOB=1: the free store was suspended once, so the app no longer depends on it.
+const blobOn = () => process.env.OG_BLOB === "1" && !!process.env.BLOB_READ_WRITE_TOKEN;
 
 let lib: GuideT[] | null = null;
 // Ready guides ship with the app and never change at runtime: read them once.
@@ -32,7 +35,10 @@ let refreshing: Promise<GuideT[]> | null = null;
 const TTL = 60_000;
 
 async function loadGenerated(): Promise<GuideT[]> {
-  if (!useBlob()) return readDir(GEN);
+  if (!blobOn()) {
+    const made = readDir(GEN);
+    return [...readDir(BUNDLED).filter((b) => !made.some((m) => m.slug === b.slug)), ...made].sort((a, b) => a.app.localeCompare(b.app));
+  }
   try {
     const { blobs } = await list({ prefix: "generated/", limit: 1000 });
     const out = await Promise.all(
@@ -53,7 +59,7 @@ function refresh() {
   return refreshing;
 }
 
-/** Generated guides: Vercel Blob when a token is set (durable, shareable), else local disk. */
+/** Generated guides: the ones shipped in data/generated plus any made on this server (temporary on Vercel). */
 export async function generatedGuides(): Promise<GuideT[]> {
   if (!cache) return refresh();
   if (Date.now() - cache.at > TTL) void refresh();
@@ -65,7 +71,7 @@ export async function getGuide(slug: string) {
   if (lib) return lib;
   const hit = (await generatedGuides()).find((g) => g.slug === slug);
   if (hit) return hit;
-  if (!useBlob()) {
+  if (!blobOn()) {
     // Saved a moment ago by another server worker: read that one file.
     const f = path.join(GEN, `${slug.replace(/[^a-z0-9-]/g, "")}.json`);
     if (!fs.existsSync(f)) return undefined;
@@ -82,7 +88,7 @@ export async function getGuide(slug: string) {
 }
 
 export async function saveGenerated(g: GuideT) {
-  if (useBlob()) {
+  if (blobOn()) {
     await put(`generated/${g.slug}.json`, JSON.stringify(g), { access: "public", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json" });
     if (cache) cache.guides = [...cache.guides.filter((x) => x.slug !== g.slug), g];
     return;

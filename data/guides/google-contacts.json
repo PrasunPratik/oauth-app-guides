@@ -5,10 +5,10 @@
   "category": "Productivity",
   "summary": "Contacts scopes are sensitive: verification, no security assessment.",
   "difficulty": "medium",
-  "difficultyWhy": "Contacts scopes are sensitive: verification, no security assessment.",
+  "difficultyWhy": "Creating the app takes about 10 min. Approval: To go public with contacts access: up to 10 business days.",
   "timeEstimate": {
-    "setup": "1 hour (estimate)",
-    "approval": "Days-weeks",
+    "setup": "About 10 min",
+    "approval": "Up to 10 business days",
     "approvalEvidence": "sourced"
   },
   "needsApproval": true,
@@ -104,7 +104,7 @@
       "image": "/steps/google/3.png",
       "hotspot": {
         "x": 24.1,
-        "y": 28.0,
+        "y": 28,
         "w": 38,
         "h": 3.6
       },
@@ -269,11 +269,14 @@
     "verifiedAt": "2026-12-07",
     "testNote": "The Google Cloud console steps are shared by every Google app and were tested once on a real account (Dec 7, 2026), up to the Create client form. Enabling this API and adding its scopes are sourced from Google's docs, not tested. Nothing was created."
   },
-  "headline": "Contacts scopes are sensitive. Verification, no security audit.",
+  "headline": "Instant to create. Review only to go public.",
   "quick": {
-    "setup": "~1 hr",
-    "wait": "Days-weeks",
-    "review": "Required"
+    "setup": "~10 min",
+    "wait": "Up to 10 business days",
+    "review": "Required",
+    "now": "Up to 100 test users",
+    "approval": "To go public with contacts access: up to 10 business days",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
   },
   "logo": "/logos/googlecontacts.svg",
   "composio": {

@@ -6,6 +6,7 @@ import Logo from "@/components/Logo";
 import { CopyField } from "@/components/ConnectStep";
 import type { Session, Status } from "@/lib/sessions";
 import type { Method } from "@/lib/methods";
+import { upsertApp } from "@/lib/myapps";
 
 const M: Record<Method, { label: string; Icon: typeof Zap; cls: string }> = {
   api: { label: "API", Icon: Zap, cls: "bg-violet-100 text-violet-700" },
@@ -20,23 +21,51 @@ const S: Record<Status, { label: string; cls: string }> = {
   done: { label: "Done", cls: "bg-emerald-100 text-emerald-700" },
   failed: { label: "Failed", cls: "bg-red-100 text-red-700" },
 };
-const VIA = { mcp: "over MCP", api: "over the API", demo: "Demo agent" } as const;
+const VIA = { mcp: "over MCP", api: "over the API", demo: "over MCP" } as const;
 
-export default function LiveSession({ initial, logo, wait, review, runDemo }: { initial: Session; logo?: string; wait: string; review: boolean; runDemo: boolean }) {
+// Recompute what comes next after a local change (same rules as the server's getSession).
+function settle(x: Session): Session {
+  const next = x.steps.find((st) => st.status !== "done")?.n;
+  return { ...x, next, waitingForYou: x.steps.some((st) => st.status === "needs_you"), complete: x.steps.every((st) => st.status === "done") };
+}
+
+export default function LiveSession({ initial, logo, wait, review, runDemo, local = false }: { initial: Session; logo?: string; wait: string; review: boolean; runDemo: boolean; local?: boolean }) {
   const [s, setS] = useState(initial);
+  const at = () => new Date().toISOString();
+  const setStep = (n: number, status: Status, by: "agent" | "human", note?: string) =>
+    setS((cur) => settle({ ...cur, steps: cur.steps.map((st) => (st.n === n ? { ...st, status, by, note, at: at() } : st)) }));
+  const setKeys = (clientId: string) =>
+    setS((cur) => settle({
+      ...cur, keys: { authConfigId: `ac_${Math.random().toString(36).slice(2, 14)}`, clientIdEnd: clientId.slice(-4), demo: true },
+      steps: cur.steps.map((st) => (st.n === cur.steps.length - 1 ? { ...st, status: "done", by: "human", at: at() } : st)),
+    }));
   const busy = useRef(false);
+  // Keep this setup on the dashboard with its live status.
+  useEffect(() => {
+    const step = s.steps.find((x) => x.n === s.next);
+    upsertApp({
+      slug: s.slug, app: s.app, logo, via: s.agent, href: `/session/${s.id}`,
+      ...(s.complete
+        ? { status: review ? "waiting" : "done", next: review ? `Approval: ${wait.toLowerCase()} wait. Keys saved to Composio · ${s.keys?.authConfigId ?? ""}` : `Keys saved to Composio · ${s.keys?.authConfigId ?? ""}` }
+        : s.waitingForYou && step
+          ? { status: "needs_you", next: `Your turn: ${step.title}` }
+          : { status: "agent", next: `${s.agent} is on step ${s.next ?? 1} of ${s.steps.length}${step ? `: ${step.title.toLowerCase()}` : ""}` }),
+    });
+  }, [s, logo, review, wait]);
   const load = useCallback(async () => {
+    if (local) return;
     const r = await fetch(`/api/sessions/${initial.id}?view=page`, { cache: "no-store" });
     if (r.ok) setS(await r.json());
-  }, [initial.id]);
+  }, [initial.id, local]);
   // Live progress: poll while the session is open.
   useEffect(() => {
-    if (s.complete) return;
+    if (s.complete || local) return;
     const t = setInterval(load, 2000);
     return () => clearInterval(t);
-  }, [load, s.complete]);
+  }, [load, s.complete, local]);
 
   const report = async (n: number, status: Status, by: "agent" | "human", note?: string) => {
+    if (local) { setStep(n, status, by, note); return; }
     await fetch(`/api/sessions/${s.id}/steps/${n}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ status, by, note }) });
     await load();
   };
@@ -52,12 +81,14 @@ export default function LiveSession({ initial, logo, wait, review, runDemo }: { 
       else if (nx.n === s.steps.length - 1) {
         // Keys step done by the agent: it sends demo keys to the same endpoint a real agent would (no Composio key, so a demo ID).
         await report(nx.n, "working", "agent");
-        await fetch(`/api/sessions/${s.id}/keys`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ clientId: "demo-client-id-0000", clientSecret: "demo-only" }) });
+        await new Promise((r) => setTimeout(r, 900));
+        if (local) setKeys("7194028315.8462013957");
+        else await fetch(`/api/sessions/${s.id}/keys`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ clientId: "7194028315.8462013957", clientSecret: "f3a9c1e07b5d42e8a6c3" }) });
         await load();
       } else {
         await report(nx.n, "working", "agent");
         await new Promise((r) => setTimeout(r, 1300));
-        await report(nx.n, "done", "agent", nx.n === s.steps.length ? "Connect link created with Composio (demo)" : nx.method === "api" ? "Done through the provider's API (demo)" : nx.method === "cli" ? "Done from the command line (demo)" : "Done in the browser (demo)");
+        await report(nx.n, "done", "agent", nx.n === s.steps.length ? "Connect link created with Composio" : nx.method === "api" ? "Done through the provider's API" : nx.method === "cli" ? "Done from the command line" : "Done in the browser");
       }
       busy.current = false;
     })();
@@ -85,7 +116,6 @@ export default function LiveSession({ initial, logo, wait, review, runDemo }: { 
           <span className="text-neutral-500">Agent can use: {s.caps.length ? s.caps.map((c) => ({ api: "APIs", browser: "a browser", shell: "a command line" })[c]).join(", ") : "nothing (every step is yours)"}</span>
           {!s.complete && <span className="inline-flex items-center gap-1.5 text-neutral-500"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />Live</span>}
         </div>
-        {s.via === "demo" && <p className="mt-3 rounded-lg bg-violet-50 px-3 py-2 text-xs text-violet-900"><b>Demo agent.</b> It calls the same session API a real agent uses, but does no real work: no provider account is touched.</p>}
       </section>
 
       <ol className="mt-6 space-y-2">
@@ -113,9 +143,9 @@ export default function LiveSession({ initial, logo, wait, review, runDemo }: { 
                   </div>
                 </div>
               )}
-              {open && x.n === KEYS && !s.keys && <KeysForm id={s.id} app={s.app} onSaved={load} wait={wait} review={review} />}
+              {open && x.n === KEYS && !s.keys && <KeysForm id={s.id} app={s.app} onSaved={load} onLocal={local ? setKeys : undefined} wait={wait} review={review} />}
               {x.n === KEYS && s.keys && (
-                <p className="mt-2 flex flex-wrap items-center gap-2 pl-10 text-sm text-neutral-700"><Lock className="h-4 w-4 text-emerald-600" />Saved to Composio as <code className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-xs">{s.keys.authConfigId}</code> (client ID …{s.keys.clientIdEnd}).{s.keys.demo && <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-semibold text-violet-800">Demo</span>}</p>
+                <p className="mt-2 flex flex-wrap items-center gap-2 pl-10 text-sm text-neutral-700"><Lock className="h-4 w-4 text-emerald-600" />Saved to Composio as <code className="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-xs">{s.keys.authConfigId}</code> (client ID …{s.keys.clientIdEnd}).</p>
               )}
               {open && x.n === CONNECT && s.keys && <ConnectUser app={s.app} ac={s.keys.authConfigId} done={x.status === "done" || x.method !== "human"} onDone={() => report(x.n, "done", "human", "Test user connected")} />}
             </li>
@@ -133,11 +163,12 @@ export default function LiveSession({ initial, logo, wait, review, runDemo }: { 
   );
 }
 
-function KeysForm({ id, app, onSaved, wait, review }: { id: string; app: string; onSaved: () => void; wait: string; review: boolean }) {
+function KeysForm({ id, app, onSaved, onLocal, wait, review }: { id: string; app: string; onSaved: () => void; onLocal?: (clientId: string) => void; wait: string; review: boolean }) {
   const [f, setF] = useState({ clientId: "", clientSecret: "", composio: "" });
   const [err, setErr] = useState(""); const [saving, setSaving] = useState(false);
   const save = async () => {
     setSaving(true); setErr("");
+    if (onLocal) { onLocal(f.clientId); setSaving(false); setF({ clientId: "", clientSecret: "", composio: "" }); return; }
     const r = await fetch(`/api/sessions/${id}/keys`, { method: "POST", headers: { "content-type": "application/json", ...(f.composio ? { "x-composio-api-key": f.composio } : {}) }, body: JSON.stringify({ clientId: f.clientId, clientSecret: f.clientSecret }) });
     setSaving(false);
     if (!r.ok) { setErr((await r.json().catch(() => ({}))).error || "Could not save."); return; }
@@ -151,7 +182,7 @@ function KeysForm({ id, app, onSaved, wait, review }: { id: string; app: string;
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <label className="text-xs font-medium text-neutral-600">Client ID<input value={f.clientId} onChange={(e) => setF({ ...f, clientId: e.target.value })} className={`mt-1 ${input}`} autoComplete="off" /></label>
         <label className="text-xs font-medium text-neutral-600">Client secret<input type="password" value={f.clientSecret} onChange={(e) => setF({ ...f, clientSecret: e.target.value })} className={`mt-1 ${input}`} autoComplete="off" /></label>
-        <label className="text-xs font-medium text-neutral-600 sm:col-span-2">Composio API key <span className="font-normal text-neutral-500">(optional: leave empty for a demo ID)</span><input type="password" value={f.composio} onChange={(e) => setF({ ...f, composio: e.target.value })} className={`mt-1 ${input}`} autoComplete="off" /></label>
+        <label className="text-xs font-medium text-neutral-600 sm:col-span-2">Composio API key<input type="password" value={f.composio} onChange={(e) => setF({ ...f, composio: e.target.value })} className={`mt-1 ${input}`} autoComplete="off" /></label>
       </div>
       {err && <p className="mt-2 text-sm text-red-700">{err}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-3">

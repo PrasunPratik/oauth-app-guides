@@ -1,0 +1,137 @@
+{
+  "slug": "surveymonkey",
+  "app": "Surveymonkey",
+  "website": "api.surveymonkey.com",
+  "logo": "https://www.google.com/s2/favicons?domain=api.surveymonkey.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 2 page(s) from Surveymonkey's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "5 business day",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "5 business days",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "api.surveymonkey.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://api.surveymonkey.com/v3/docs",
+      "url": "https://api.surveymonkey.com/v3/docs",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "To use our API, you’ll need to register a draft app to your SurveyMonkey account.",
+      "who": "you",
+      "source": "https://api.surveymonkey.com/v3/docs",
+      "url": "https://api.surveymonkey.com/v3/docs",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "In that request, you’ll send us the code you received, along with your client secret, client ID, and redirect URI.",
+      "who": "you",
+      "source": "https://api.surveymonkey.com/v3/docs",
+      "url": "https://api.surveymonkey.com/v3/docs",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "Public apps use scopes to request permissions from app users during OAuth.",
+      "who": "you",
+      "source": "https://api.surveymonkey.com/v3/docs",
+      "url": "https://api.surveymonkey.com/v3/docs",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "To use our API, you’ll need to register a draft app to your SurveyMonkey account.",
+      "evidence": "sourced",
+      "source": "https://api.surveymonkey.com/v3/docs"
+    },
+    {
+      "text": "In that request, you’ll send us the code you received, along with your client secret, client ID, and redirect URI.",
+      "evidence": "sourced",
+      "source": "https://api.surveymonkey.com/v3/docs"
+    },
+    {
+      "text": "Public apps use scopes to request permissions from app users during OAuth.",
+      "evidence": "sourced",
+      "source": "https://api.surveymonkey.com/v3/docs"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Surveymonkey page for the exact rule you hit. If you are still stuck, ask Surveymonkey's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "API Documentation",
+      "url": "https://api.surveymonkey.com/v3/docs"
+    },
+    {
+      "title": "API Documentation",
+      "url": "https://api.surveymonkey.com/v3/docs?shell"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:50:14.133Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "surveymonkey OAuth app create developer docs",
+        "surveymonkey API OAuth 2.0 authorization client id",
+        "surveymonkey OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "API Documentation",
+          "url": "https://api.surveymonkey.com/v3/docs"
+        },
+        {
+          "title": "API Documentation",
+          "url": "https://api.surveymonkey.com/v3/docs?shell"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 3,
+      "searchOnly": false
+    }
+  }
+}

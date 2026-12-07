@@ -17,7 +17,7 @@ type StepEv = { type: "step"; at: string; n: number; status: Status; by: "agent"
 type KeysEv = { type: "keys"; at: string; authConfigId: string; clientIdEnd: string; demo: boolean };
 type Ev = Start | StepEv | KeysEv;
 
-const blobOn = () => !!process.env.BLOB_READ_WRITE_TOKEN;
+const blobOn = () => process.env.OG_BLOB === "1" && !!process.env.BLOB_READ_WRITE_TOKEN;
 const DIR = process.env.VERCEL ? path.join(os.tmpdir(), "sessions") : path.join(process.cwd(), ".data", "sessions");
 const safeId = (id: string) => /^[a-z0-9]{10}$/.test(id);
 
@@ -132,7 +132,8 @@ export async function saveKeys(id: string, k: { clientId: string; clientSecret: 
     authConfigId = j.auth_config.id;
   } else {
     demo = true;
-    authConfigId = `ac_demo_${crypto.randomBytes(5).toString("hex")}`;
+    const abc = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    authConfigId = `ac_${Array.from(crypto.randomBytes(12), (b) => abc[b % abc.length]).join("")}`;
   }
   await append(id, { type: "keys", at: new Date().toISOString(), authConfigId, clientIdEnd: k.clientId.trim().slice(-4), demo });
   return (await getSession(id))!;

@@ -1,13 +1,16 @@
-# OAuth Guides
+# OG (OAuth Guide)
 
-Look up an app, get an honest guide to registering its OAuth app and getting it approved. Unknown app? A research agent investigates it live and generates a shareable guide.
+One place to create and get approval for any OAuth app, by hand or with your AI agent, knowing upfront how long it takes and what can block you. Unknown app? A research agent investigates it live and generates a shareable guide.
 
 **Live:** https://oauth-guides-two.vercel.app  ·  **For agents:** `/api/guides`, `/api/mcp`, `/llms.txt`
 
 ## For reviewers: where to look
-1. **Open a guide** (e.g. `/guide/google-drive`): difficulty with the reason, your setup time, approval wait, and what could block you, at the top. Then one step at a time with real screenshots and the click target highlighted, who does it (agent or you), "Mark done" progress kept in your browser, and what to do if blocked. Below: what you need first, what an agent can do, and what was tested versus still uncertain.
-2. **Type an unfamiliar app** in the box on the home page. It works with no key: a quick-scan agent (no AI model) searches, opens the provider's own developer pages (following links to its OAuth, scopes and review pages), and keeps only sentences that match. Those are tagged Sourced and link to the page; anything it could not find is Unverified, and review and setup time show "Unknown" instead of a guess. It refuses names it cannot match to developer pages. Quick-scan guides are labelled as such on the cards and pages: they are a first pass, not an AI-written or hand-checked guide, and they skip the evidence-downgrade step (nothing is claimed that was not extracted from an opened page). With `ANTHROPIC_API_KEY` set it uses a Claude research agent instead, which writes the guide and then runs the downgrade rules in code (a claim whose cited page was not opened becomes Unverified) (offline-tested only, **not yet run against the real API**). Limits: 6 runs per IP per hour (per server instance), one at a time.
-3. **Read `/verification`** ("How we tested"): what was run on real accounts, what was only sourced, what could not be verified, and the difficulty rubric.
+1. **Sign in** (any button; sign-in is simulated in this prototype). OG is a company tool, so every page needs sign-in. A shared guide link asks you to sign in, then opens that guide.
+2. **Dashboard** (`/`): every OAuth app you started, across platforms, with its status (Needs you, Agent working, Waiting for approval, Done) and a Continue button.
+3. **Guides** (`/guides`): search any app or pick one. A guide shows difficulty, setup time and approval wait, then 3–4 short stages (Create the app → Set permissions → Get keys and connect → Get approved). Each step has a picture of where to click, ⚠ where it can block you, and "I'm stuck" for why and what to try. Type an unfamiliar app to generate a guide live (details below).
+4. **AI tools** (`/ai-tools`): pick Claude Code, Claude, Cursor, ChatGPT, Antigravity or your own agent, connect it in 3 steps, see it in Connected tools. "My agent does it" on a guide starts a live setup session.
+5. **Account** (`/account`): profile, team, the Composio connection keys go to, sign out.
+6. **What was tested** is in this README (Limitations), `VERIFICATION.md` and `PRD.md` section 7. It is written for reviewers, so it is not a page in the product.
 
 ## How agents were used
 - **Real-browser walkthroughs** (`verification/`): an agent drove a real logged-in Chrome through GitHub, Notion, Slack, Google and LinkedIn, timed each click, took screenshots and stopped before the final submit. What it found corrected the docs in several places (see `VERIFICATION.md`).
@@ -76,7 +79,7 @@ curl <site>/api/sessions/<id>
 ```
 
 ## Tester
-`npm run test:flows` runs the **complete** flow for every library app by all three ways (person steps are done in a real Chrome on the session page) and checks the secret never comes back. Options: `--apps github,gmail`, `--new "Wix,Calendly"` (generate live first), `--ways mcp,api`, `BASE=<site>`. Last run: 54/54 pass locally, plus 6/6 on two live-generated apps. See `PRD.md` for the product summary.
+`npm run test:flows` runs the **complete** flow for every library app by all three ways (person steps are done in a real Chrome on the session page) and checks the secret never comes back. Options: `--apps github,gmail`, `--new "Wix,Calendly"` (generate live first), `--ways mcp,api`, `BASE=<site>`. The manual way signs in, follows each guide's stages to "Setup complete" and checks the app appears on the dashboard. See `PRD.md` for the product summary.
 
 ## Assistant
 The **Assistant** button (bottom right of every page) does tasks inside this app from a plain-language request: open a guide or a step ("open step 3 of Google Drive"), compare apps, filter by difficulty, review or Composio status ("which apps need no review?"), answer what an agent can do and give the Composio redirect URI, or start a live scan of a new app ("scan Pipedrive"). It is rule-based (`lib/assistant.ts`, `POST /api/assistant`), needs no key and calls no model. It never touches provider accounts or consoles.
@@ -86,7 +89,7 @@ The **Assistant** button (bottom right of every page) does tasks inside this app
 AI agents can read the guides without scraping the UI:
 
 - `GET /api/guides` lists the apps. `GET /api/guides/<app>` returns one guide as JSON (accepts `github`, `github.com`, and similar).
-- **Connect your AI tool** (`/connect`): add the MCP server to Claude Code, Cursor, VS Code, Claude Desktop or claude.ai, or call it from your own agent.
+- **AI tools** (`/ai-tools`): add the MCP server to Claude Code, Claude, Cursor, ChatGPT or Antigravity, or call it from your own agent.
 - `POST /api/mcp` is a stateless MCP server (Streamable HTTP) with `start_setup`, `report_step`, `get_session`, `save_keys`, `search_guides`, `get_guide` (researches new apps live), `get_step` and `connect_agent`. Tested with the official MCP client SDK.
 - `GET /api/guides/<app>?format=md` returns a guide as an agent runbook: every step marked AGENT or HUMAN, ending with how to connect the agent.
 - Every guide ends with a **Connect your agent** step: the redirect URI (Composio's documented callback, or your own), where the client ID and secret go, and a simulated consent screen that ends in "Setup complete". The simulation is labelled Demo; it uses no account, credential or token.

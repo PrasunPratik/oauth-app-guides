@@ -1,0 +1,160 @@
+{
+  "slug": "todoist",
+  "app": "Todoist",
+  "website": "todoist.com",
+  "logo": "https://www.google.com/s2/favicons?domain=todoist.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 2 page(s) from Todoist's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. The docs mention a review step: check if it applies to you.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "7 days",
+    "review": "Optional"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is self-serve, and the docs mention a review or verification step.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "7 days",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developer.todoist.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developer.todoist.com/api/v1/authorization.md",
+      "url": "https://developer.todoist.com/api/v1/authorization.md",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Before getting started, developers need to create their applications in the [App Management Console](https://app.todoist.com/app/settings/integrations/app-management) and configure one or more valid OAuth2 redirect URLs.",
+      "who": "you",
+      "source": "https://developer.todoist.com/api/v1/authorization.md",
+      "url": "https://developer.todoist.com/api/v1/authorization.md",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "Before getting started, developers need to create their applications in the [App Management Console](https://app.todoist.com/app/settings/integrations/app-management) and configure one or more valid OAuth2 redirect URLs.",
+      "who": "you",
+      "source": "https://developer.todoist.com/api/v1/authorization.md",
+      "url": "https://developer.todoist.com/api/v1/authorization.md",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "The `scope` field of the response lists the scopes the token was granted.",
+      "who": "you",
+      "source": "https://developer.todoist.com/api/v1/authorization.md",
+      "url": "https://developer.todoist.com/api/v1/authorization.md",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "For more information on how to submit your integration for evaluation, refer to our Marketing your integration page.",
+      "who": "you",
+      "source": "https://developer.todoist.com/api/v1/",
+      "url": "https://developer.todoist.com/api/v1/",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "7 days",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Before getting started, developers need to create their applications in the [App Management Console](https://app.todoist.com/app/settings/integrations/app-management) and configure one or more valid OAuth2 redirect URLs.",
+      "evidence": "sourced",
+      "source": "https://developer.todoist.com/api/v1/authorization.md"
+    },
+    {
+      "text": "Before getting started, developers need to create their applications in the [App Management Console](https://app.todoist.com/app/settings/integrations/app-management) and configure one or more valid OAuth2 redirect URLs.",
+      "evidence": "sourced",
+      "source": "https://developer.todoist.com/api/v1/authorization.md"
+    },
+    {
+      "text": "The `scope` field of the response lists the scopes the token was granted.",
+      "evidence": "sourced",
+      "source": "https://developer.todoist.com/api/v1/authorization.md"
+    },
+    {
+      "text": "For more information on how to submit your integration for evaluation, refer to our Marketing your integration page.",
+      "evidence": "sourced",
+      "source": "https://developer.todoist.com/api/v1/"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "For more information on how to submit your integration for evaluation, refer to our Marketing your integration page.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developer.todoist.com/api/v1/"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Todoist page for the exact rule you hit. If you are still stuck, ask Todoist's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "https://developer.todoist.com/api/v1/authorization.md",
+      "url": "https://developer.todoist.com/api/v1/authorization.md"
+    },
+    {
+      "title": "Todoist API",
+      "url": "https://developer.todoist.com/api/v1/"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:58:11.727Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "todoist OAuth app create developer docs",
+        "todoist API OAuth 2.0 authorization client id",
+        "todoist OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "https://developer.todoist.com/api/v1/authorization.md",
+          "url": "https://developer.todoist.com/api/v1/authorization.md"
+        },
+        {
+          "title": "Todoist API",
+          "url": "https://developer.todoist.com/api/v1/"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 4,
+      "searchOnly": false
+    }
+  }
+}

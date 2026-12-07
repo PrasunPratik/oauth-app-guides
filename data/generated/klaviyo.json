@@ -1,0 +1,205 @@
+{
+  "slug": "klaviyo",
+  "app": "Klaviyo",
+  "website": "academy.klaviyo.com",
+  "logo": "https://www.google.com/s2/favicons?domain=academy.klaviyo.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 6 page(s) from Klaviyo's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. The docs mention a review step: check if it applies to you.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "Not published",
+    "review": "Optional"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is self-serve, and the docs mention a review or verification step.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "academy.klaviyo.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/additional-resources-build-an-oauth-app-with-klaviyo",
+      "url": "https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/additional-resources-build-an-oauth-app-with-klaviyo",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "For example, if your app calls the Create List endpoint, your app needs the lists:write scope as shown in the following API reference documentation for the Create List endpoint:.",
+      "who": "you",
+      "source": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+      "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "Edit and/or add redirect URLs which are used for OAuth validation.",
+      "who": "you",
+      "source": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+      "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "Scopes The scopes requested upon installation do not match the scopes provided in the app’s installation instructions.",
+      "who": "you",
+      "source": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review",
+      "url": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "Pass your app review | Klaviyo Developers Skip to content This page is available as Markdown at https://developers.klaviyo.com/en/docs/pass_your_app_review.md.",
+      "who": "you",
+      "source": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review",
+      "url": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "For example, if your app calls the Create List endpoint, your app needs the lists:write scope as shown in the following API reference documentation for the Create List endpoint:.",
+      "evidence": "sourced",
+      "source": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review"
+    },
+    {
+      "text": "Edit and/or add redirect URLs which are used for OAuth validation.",
+      "evidence": "sourced",
+      "source": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review"
+    },
+    {
+      "text": "Scopes The scopes requested upon installation do not match the scopes provided in the app’s installation instructions.",
+      "evidence": "sourced",
+      "source": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review"
+    },
+    {
+      "text": "Pass your app review | Klaviyo Developers Skip to content This page is available as Markdown at https://developers.klaviyo.com/en/docs/pass_your_app_review.md.",
+      "evidence": "sourced",
+      "source": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review"
+    },
+    {
+      "text": "You’ll also learn how to identify and avoid common app review errors, such as OAuth installation flow errors, unclear testing instructions, unused scopes, and more.",
+      "evidence": "sourced",
+      "source": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "Pass your app review | Klaviyo Developers Skip to content This page is available as Markdown at https://developers.klaviyo.com/en/docs/pass_your_app_review.md.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review"
+    },
+    {
+      "title": "Review or verification",
+      "detail": "You’ll also learn how to identify and avoid common app review errors, such as OAuth installation flow errors, unclear testing instructions, unused scopes, and more.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Klaviyo page for the exact rule you hit. If you are still stuck, ask Klaviyo's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Pass your app review | Klaviyo Developers",
+      "url": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review"
+    },
+    {
+      "title": "Submit your app for review | Klaviyo Developers",
+      "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review"
+    },
+    {
+      "title": "Additional resources: Build an OAuth app with Klaviyo - Build an OAuth app with Klaviyo | ",
+      "url": "https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/additional-resources-build-an-oauth-app-with-klaviyo"
+    },
+    {
+      "title": "Test and QA your app - Build an OAuth app with Klaviyo | Klaviyo Academy",
+      "url": "https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/test-and-qa-your-app"
+    },
+    {
+      "title": "Title: OAuth app pending review for over a month. Has anyone experienced this? | Klaviyo C",
+      "url": "https://community.klaviyo.com/accounts-and-settings-2/title-oauth-app-pending-review-for-over-a-month-has-anyone-experienced-this-19822"
+    },
+    {
+      "title": "App submission | Klaviyo Community",
+      "url": "https://community.klaviyo.com/developer-group-64/app-submission-15003"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:46:57.328Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "klaviyo OAuth app create developer docs",
+        "klaviyo API OAuth 2.0 authorization client id",
+        "klaviyo OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Pass your app review | Klaviyo Developers",
+          "url": "https://developers.klaviyo.com/en/v2025-10-15/docs/pass_your_app_review"
+        },
+        {
+          "title": "Submit your app for review | Klaviyo Developers",
+          "url": "https://developers.klaviyo.com/en/docs/submit_your_app_for_review"
+        },
+        {
+          "title": "Additional resources: Build an OAuth app with Klaviyo - Build an OAuth app with Klaviyo | ",
+          "url": "https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/additional-resources-build-an-oauth-app-with-klaviyo"
+        },
+        {
+          "title": "Test and QA your app - Build an OAuth app with Klaviyo | Klaviyo Academy",
+          "url": "https://academy.klaviyo.com/en-us/courses/build-an-oauth-app-with-klaviyo/lessons/test-and-qa-your-app"
+        },
+        {
+          "title": "Title: OAuth app pending review for over a month. Has anyone experienced this? | Klaviyo C",
+          "url": "https://community.klaviyo.com/accounts-and-settings-2/title-oauth-app-pending-review-for-over-a-month-has-anyone-experienced-this-19822"
+        },
+        {
+          "title": "App submission | Klaviyo Community",
+          "url": "https://community.klaviyo.com/developer-group-64/app-submission-15003"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

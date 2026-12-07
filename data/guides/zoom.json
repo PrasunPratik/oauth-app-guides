@@ -5,17 +5,20 @@
   "logo": "/logos/zoom.svg",
   "category": "Video",
   "summary": "Create a General app in the Zoom App Marketplace to get OAuth credentials and test on your own account. Public or unlisted distribution goes through Zoom's multi-stage review, including a security review.",
-  "headline": "Easy to build; public release needs a security review.",
+  "headline": "Works on your account now. Publishing needs review.",
   "quick": {
-    "setup": "~30 min",
+    "setup": "~5 min",
     "wait": "Not published",
-    "review": "Required"
+    "review": "Required",
+    "now": "Your own Zoom account",
+    "approval": "Marketplace publishing: time not published",
+    "source": "https://developers.zoom.us/docs/distribute/app-review-process/"
   },
-  "difficulty": "hard",
-  "difficultyWhy": "Public release needs verified domains, a technical design, minimal scopes and a multi-stage security review with no published timeline.",
+  "difficulty": "medium",
+  "difficultyWhy": "Creating the app takes about 5 min. Approval: Marketplace publishing: time not published.",
   "timeEstimate": {
-    "setup": "~30 minutes to build and test on your own account (estimate); several hours more to prepare a submission",
-    "approval": "Not published in the review docs; an undated Zoom blog post cites a response within 5 business days",
+    "setup": "About 5 min",
+    "approval": "Not published",
     "approvalEvidence": "sourced"
   },
   "needsApproval": true,

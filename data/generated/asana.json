@@ -1,0 +1,170 @@
+{
+  "slug": "asana",
+  "app": "Asana",
+  "website": "asana.com",
+  "logo": "https://www.google.com/s2/favicons?domain=asana.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 6 page(s) from Asana's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developers.asana.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developers.asana.com/docs/oauth",
+      "url": "https://developers.asana.com/docs/oauth",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "You must first register your application with Asana to receive a client ID and client secret.",
+      "who": "you",
+      "source": "https://developers.asana.com/docs/oauth",
+      "url": "https://developers.asana.com/docs/oauth",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "Redirect URL - Otherwise known as the callback URL, this is where the user will be redirected upon successful or failed authentication.",
+      "who": "you",
+      "source": "https://developers.asana.com/docs/oauth",
+      "url": "https://developers.asana.com/docs/oauth",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "We’re introducing a redesigned OAuth consent experience for new apps that supports OAuth (permission) scopes.",
+      "who": "you",
+      "source": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556",
+      "url": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "You must first register your application with Asana to receive a client ID and client secret.",
+      "evidence": "sourced",
+      "source": "https://developers.asana.com/docs/oauth"
+    },
+    {
+      "text": "Redirect URL - Otherwise known as the callback URL, this is where the user will be redirected upon successful or failed authentication.",
+      "evidence": "sourced",
+      "source": "https://developers.asana.com/docs/oauth"
+    },
+    {
+      "text": "We’re introducing a redesigned OAuth consent experience for new apps that supports OAuth (permission) scopes.",
+      "evidence": "sourced",
+      "source": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Asana page for the exact rule you hit. If you are still stuck, ask Asana's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth",
+      "url": "https://developers.asana.com/docs/oauth"
+    },
+    {
+      "title": "Authentication",
+      "url": "https://developers.asana.com/docs/authentication"
+    },
+    {
+      "title": "API authorization in python - API & Developers - Asana Community",
+      "url": "https://forum.asana.com/t/api-authorization-in-python/82500"
+    },
+    {
+      "title": "Postman OAuth 2.0 Authorization for SCIM - API & Developers - Asana Community",
+      "url": "https://forum.asana.com/t/postman-oauth-2-0-authorization-for-scim/165115"
+    },
+    {
+      "title": "[ New ] OAuth permission scopes - Changelog - Asana Community",
+      "url": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556"
+    },
+    {
+      "title": "New options for sharing your OAuth app - API & Developers - Asana Community",
+      "url": "https://forum.asana.com/t/new-options-for-sharing-your-oauth-app/393131"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:43:08.344Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "asana OAuth app create developer docs",
+        "asana API OAuth 2.0 authorization client id",
+        "asana OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth",
+          "url": "https://developers.asana.com/docs/oauth"
+        },
+        {
+          "title": "Authentication",
+          "url": "https://developers.asana.com/docs/authentication"
+        },
+        {
+          "title": "API authorization in python - API & Developers - Asana Community",
+          "url": "https://forum.asana.com/t/api-authorization-in-python/82500"
+        },
+        {
+          "title": "Postman OAuth 2.0 Authorization for SCIM - API & Developers - Asana Community",
+          "url": "https://forum.asana.com/t/postman-oauth-2-0-authorization-for-scim/165115"
+        },
+        {
+          "title": "[ New ] OAuth permission scopes - Changelog - Asana Community",
+          "url": "https://forum.asana.com/t/new-oauth-permission-scopes/1048556"
+        },
+        {
+          "title": "New options for sharing your OAuth app - API & Developers - Asana Community",
+          "url": "https://forum.asana.com/t/new-options-for-sharing-your-oauth-app/393131"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

@@ -5,10 +5,10 @@
   "category": "Productivity",
   "summary": "Every Gmail read or write scope is restricted: verification plus a yearly third-party security assessment.",
   "difficulty": "hard",
-  "difficultyWhy": "Every Gmail read or write scope is restricted: verification plus a yearly third-party security assessment.",
+  "difficultyWhy": "Creating the app takes about 10 min. Approval: To read or change mail publicly: about 6 weeks plus a yearly security assessment.",
   "timeEstimate": {
-    "setup": "1 hour (estimate)",
-    "approval": "Weeks",
+    "setup": "About 10 min",
+    "approval": "About 6 weeks",
     "approvalEvidence": "sourced"
   },
   "needsApproval": true,
@@ -104,7 +104,7 @@
       "image": "/steps/google/3.png",
       "hotspot": {
         "x": 24.1,
-        "y": 28.0,
+        "y": 28,
         "w": 38,
         "h": 3.6
       },
@@ -269,11 +269,14 @@
     "verifiedAt": "2026-12-07",
     "testNote": "The Google Cloud console steps are shared by every Google app and were tested once on a real account (Dec 7, 2026), up to the Create client form. Enabling this API and adding its scopes are sourced from Google's docs, not tested. Nothing was created."
   },
-  "headline": "Gmail scopes are restricted. Expect weeks and a security audit.",
+  "headline": "Instant to create. Public mail access needs a 6-week review.",
   "quick": {
-    "setup": "~1 hr",
-    "wait": "Weeks",
-    "review": "Required"
+    "setup": "~10 min",
+    "wait": "About 6 weeks",
+    "review": "Required",
+    "now": "Up to 100 test users",
+    "approval": "To read or change mail publicly: about 6 weeks plus a yearly security assessment",
+    "source": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
   },
   "logo": "/logos/gmail.svg",
   "composio": {

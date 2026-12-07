@@ -5,17 +5,20 @@
   "logo": "/logos/discord.svg",
   "category": "Social",
   "summary": "Create an application in the Discord Developer Portal, register a redirect URI and use its client ID and secret. Basic OAuth2 is self-serve; some scopes need Discord approval, and apps in 100+ servers must be verified.",
-  "headline": "Self-serve for basic OAuth2; verification at 100+ servers.",
+  "headline": "Instant. Bots need verification only past 100 servers.",
   "quick": {
-    "setup": "~10 min",
-    "wait": "Not published",
-    "review": "Optional"
+    "setup": "~5 min",
+    "wait": "None",
+    "review": "Optional",
+    "now": "Bots in up to 100 servers",
+    "approval": "Only to grow past 100 servers: time not published",
+    "source": "https://docs.discord.com/developers/events/gateway"
   },
   "difficulty": "easy",
-  "difficultyWhy": "Basic OAuth2 needs only an app, a redirect URI and the credentials; review applies only to restricted scopes, privileged intents or growing past 100 servers.",
+  "difficultyWhy": "Creating the app takes about 5 min. Approval: Only to grow past 100 servers: time not published.",
   "timeEstimate": {
-    "setup": "~10 minutes for a person (estimate)",
-    "approval": "None for basic scopes; review time for verification or restricted scopes is not published",
+    "setup": "About 5 min",
+    "approval": "None",
     "approvalEvidence": "unverified"
   },
   "needsApproval": false,

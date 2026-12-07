@@ -1,0 +1,170 @@
+{
+  "slug": "pipedrive",
+  "app": "Pipedrive",
+  "website": "pipedrive.com",
+  "logo": "https://www.google.com/s2/favicons?domain=pipedrive.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 6 page(s) from Pipedrive's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developers.pipedrive.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "url": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "The client ID provided to you by the Pipedrive Marketplace when you register your app. redirect_uri. string. required.",
+      "who": "you",
+      "source": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "url": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "The callback URL you provided when you registered your app.",
+      "who": "you",
+      "source": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "url": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "As a result of the request, the customer will see a page with the confirmation dialog, which will present your app details (title, company name, icon) and explain the permission scopes that you have set for the app.",
+      "who": "you",
+      "source": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "url": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "The client ID provided to you by the Pipedrive Marketplace when you register your app. redirect_uri. string. required.",
+      "evidence": "sourced",
+      "source": "https://developers.pipedrive.com/docs/api/v1/Oauth"
+    },
+    {
+      "text": "The callback URL you provided when you registered your app.",
+      "evidence": "sourced",
+      "source": "https://developers.pipedrive.com/docs/api/v1/Oauth"
+    },
+    {
+      "text": "As a result of the request, the customer will see a page with the confirmation dialog, which will present your app details (title, company name, icon) and explain the permission scopes that you have set for the app.",
+      "evidence": "sourced",
+      "source": "https://developers.pipedrive.com/docs/api/v1/Oauth"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Pipedrive page for the exact rule you hit. If you are still stuck, ask Pipedrive's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Pipedrive API v1 Dev References (Oauth) - Learn - Test - Try Now",
+      "url": "https://developers.pipedrive.com/docs/api/v1/Oauth"
+    },
+    {
+      "title": "OAuth 2.0 overview",
+      "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+    },
+    {
+      "title": "OAuth authorization",
+      "url": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization"
+    },
+    {
+      "title": "Is there a way to consume API using OAuth without passing the `client_secret` that'd be he",
+      "url": "https://devcommunity.pipedrive.com/t/is-there-a-way-to-consume-api-using-oauth-without-passing-the-client-secret-thatd-be-held-browser-side/4935"
+    },
+    {
+      "title": "How to generate API Token without using Client Id and Client secret - API - Pipedrive Deve",
+      "url": "https://devcommunity.pipedrive.com/t/how-to-generate-api-token-without-using-client-id-and-client-secret/8182"
+    },
+    {
+      "title": "State parameter",
+      "url": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization-state-parameter"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:48:31.442Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "pipedrive OAuth app create developer docs",
+        "pipedrive API OAuth 2.0 authorization client id",
+        "pipedrive OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Pipedrive API v1 Dev References (Oauth) - Learn - Test - Try Now",
+          "url": "https://developers.pipedrive.com/docs/api/v1/Oauth"
+        },
+        {
+          "title": "OAuth 2.0 overview",
+          "url": "https://pipedrive.readme.io/docs/marketplace-oauth-api"
+        },
+        {
+          "title": "OAuth authorization",
+          "url": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization"
+        },
+        {
+          "title": "Is there a way to consume API using OAuth without passing the `client_secret` that'd be he",
+          "url": "https://devcommunity.pipedrive.com/t/is-there-a-way-to-consume-api-using-oauth-without-passing-the-client-secret-thatd-be-held-browser-side/4935"
+        },
+        {
+          "title": "How to generate API Token without using Client Id and Client secret - API - Pipedrive Deve",
+          "url": "https://devcommunity.pipedrive.com/t/how-to-generate-api-token-without-using-client-id-and-client-secret/8182"
+        },
+        {
+          "title": "State parameter",
+          "url": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization-state-parameter"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

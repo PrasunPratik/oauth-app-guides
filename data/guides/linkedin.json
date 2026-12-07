@@ -4,11 +4,11 @@
   "website": "developer.linkedin.com",
   "category": "Social",
   "summary": "Sign in and Share are self-serve 'Open Permissions'. Most other products, including the Advertising API, need LinkedIn's explicit approval.",
-  "difficulty": "hard",
-  "difficultyWhy": "Most APIs need LinkedIn's approval, with no published timeline.",
+  "difficulty": "medium",
+  "difficultyWhy": "Creating the app takes about 10 min. Approval: Only for company page and ads APIs: time not published.",
   "timeEstimate": {
-    "setup": "20 minutes to create the app (estimate)",
-    "approval": "Varies by product",
+    "setup": "About 10 min",
+    "approval": "Not published",
     "approvalEvidence": "unverified"
   },
   "needsApproval": true,
@@ -144,11 +144,14 @@
     "verifiedAt": "2026-12-07",
     "testNote": "Tested on a real LinkedIn account on Dec 7, 2026, up to the Create app form. Nothing was created."
   },
-  "headline": "Sign-in is self-serve. Most APIs need LinkedIn's approval.",
+  "headline": "Sign-in works instantly. Page and ads APIs need vetting.",
   "quick": {
-    "setup": "~20 min",
-    "wait": "Varies",
-    "review": "Required"
+    "setup": "~10 min",
+    "wait": "Not published",
+    "review": "Optional",
+    "now": "Sign in with LinkedIn, Share on LinkedIn",
+    "approval": "Only for company page and ads APIs: time not published",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
   },
   "logo": "/logos/linkedin.svg",
   "composio": {

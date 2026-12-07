@@ -5,10 +5,10 @@
   "category": "Productivity",
   "summary": "Create an OAuth integration in the Notion developer portal. You can start authorization as soon as client credentials and a redirect URI are set; Marketplace review is not required.",
   "difficulty": "easy",
-  "difficultyWhy": "Self-serve; no review gate documented, but public integrations need company and policy details.",
+  "difficultyWhy": "Creating the app takes about 5 min. Approval: Only to list in Notion's Marketplace: 5–10 business days.",
   "timeEstimate": {
-    "setup": "~5 minutes for a person (estimate)",
-    "approval": "None required to start authorization; Marketplace listing is separate",
+    "setup": "About 5 min",
+    "approval": "None",
     "approvalEvidence": "sourced"
   },
   "needsApproval": false,
@@ -178,11 +178,14 @@
     "verifiedAt": "2026-12-07",
     "testNote": "Tested on a real Notion account on Dec 7, 2026, up to the Create connection step."
   },
-  "headline": "Self-serve. No review needed to start authorizing.",
+  "headline": "Instant for any workspace. Review only if you list it.",
   "quick": {
     "setup": "~5 min",
     "wait": "None",
-    "review": "None"
+    "review": "Optional",
+    "now": "Any workspace",
+    "approval": "Only to list in Notion's Marketplace: 5–10 business days",
+    "source": "https://developers.notion.com/guides/get-started/public-connections"
   },
   "logo": "/logos/notion.svg",
   "composio": {

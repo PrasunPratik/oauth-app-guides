@@ -5,17 +5,20 @@
   "logo": "/logos/x.svg",
   "category": "Social",
   "summary": "Sign in at the X Developer Console, accept the developer agreement, create an app and turn on OAuth 2.0 in its authentication settings. The docs describe no approval step, but API use is pay-per-usage, so you need credits.",
-  "headline": "Self-serve OAuth 2.0, but the API is pay-per-use.",
+  "headline": "Instant setup. API calls are prepaid, pay-per-use.",
   "quick": {
-    "setup": "~15 min",
-    "wait": "Not published",
-    "review": "None"
+    "setup": "~10 min",
+    "wait": "None",
+    "review": "None",
+    "now": "Everyone, with prepaid API credits",
+    "approval": "Never needed (Enterprise plan only)",
+    "source": "https://docs.x.com/x-api/getting-started/pricing"
   },
   "difficulty": "medium",
-  "difficultyWhy": "No review gate is documented, but the docs describe pay-per-usage credits instead of a free tier, and the fetched pages don't say what a new account can do for free.",
+  "difficultyWhy": "Creating the app takes about 10 min. No approval is needed.",
   "timeEstimate": {
-    "setup": "~15 minutes for a person (estimate)",
-    "approval": "Not published",
+    "setup": "About 10 min",
+    "approval": "None",
     "approvalEvidence": "unverified"
   },
   "needsApproval": false,

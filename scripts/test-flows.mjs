@@ -1,5 +1,5 @@
 // End-to-end tester: runs the COMPLETE setup flow for each app, by all three ways.
-//   manual: a person follows the guide page in Chrome until "Setup complete".
+//   manual: a signed-in person follows the guide's stages in Chrome until "Setup complete", then checks the dashboard.
 //   mcp:    an agent talks to /api/mcp (JSON-RPC); at every "your turn" step a person finishes it on the live link.
 //   api:    the same agent over plain REST (/api/sessions).
 // Apps: every library guide, plus new apps generated live first (--new "Pipedrive,Wix").
@@ -95,17 +95,23 @@ async function manualFlow(slug, page) {
   await page.reload({ waitUntil: "networkidle" });
   let n = 0;
   for (; n < 40; n++) {
-    if (await page.getByRole("button", { name: "Connect a test user", exact: true }).count()) break;
-    const btn = page.getByRole("button", { name: /^(Mark done|I have my keys)$/ });
-    await btn.click({ timeout: 8000 });
+    if (await page.getByText("Setup complete").count()) break;
+    const connect = page.getByRole("button", { name: "Connect a test user", exact: true });
+    if (await connect.count()) {
+      await connect.click();
+      await page.getByRole("button", { name: "Allow", exact: true }).click();
+      await page.getByText("Connected", { exact: true }).waitFor({ timeout: 8000 });
+      continue;
+    }
+    await page.getByRole("button", { name: /^(Mark done|I have my keys|Next: .+)$/ }).click({ timeout: 8000 });
   }
-  await page.getByRole("button", { name: "Connect a test user", exact: true }).click();
-  await page.getByRole("button", { name: "Allow", exact: true }).click();
   await page.getByText("Setup complete").waitFor({ timeout: 8000 });
-  const done = await page.locator("text=/\\d+ of \\d+ done|All done/").first().innerText();
-  const m = done.match(/(\d+) of (\d+) done/);
-  if (!(/All done/.test(done) || (m && m[1] === m[2]))) throw new Error(`progress shows "${done}"`);
-  return `${n + 1} steps`;
+  if (!(await page.getByText("All done").count())) throw new Error("progress does not show All done");
+  // The dashboard must list the app as done or waiting for approval.
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
+  const row = page.locator("li", { has: page.getByText(/^(Done|Waiting for approval)$/) }).filter({ hasText: (await page.evaluate((s) => JSON.parse(localStorage.getItem("og:apps") || "[]").find((a) => a.slug === s)?.app || s, slug)) });
+  if (!(await row.count())) throw new Error("dashboard does not show the finished app");
+  return `${n} clicks`;
 }
 
 async function generate(name) {
@@ -128,6 +134,7 @@ let i = 0;
 for (const app of apps) {
   for (const way of WAYS) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.addCookies([{ name: "og_user", value: encodeURIComponent(JSON.stringify({ name: "Test Person", email: "tester@example.com", company: "Test Co" })), url: BASE }]);
     const page = await ctx.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));

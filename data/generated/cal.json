@@ -1,0 +1,170 @@
+{
+  "slug": "cal",
+  "app": "Cal",
+  "website": "cal.com",
+  "logo": "https://www.google.com/s2/favicons?domain=cal.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 6 page(s) from Cal's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. No review step found in the docs read.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "None found",
+    "review": "Unknown"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": false,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "cal.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://cal.com/docs/api-reference/v2/oauth",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Each redirect URI is matched exactly as registered, so register every full callback URL your app uses.",
+      "who": "you",
+      "source": "https://cal.com/docs/api-reference/v2/oauth",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "You can register up to 10 redirect URIs per OAuth client.",
+      "who": "you",
+      "source": "https://cal.com/docs/api-reference/v2/oauth",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "You must select at least one scope when creating the OAuth client.",
+      "who": "you",
+      "source": "https://cal.com/docs/api-reference/v2/oauth",
+      "url": "https://cal.com/docs/api-reference/v2/oauth",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Each redirect URI is matched exactly as registered, so register every full callback URL your app uses.",
+      "evidence": "sourced",
+      "source": "https://cal.com/docs/api-reference/v2/oauth"
+    },
+    {
+      "text": "You can register up to 10 redirect URIs per OAuth client.",
+      "evidence": "sourced",
+      "source": "https://cal.com/docs/api-reference/v2/oauth"
+    },
+    {
+      "text": "You must select at least one scope when creating the OAuth client.",
+      "evidence": "sourced",
+      "source": "https://cal.com/docs/api-reference/v2/oauth"
+    }
+  ],
+  "blockers": [],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Cal page for the exact rule you hit. If you are still stuck, ask Cal's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No review or verification step was found. That is not proof there is none.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth - Cal.com Docs",
+      "url": "https://cal.com/docs/api-reference/v2/oauth"
+    },
+    {
+      "title": "Create an OAuth client - Cal.com Docs",
+      "url": "https://cal.com/docs/api-reference/v2/deprecated:-platform-oauth-clients/create-an-oauth-client"
+    },
+    {
+      "title": "Get OAuth connect URL - Cal.com Docs",
+      "url": "https://cal.com/docs/api-reference/v2/calendars/get-oauth-connect-url"
+    },
+    {
+      "title": "Get OAuth conferencing app auth URL - Cal.com Docs",
+      "url": "https://cal.com/docs/api-reference/v2/conferencing/get-oauth-conferencing-app-auth-url"
+    },
+    {
+      "title": "Get OAuth conferencing app's auth URL for a team - Cal.com Docs",
+      "url": "https://cal.com/docs/api-reference/v2/orgs-teams-conferencing/get-oauth-conferencing-apps-auth-url-for-a-team"
+    },
+    {
+      "title": "Save conferencing app OAuth credentials - Cal.com Docs",
+      "url": "https://cal.com/docs/api-reference/v2/orgs-teams-conferencing/save-conferencing-app-oauth-credentials"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:44:05.405Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "cal OAuth app create developer docs",
+        "cal API OAuth 2.0 authorization client id",
+        "cal OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth - Cal.com Docs",
+          "url": "https://cal.com/docs/api-reference/v2/oauth"
+        },
+        {
+          "title": "Create an OAuth client - Cal.com Docs",
+          "url": "https://cal.com/docs/api-reference/v2/deprecated:-platform-oauth-clients/create-an-oauth-client"
+        },
+        {
+          "title": "Get OAuth connect URL - Cal.com Docs",
+          "url": "https://cal.com/docs/api-reference/v2/calendars/get-oauth-connect-url"
+        },
+        {
+          "title": "Get OAuth conferencing app auth URL - Cal.com Docs",
+          "url": "https://cal.com/docs/api-reference/v2/conferencing/get-oauth-conferencing-app-auth-url"
+        },
+        {
+          "title": "Get OAuth conferencing app's auth URL for a team - Cal.com Docs",
+          "url": "https://cal.com/docs/api-reference/v2/orgs-teams-conferencing/get-oauth-conferencing-apps-auth-url-for-a-team"
+        },
+        {
+          "title": "Save conferencing app OAuth credentials - Cal.com Docs",
+          "url": "https://cal.com/docs/api-reference/v2/orgs-teams-conferencing/save-conferencing-app-oauth-credentials"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 6,
+      "searchOnly": false
+    }
+  }
+}

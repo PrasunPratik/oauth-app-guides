@@ -1,0 +1,205 @@
+{
+  "slug": "intercom",
+  "app": "Intercom",
+  "website": "intercom.com",
+  "logo": "https://www.google.com/s2/favicons?domain=intercom.com&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 6 page(s) from Intercom's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register. The docs mention a review step: check if it applies to you.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "Not published",
+    "review": "Optional"
+  },
+  "difficulty": "medium",
+  "difficultyWhy": "Registration is self-serve, and the docs mention a review or verification step.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "Not published",
+    "approvalEvidence": "unverified"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developers.intercom.com is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Go to the Developer Hub and create a new app.",
+      "who": "you",
+      "source": "https://developers.intercom.com/docs",
+      "url": "https://developers.intercom.com/docs",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "In other words, it's the URL that Intercom will use to send the authorization code for your user. ❗️ Redirect URLs must use HTTPS.",
+      "who": "you",
+      "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "You should only specify the scopes you definitely need for your use case.",
+      "who": "you",
+      "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "It's best practice as these will go up for review when you submit your app for review. 🚧 Scopes automatically being selected.",
+      "who": "you",
+      "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "Not published",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Go to the Developer Hub and create a new app.",
+      "evidence": "sourced",
+      "source": "https://developers.intercom.com/docs"
+    },
+    {
+      "text": "In other words, it's the URL that Intercom will use to send the authorization code for your user. ❗️ Redirect URLs must use HTTPS.",
+      "evidence": "sourced",
+      "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+    },
+    {
+      "text": "You should only specify the scopes you definitely need for your use case.",
+      "evidence": "sourced",
+      "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+    },
+    {
+      "text": "It's best practice as these will go up for review when you submit your app for review. 🚧 Scopes automatically being selected.",
+      "evidence": "sourced",
+      "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+    },
+    {
+      "text": "App Review and Publishing | Intercom and Fin Developer Platform Skip to content Version All versions.",
+      "evidence": "sourced",
+      "source": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "It's best practice as these will go up for review when you submit your app for review. 🚧 Scopes automatically being selected.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+    },
+    {
+      "title": "Review or verification",
+      "detail": "App Review and Publishing | Intercom and Fin Developer Platform Skip to content Version All versions.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Intercom page for the exact rule you hit. If you are still stuck, ask Intercom's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "No approval time was found on the pages read.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "Setting up OAuth | Intercom and Fin Developer Platform",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+    },
+    {
+      "title": "Overview | Intercom and Fin Developer Platform",
+      "url": "https://developers.intercom.com/docs"
+    },
+    {
+      "title": "App Review and Publishing | Intercom and Fin Developer Platform",
+      "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+    },
+    {
+      "title": "Authentication | Intercom and Fin Developer Platform",
+      "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"
+    },
+    {
+      "title": "Listing your App | Intercom and Fin Developer Platform",
+      "url": "https://developers.intercom.com/docs/publish-to-the-app-store/listing-your-app"
+    },
+    {
+      "title": "Intercom developer FAQs | Intercom Help",
+      "url": "https://www.intercom.com/help/en/articles/9071694-intercom-developer-faqs"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:46:46.615Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "intercom OAuth app create developer docs",
+        "intercom API OAuth 2.0 authorization client id",
+        "intercom OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "Setting up OAuth | Intercom and Fin Developer Platform",
+          "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication/setting-up-oauth"
+        },
+        {
+          "title": "Overview | Intercom and Fin Developer Platform",
+          "url": "https://developers.intercom.com/docs"
+        },
+        {
+          "title": "App Review and Publishing | Intercom and Fin Developer Platform",
+          "url": "https://developers.intercom.com/docs/publish-to-the-app-store/review-publish-your-app"
+        },
+        {
+          "title": "Authentication | Intercom and Fin Developer Platform",
+          "url": "https://developers.intercom.com/docs/build-an-integration/learn-more/authentication"
+        },
+        {
+          "title": "Listing your App | Intercom and Fin Developer Platform",
+          "url": "https://developers.intercom.com/docs/publish-to-the-app-store/listing-your-app"
+        },
+        {
+          "title": "Intercom developer FAQs | Intercom Help",
+          "url": "https://www.intercom.com/help/en/articles/9071694-intercom-developer-faqs"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

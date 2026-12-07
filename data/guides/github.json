@@ -5,10 +5,10 @@
   "category": "Developer tools",
   "summary": "Self-serve. Register an OAuth App in developer settings; no review step is documented. Org owners may restrict third-party apps.",
   "difficulty": "easy",
-  "difficultyWhy": "Self-serve registration with no approval gate.",
+  "difficultyWhy": "Creating the app takes about 5 min. No approval is needed.",
   "timeEstimate": {
-    "setup": "~5 minutes for a person (estimate)",
-    "approval": "None documented",
+    "setup": "About 5 min",
+    "approval": "None",
     "approvalEvidence": "unverified"
   },
   "needsApproval": false,
@@ -188,11 +188,14 @@
     "verifiedAt": "2026-12-07",
     "testNote": "Tested on a real GitHub account on Dec 7, 2026, up to the Register step."
   },
-  "headline": "Self-serve. Minutes to set up, no review.",
+  "headline": "Instant: register the app and get your keys.",
   "quick": {
     "setup": "~5 min",
     "wait": "None",
-    "review": "None"
+    "review": "None",
+    "now": "Anyone, right away",
+    "approval": "Never needed",
+    "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
   },
   "logo": "/logos/github.svg",
   "composio": {

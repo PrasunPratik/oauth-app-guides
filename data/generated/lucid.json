@@ -1,0 +1,188 @@
+{
+  "slug": "lucid",
+  "app": "Lucid",
+  "website": "lucid.co",
+  "logo": "https://www.google.com/s2/favicons?domain=lucid.co&sz=128",
+  "category": "Quick scan",
+  "summary": "A quick scan of 4 page(s) from Lucid's own documentation. Sentences were extracted by keyword, not written by a model.",
+  "headline": "Self-serve to register, but the docs point to a long review. Plan for a wait.",
+  "quick": {
+    "setup": "~15-30 min",
+    "wait": "6 weeks",
+    "review": "Optional"
+  },
+  "difficulty": "hard",
+  "difficultyWhy": "The pages mention a security assessment, invite-only access or a wait of weeks.",
+  "timeEstimate": {
+    "setup": "15-30 min (estimate, typical for self-serve OAuth registration)",
+    "approval": "6 weeks",
+    "approvalEvidence": "sourced"
+  },
+  "needsApproval": true,
+  "steps": [
+    {
+      "title": "Open the developer docs",
+      "detail": "developer.lucid.co is the provider's own documentation. Its OAuth pages are listed under Sources.",
+      "who": "agent",
+      "source": "https://developer.lucid.co/docs/oauth-20-client-creation",
+      "url": "https://developer.lucid.co/docs/oauth-20-client-creation",
+      "caption": "Open the developer docs",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Create the app",
+      "detail": "Step 1: Create a new application on the developer portal.",
+      "who": "you",
+      "source": "https://developer.lucid.co/docs/oauth-20-client-creation",
+      "url": "https://developer.lucid.co/docs/oauth-20-client-creation",
+      "caption": "Create or register an app",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Add the redirect URI",
+      "detail": "Redirect URI The redirect URI in OAuth 2.0 is a specific endpoint or URL that the authorization server uses to redirect the user's browser back to the client application after authentication and authorization.",
+      "who": "you",
+      "source": "https://developer.lucid.co/docs/oauth-20-client-creation",
+      "url": "https://developer.lucid.co/docs/oauth-20-client-creation",
+      "caption": "Set redirect / callback URL",
+      "activeTime": "~2 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Choose scopes",
+      "detail": "Secondly, for internal apps, ensure you have completed the necessary setup steps, including providing basic app details like name and description, setting up the correct redirect URI, and specifying the required OAuth scopes.",
+      "who": "you",
+      "source": "https://community.lucid.co/developer-community-6/create-oauth2-app-without-listing-to-marketplace-8142",
+      "url": "https://community.lucid.co/developer-community-6/create-oauth2-app-without-listing-to-marketplace-8142",
+      "caption": "Pick the narrowest scopes",
+      "activeTime": "~5 min",
+      "waitAfter": "Instant",
+      "verified": "sourced"
+    },
+    {
+      "title": "Submit for review",
+      "detail": "This ticket gives Lucid the information needed to review your app and is where we ask you any questions that arise during app review.",
+      "who": "you",
+      "source": "https://developer.lucid.co/docs/publishing",
+      "url": "https://developer.lucid.co/docs/publishing",
+      "caption": "Review step mentioned",
+      "activeTime": "~30 min",
+      "waitAfter": "6 weeks",
+      "verified": "sourced"
+    }
+  ],
+  "requirements": [
+    {
+      "text": "Step 1: Create a new application on the developer portal.",
+      "evidence": "sourced",
+      "source": "https://developer.lucid.co/docs/oauth-20-client-creation"
+    },
+    {
+      "text": "Redirect URI The redirect URI in OAuth 2.0 is a specific endpoint or URL that the authorization server uses to redirect the user's browser back to the client application after authentication and authorization.",
+      "evidence": "sourced",
+      "source": "https://developer.lucid.co/docs/oauth-20-client-creation"
+    },
+    {
+      "text": "Secondly, for internal apps, ensure you have completed the necessary setup steps, including providing basic app details like name and description, setting up the correct redirect URI, and specifying the required OAuth scopes.",
+      "evidence": "sourced",
+      "source": "https://community.lucid.co/developer-community-6/create-oauth2-app-without-listing-to-marketplace-8142"
+    },
+    {
+      "text": "This ticket gives Lucid the information needed to review your app and is where we ask you any questions that arise during app review.",
+      "evidence": "sourced",
+      "source": "https://developer.lucid.co/docs/publishing"
+    },
+    {
+      "text": "This will trigger either the app review process or publishing if no approval is needed. 📘.",
+      "evidence": "sourced",
+      "source": "https://developer.lucid.co/docs/publishing"
+    }
+  ],
+  "blockers": [
+    {
+      "title": "Review or verification",
+      "detail": "This ticket gives Lucid the information needed to review your app and is where we ask you any questions that arise during app review.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developer.lucid.co/docs/publishing"
+    },
+    {
+      "title": "Review or verification",
+      "detail": "This will trigger either the app review process or publishing if no approval is needed. 📘.",
+      "whatToDo": "Read that page fully before you submit.",
+      "evidence": "sourced",
+      "source": "https://developer.lucid.co/docs/publishing"
+    }
+  ],
+  "agentCan": [
+    "Open the provider's docs and developer console",
+    "Fill in the app form with the redirect URI and scopes from this guide once you are signed in",
+    "Keep the client ID and secret in your secret store"
+  ],
+  "youMust": [
+    "Sign in to the provider",
+    "Create the app, accept the terms and submit any review yourself"
+  ],
+  "ifBlocked": "Re-read the cited Lucid page for the exact rule you hit. If you are still stuck, ask Lucid's developer support or forum, quoting your app's client ID (never the secret) and the exact error.",
+  "uncertain": [
+    "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
+    "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account."
+  ],
+  "sources": [
+    {
+      "title": "OAuth 2.0 client creation",
+      "url": "https://developer.lucid.co/docs/oauth-20-client-creation"
+    },
+    {
+      "title": "Using OAuth 2.0",
+      "url": "https://developer.lucid.co/reference/using-oauth-20"
+    },
+    {
+      "title": "Publishing",
+      "url": "https://developer.lucid.co/docs/publishing"
+    },
+    {
+      "title": "Create OAuth2 App without Listing to Marketplace | Community",
+      "url": "https://community.lucid.co/developer-community-6/create-oauth2-app-without-listing-to-marketplace-8142"
+    }
+  ],
+  "meta": {
+    "origin": "generated",
+    "generatedAt": "2026-12-07T13:47:20.147Z",
+    "model": "keyless extractor",
+    "tested": false,
+    "trace": {
+      "searches": [
+        "lucid OAuth app create developer docs",
+        "lucid API OAuth 2.0 authorization client id",
+        "lucid OAuth app review approval requirements"
+      ],
+      "read": [
+        {
+          "title": "OAuth 2.0 client creation",
+          "url": "https://developer.lucid.co/docs/oauth-20-client-creation"
+        },
+        {
+          "title": "Using OAuth 2.0",
+          "url": "https://developer.lucid.co/reference/using-oauth-20"
+        },
+        {
+          "title": "Publishing",
+          "url": "https://developer.lucid.co/docs/publishing"
+        },
+        {
+          "title": "Create OAuth2 App without Listing to Marketplace | Community",
+          "url": "https://community.lucid.co/developer-community-6/create-oauth2-app-without-listing-to-marketplace-8142"
+        }
+      ],
+      "downgraded": 0,
+      "fetchedPages": 7,
+      "searchOnly": false
+    }
+  }
+}

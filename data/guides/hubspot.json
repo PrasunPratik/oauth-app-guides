@@ -5,17 +5,20 @@
   "logo": "/logos/hubspot.svg",
   "category": "CRM",
   "summary": "Create an OAuth app as a project on HubSpot's developer platform with the CLI. You can install it on accounts right away; a Marketplace listing is a separate review by HubSpot's Ecosystem Quality team.",
-  "headline": "CLI setup is quick. Marketplace review is a separate gate.",
+  "headline": "Instant. Works on 25 accounts; the Marketplace needs review.",
   "quick": {
-    "setup": "~30 min",
-    "wait": "Not published",
-    "review": "Optional"
+    "setup": "~10 min",
+    "wait": "None",
+    "review": "Optional",
+    "now": "Up to 25 customer accounts",
+    "approval": "Only to list in the Marketplace: first review within 10 business days",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
   },
-  "difficulty": "medium",
-  "difficultyWhy": "Building and installing is self-serve, but a public listing needs a verified domain, 3 active installs, and Super Admin submission; review time is not published.",
+  "difficulty": "easy",
+  "difficultyWhy": "Creating the app takes about 10 min. Approval: Only to list in the Marketplace: first review within 10 business days.",
   "timeEstimate": {
-    "setup": "~30 minutes for a person (estimate)",
-    "approval": "Not published for listing review; certification requests get a response within 10 business days",
+    "setup": "About 10 min",
+    "approval": "None",
     "approvalEvidence": "sourced"
   },
   "needsApproval": true,
