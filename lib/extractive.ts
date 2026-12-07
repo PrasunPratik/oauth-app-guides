@@ -99,7 +99,7 @@ async function guessHosts(q: string): Promise<string[]> {
   return out.sort((x, y) => Number(y.includes(".com")) - Number(x.includes(".com")));
 }
 
-const clean = (t: string) => t.replace(/\s+([.,;:!?)])/g, "$1").replace(/\.(\s*\.)+/g, ".").replace(/\s+/g, " ").trim();
+const clean = (t: string) => t.replace(/(\w)\. (com|io|net|org|dev|app|co)\b/g, "$1.$2").replace(/(\w)\. ([a-z0-9-]+\.(?:com|io|net|org|dev|app|co)\b)/g, "$1.$2").replace(/ _ /g, "_").replace(/\s+([.,;:!?)])/g, "$1").replace(/\.(\s*\.)+/g, ".").replace(/\s+/g, " ").trim();
 const NOISE = /(learn more|sign up|get started|contact (us|sales)|cookie|subscribe|log ?in|pricing|integrate with|keep teams|webinar)/i;
 const sentences = (t: string) =>
   t.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).map(clean).filter((x) => x.length > 40 && x.length < 240 && !NOISE.test(x) && /^[A-Z("']/.test(x));
@@ -149,7 +149,8 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
       const x = new URL(u);
       const labels = x.host.toLowerCase().split(/[.-]/);
       if (named2(labels) || (parent && named2(labels, parent))) return true;
-      return PLATFORM_DOCS.test(x.host) && named2(x.pathname.toLowerCase().split(/[/_-]/));
+      // A product with a known parent only counts its parent's docs (Confluence on Atlassian, not on AWS).
+      return PLATFORM_DOCS.test(x.host) && (!parent || labels.includes(parent)) && named2(x.pathname.toLowerCase().split(/[/_-]/));
     } catch { return false; }
   };
   const hits = urls.filter(hostOk);
@@ -203,12 +204,16 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const AUTH_TEXT = /\b(oauth|client[ _-]?id|client[ _-]?secret|app[ _-]?(id|secret)|redirect (uri|url)|callback url|authori[sz]ation code|access token)\b/i;
   const onTopic = pages.filter((p) => !NOISE_PATH.test(new URL(p.url).pathname) && AUTH_TEXT.test(p.text) && (/(^|[/_-])(oauth2?|auth|authentication|authori[sz]ation|scopes?|apps?|register|getting-started|get-started|review|publish|create-an-app|connected-apps)([/_.-]|$)/i.test(new URL(p.url).pathname) || (p.text.match(/oauth/gi) || []).length >= 3));
   if (!onTopic.length) throw new Error(`Quick scan could not reach ${display}'s OAuth docs (they may be behind a login or built with scripts). Try pasting the address of its OAuth or developer docs page instead of the name.`);
-  const readPages = onTopic;
+  // Main developer site first; old Server / Data Center / legacy docs last.
+  const rank = (p: Page) => { const u = new URL(p.url); return (/^(developers?|docs|dev|api)\./i.test(u.host) ? 2 : 0) - (/\/(server|data-?center|legacy|deprecated)\//i.test(u.pathname) ? 3 : 0); };
+  const readPages = [...onTopic].sort((a, b) => rank(b) - rank(a));
+  // Also drops table rows flattened into text ("Param Required Description. client_id yes ...").
+  const TABLE = /\b(param(eter)?|name|field)\s+(type\s+)?(required|description)\b|\b(yes|no)\s+(from|must|the)\b.*\b(yes|no)\b/i;
   const BAD = /\b(where you can|configure webhooks|disclose|MCP|llms\.txt|Dynamic Client Registration|DCR|do not need to|don.t need to|you don.t have to|query parameters?|token metadata|docs index)\b/i;
   const pick = (re: RegExp, max = 2, also?: RegExp, urlRe?: RegExp) => {
     const hits: { s: string; p: Page }[] = [];
     const ordered = urlRe ? [...readPages].sort((a, b) => Number(urlRe.test(b.url)) - Number(urlRe.test(a.url))) : readPages;
-    for (const p of ordered) for (const sn of sentences(p.text)) if (re.test(sn) && !BAD.test(sn) && (!also || also.test(sn)) && !hits.some((h) => h.s === sn)) hits.push({ s: sn, p });
+    for (const p of ordered) for (const sn of sentences(p.text)) if (re.test(sn) && !BAD.test(sn) && !TABLE.test(sn) && (!also || also.test(sn)) && !hits.some((h) => h.s === sn)) hits.push({ s: sn, p });
     return hits.slice(0, max);
   };
   const create = pick(/\b(register|create)\b[^.]{0,30}\b(oauth\s+)?(app|application|integration)\b/i, 2, undefined, /(creat|regist|getting-started|oauth)/i);
@@ -223,7 +228,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const wait = timed[0] ? (timed[0].s.match(TIMEWORD)?.[0] ?? "Not published") : review.length ? "Not published" : "None found";
   const reviewTag: GuideT["quick"]["review"] = reviewNeeded ? "Required" : review.length ? "Optional" : "Unknown";
 
-  const first = readPages.find((p) => /(oauth|auth)/i.test(new URL(p.url).pathname)) ?? readPages[0];
+  const first = readPages.find((p) => rank(p) >= 2 && /(oauth|auth)/i.test(new URL(p.url).pathname)) ?? readPages.find((p) => /(oauth|auth)/i.test(new URL(p.url).pathname)) ?? readPages[0];
   const found = (h?: { s: string; p: Page }) => (h ? { source: h.p.url, url: h.p.url, verified: "sourced" as const } : { verified: "unverified" as const });
   const steps = [
     { title: "Open the developer docs", caption: "Open the developer docs", activeTime: "~2 min", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "agent", waitAfter: "Instant", url: first.url, source: first.url, verified: "sourced" as const },
@@ -246,7 +251,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
     blockers: review.slice(0, 2).map((r) => ({ title: "Review or verification", detail: r.s, whatToDo: "Read that page fully before you submit.", evidence: "sourced" as const, source: r.p.url })),
     agentCan: ["Open the provider's docs and developer console", "Fill in the app form with the redirect URI and scopes from this guide once you are signed in", "Keep the client ID and secret in your secret store"],
     youMust: ["Sign in to the provider", "Create the app, accept the terms and submit any review yourself"],
-    ifBlocked: "Open the cited pages for the exact rules, then contact the provider's developer support.",
+    ifBlocked: `Re-read the cited ${display} page for the exact rule you hit. If you are still stuck, ask ${display}'s developer support or forum, quoting your app's client ID (never the secret) and the exact error.`,
     uncertain: [
       "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
       ...(review.length ? [] : ["No review or verification step was found. That is not proof there is none."]),

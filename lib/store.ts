@@ -21,13 +21,20 @@ function readDir(dir: string): GuideT[] {
 
 const useBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
 
-export const libraryGuides = () => readDir(LIB).sort((a, b) => a.app.localeCompare(b.app));
+let lib: GuideT[] | null = null;
+// Ready guides ship with the app and never change at runtime: read them once.
+export const libraryGuides = () => (lib ??= readDir(LIB).sort((a, b) => a.app.localeCompare(b.app)));
 
-/** Generated guides: Vercel Blob when a token is set (durable, shareable), else local disk. */
-export async function generatedGuides(): Promise<GuideT[]> {
+// Generated guides are cached in memory per server instance: fetching ~100 blobs on every request made pages slow.
+// The cache is served at once and refreshed in the background after a minute; a save updates it directly.
+let cache: { at: number; guides: GuideT[] } | null = null;
+let refreshing: Promise<GuideT[]> | null = null;
+const TTL = 60_000;
+
+async function loadGenerated(): Promise<GuideT[]> {
   if (!useBlob()) return readDir(GEN);
   try {
-    const { blobs } = await list({ prefix: "generated/" });
+    const { blobs } = await list({ prefix: "generated/", limit: 1000 });
     const out = await Promise.all(
       blobs.map(async (b) => {
         const r = await fetch(b.url, { cache: "no-store" });
@@ -35,19 +42,42 @@ export async function generatedGuides(): Promise<GuideT[]> {
         return parsed.success ? [parsed.data] : [];
       }),
     );
-    return out.flat();
+    return out.flat().sort((a, b) => a.app.localeCompare(b.app));
   } catch {
-    return [];
+    return cache?.guides ?? [];
   }
 }
 
+function refresh() {
+  refreshing ??= loadGenerated().then((g) => { cache = { at: Date.now(), guides: g }; return g; }).finally(() => { refreshing = null; });
+  return refreshing;
+}
+
+/** Generated guides: Vercel Blob when a token is set (durable, shareable), else local disk. */
+export async function generatedGuides(): Promise<GuideT[]> {
+  if (!cache) return refresh();
+  if (Date.now() - cache.at > TTL) void refresh();
+  return cache.guides;
+}
+
 export async function getGuide(slug: string) {
-  return libraryGuides().find((g) => g.slug === slug) ?? (await generatedGuides()).find((g) => g.slug === slug);
+  const lib = libraryGuides().find((g) => g.slug === slug);
+  if (lib) return lib;
+  const hit = (await generatedGuides()).find((g) => g.slug === slug);
+  if (hit || !useBlob()) return hit;
+  // Not in this instance's cache yet (made on another instance a moment ago): read that one blob.
+  try {
+    const { blobs } = await list({ prefix: `generated/${slug}.json`, limit: 1 });
+    if (!blobs[0]) return undefined;
+    const parsed = Guide.safeParse(await (await fetch(blobs[0].url, { cache: "no-store" })).json());
+    return parsed.success ? parsed.data : undefined;
+  } catch { return undefined; }
 }
 
 export async function saveGenerated(g: GuideT) {
   if (useBlob()) {
     await put(`generated/${g.slug}.json`, JSON.stringify(g), { access: "public", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json" });
+    if (cache) cache.guides = [...cache.guides.filter((x) => x.slug !== g.slug), g];
     return;
   }
   fs.mkdirSync(GEN, { recursive: true });

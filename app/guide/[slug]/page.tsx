@@ -8,7 +8,7 @@ import Logo from "@/components/Logo";
 import CopyLink from "@/components/CopyLink";
 import StepPlayer from "@/components/StepPlayer";
 import AgentRun from "@/components/AgentRun";
-import { D, DifficultyBadge, EvidenceTag, WhoIcon, reviewColor } from "@/components/ui";
+import { D, DifficultyBadge, EvidenceTag, WhoIcon, reviewColor, reviewLabel } from "@/components/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const g = await getGuide((await params).slug.toLowerCase());
@@ -53,11 +53,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           {testedN > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200"><BadgeCheck className="h-4 w-4" />{testedN === g.steps.length ? "All steps tested" : `${testedN} of ${g.steps.length} steps tested`}</span>}
         </div>
         <p className="mt-3 text-base leading-snug text-neutral-700">{g.headline}</p>
+        {g.meta.model === "template" && <p className="mt-2 inline-block rounded-lg bg-neutral-100 px-3 py-1.5 text-xs text-neutral-600">Standard setup guide: {name}&apos;s docs could not be read, so these are the usual OAuth steps and typical times. Check each in {name}&apos;s console.</p>}
         {g.difficultyWhy && g.difficultyWhy !== g.headline && <p className="mt-1 text-sm text-neutral-500"><span className="font-medium text-neutral-700">Why {d.label.toLowerCase()}:</span> {g.difficultyWhy}</p>}
         <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Big k="Your setup time" v={g.quick.setup} />
           <Big k="Approval wait" v={g.quick.wait} />
-          <Big k="Provider review" v={g.quick.review} cls={reviewColor(g.quick.review)} />
+          <Big k="Provider review" v={reviewLabel(g.quick.review)} cls={reviewColor(g.quick.review)} />
         </div>
         {g.blockers.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
@@ -142,7 +143,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           {g.meta.trace ? (
             <>
               <p className="text-sm leading-relaxed text-neutral-700">
-                {g.meta.model === "keyless extractor" ? "Quick scan, no AI model: it searched, opened the provider's own pages and kept sentences that matched OAuth keywords. A first pass that can miss rules. " : "A research agent built this live. "}
+                {g.meta.model === "template" ? "Built from the standard OAuth app setup because the provider's docs could not be read. " : g.meta.model === "keyless extractor" ? "Quick scan, no AI model: it searched, opened the provider's own pages and kept sentences that matched OAuth keywords. A first pass that can miss rules. " : "A research agent built this live. "}
                 {g.meta.trace.searches.length} searches, {g.meta.trace.read.length} pages read. Nothing here was tested on a real account.
                 {g.meta.trace.downgraded > 0 && <> {g.meta.trace.downgraded} claim(s) downgraded to Unverified.</>}
               </p>

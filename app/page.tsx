@@ -6,7 +6,7 @@ import { libraryGuides, generatedGuides } from "@/lib/store";
 
 export default async function Home() {
   await connection();
-  const cards = [...libraryGuides().map((g) => ({ g, generated: false })), ...(await generatedGuides()).map((g) => ({ g, generated: true }))].map(({ g, generated }) => ({
+  const cards = [...libraryGuides().map((g) => ({ g, generated: false })), ...(await generatedGuides()).filter((g) => g.meta.model !== "template").map((g) => ({ g, generated: true }))].map(({ g, generated }) => ({
     slug: g.slug, app: g.app, logo: g.logo, category: g.category, difficulty: g.difficulty, headline: g.headline, quick: g.quick, generated,
   }));
   return (

@@ -1,6 +1,7 @@
 import { generateGuide, friendlyError } from "@/lib/generate";
 import { extractGuide } from "@/lib/extractive";
 import { findGuide, saveGenerated } from "@/lib/store";
+import { templateGuide } from "@/lib/template";
 
 export const maxDuration = 300;
 
@@ -41,10 +42,20 @@ export async function POST(req: Request) {
         const running = inflight.get(key);
         if (running) { emit({ type: "status", message: "Someone just asked for this app. Joining that run…" }); emit({ type: "done", slug: await running }); return; }
         if (busyIps.has(ip)) throw new Error("You already have a guide being generated. Wait for it to finish.");
-        if (limited(ip)) throw new Error("You have reached the hourly limit for live generation. Pick one of the ready guides.");
+        // Over the hourly research limit: skip research and give the standard-setup guide straight away.
+        const overLimit = limited(ip);
         busyIps.add(ip);
         const job = (async () => {
-          const guide = process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_API_KEY.includes("yourrealkey") ? await generateGuide(q, emit) : await extractGuide(q, emit);
+          let guide;
+          try {
+            if (overLimit) throw new Error("Live research limit reached for this hour, so research was skipped.");
+            guide = process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_API_KEY.includes("yourrealkey") ? await generateGuide(q, emit) : await extractGuide(q, emit);
+          } catch (e) {
+            const m = e instanceof Error ? e.message : "Research failed.";
+            if (/^Enter an app name/.test(m)) throw e; // not an app name: say so
+            emit({ type: "status", message: `Could not read the docs (${m.split(".")[0]}). Building the guide from the standard OAuth setup…` });
+            guide = templateGuide(q, `${m.replace(/ Try .*$/, "")}`);
+          }
           await saveGenerated(guide);
           return guide.slug;
         })();
