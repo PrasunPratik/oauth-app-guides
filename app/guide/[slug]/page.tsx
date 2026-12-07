@@ -31,12 +31,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   // Put each blocker on the step it affects (matched by shared words; review-type blockers go to the last step, the rest to step 1).
   const words = (t: string) => new Set(t.toLowerCase().match(/[a-z]{5,}/g) || []);
   const notes: Record<number, { title: string; text: string }[]> = {};
+  const blockerStep: number[] = [];
   for (const b of g.blockers) {
     const bw = words(`${b.title} ${b.whatToDo}`);
     let best = -1, score = 0;
     g.steps.forEach((st, k) => { const sc = [...words(`${st.title} ${st.caption} ${st.detail}`)].filter((w) => bw.has(w)).length; if (sc > score) { score = sc; best = k; } });
-    if (best < 0 || score < 2) best = /(review|verif|approv|video|submit|audit|assess)/i.test(`${b.title} ${b.detail}`) ? g.steps.length - 1 : 0;
+    if (best < 0 || score < 2) best = /(review|verif|approv|video|submit|audit|assess|publish|production|testing|launch|live|limit)/i.test(`${b.title} ${b.detail}`) ? g.steps.length - 1 : 0;
     (notes[best] ||= []).push({ title: b.title, text: b.whatToDo });
+    blockerStep.push(best);
   }
 
   return (
@@ -51,20 +53,27 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           {testedN > 0 && <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200"><BadgeCheck className="h-4 w-4" />{testedN === g.steps.length ? "All steps tested" : `${testedN} of ${g.steps.length} steps tested`}</span>}
         </div>
         <p className="mt-3 text-base leading-snug text-neutral-700">{g.headline}</p>
+        {g.difficultyWhy && g.difficultyWhy !== g.headline && <p className="mt-1 text-sm text-neutral-500"><span className="font-medium text-neutral-700">Why {d.label.toLowerCase()}:</span> {g.difficultyWhy}</p>}
         <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <Big k="Setup" v={g.quick.setup} />
-          <Big k="Wait" v={g.quick.wait} />
-          <Big k="Review" v={g.quick.review} cls={reviewColor(g.quick.review)} />
+          <Big k="Your setup time" v={g.quick.setup} />
+          <Big k="Approval wait" v={g.quick.wait} />
+          <Big k="Provider review" v={g.quick.review} cls={reviewColor(g.quick.review)} />
         </div>
+        {g.blockers.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+            <span className="font-medium text-neutral-700">Could block you:</span>
+            {g.blockers.slice(0, 4).map((b, k) => <a key={k} href={`#step-${blockerStep[k] + 1}`} className="rounded-full bg-amber-50 px-2.5 py-0.5 text-amber-900 ring-1 ring-amber-200 hover:bg-amber-100">{b.title} <span className="text-amber-700">· step {blockerStep[k] + 1}</span></a>)}
+          </div>
+        )}
       </section>
 
-      <h2 className="mb-5 mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Step by step</h2>
+      <h2 className="mb-5 mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Where to start</h2>
       <div className="mb-6 flex flex-wrap items-center gap-2 text-sm">
         {count("agent") > 0 && <span className="rounded-full bg-violet-100 px-3 py-1 font-medium text-violet-800">Agent can do {count("agent")}</span>}
         <span className="rounded-full bg-neutral-900 px-3 py-1 font-medium text-white">You do {count("you")}</span>
         {count("either") > 0 && <span className="rounded-full bg-neutral-100 px-3 py-1 font-medium text-neutral-700">Either {count("either")}</span>}
       </div>
-      <StepPlayer steps={g.steps} notes={notes} app={name} />
+      <StepPlayer steps={g.steps} notes={notes} app={name} slug={g.slug} />
 
       {g.variants && g.variants.length > 0 && (
         <section className="mt-10">
@@ -100,19 +109,31 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </p>
       )}
 
-      <section className={`mt-8 grid gap-3 ${g.ifBlocked ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-        <div className="rounded-xl border border-violet-200 bg-violet-50/50 p-4"><p className="text-sm font-semibold text-violet-800">An agent can</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.agentCan.slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
-        <div className="rounded-xl border border-border bg-neutral-50 p-4"><p className="text-sm font-semibold">You must</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.youMust.slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
-        {g.ifBlocked && <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><p className="text-sm font-semibold text-amber-800">If you get blocked</p><p className="mt-2 text-sm text-neutral-700">{g.ifBlocked}</p></div>}
+      <section className="mt-8 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <p className="text-sm font-semibold">What you need first</p>
+          <ul className="mt-2 space-y-1.5 text-sm text-neutral-700">{g.requirements.slice(0, 4).map((r, i) => <li key={i} className="flex items-start justify-between gap-3"><span className="line-clamp-2">{r.text}</span><EvidenceTag e={r.evidence} source={r.source} /></li>)}</ul>
+          {g.requirements.length > 4 && <p className="mt-2 text-xs text-muted">{g.requirements.length - 4} more below, under Sources and details.</p>}
+        </div>
+        {g.ifBlocked ? <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><p className="text-sm font-semibold text-amber-800">If you get blocked</p><p className="mt-2 text-sm text-neutral-700">{g.ifBlocked}</p></div> : <div />}
+        <div className="rounded-xl border border-violet-200 bg-violet-50/50 p-4"><p className="text-sm font-semibold text-violet-800">An agent can do for you</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.agentCan.slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
+        <div className="rounded-xl border border-border bg-neutral-50 p-4"><p className="text-sm font-semibold">Where you take over</p><ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.youMust.slice(0, 3).map((x, i) => <li key={i}>{x}</li>)}</ul></div>
+      </section>
+
+      <section className="mt-8 rounded-xl border border-border bg-card p-4">
+        <p className="text-sm font-semibold">What we checked, and what is still uncertain</p>
+        <div className="mt-2 flex flex-wrap gap-2 text-xs">
+          {(["tested", "sourced", "unverified"] as const).map((e) => { const n = g.steps.filter((x) => (x.verified ?? "unverified") === e).length; return n ? <span key={e} className="inline-flex items-center gap-1.5"><EvidenceTag e={e} /> {n} step{n > 1 ? "s" : ""}</span> : null; })}
+        </div>
+        {g.uncertain.length > 0 && <ul className="mt-3 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.uncertain.slice(0, 4).map((u, i) => <li key={i}>{u}</li>)}</ul>}
       </section>
 
       <div className="mt-8 space-y-3">
-        <Fold title="Requirements, sources and open questions">
+        <Fold title="Sources and details">
           <div className="space-y-5 text-sm">
             <Block title="Requirements">
               {g.requirements.map((r, i) => <li key={i} className="flex items-start justify-between gap-4"><span>{r.text}</span><EvidenceTag e={r.evidence} source={r.source} /></li>)}
             </Block>
-            <Block title="Worth checking">{g.uncertain.map((u, i) => <li key={i}>{u}</li>)}</Block>
             <Block title="Sources">{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2">{s.title}<ExternalLink className="h-3 w-3" /></a></li>)}</Block>
           </div>
         </Fold>

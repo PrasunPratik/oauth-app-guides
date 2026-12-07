@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { D, DifficultyBadge, reviewColor } from "@/components/ui";
 import Logo from "@/components/Logo";
@@ -13,23 +14,12 @@ export default function Library({ guides }: { guides: Card[] }) {
   const router = useRouter();
   const sp = useSearchParams();
   const q = sp.get("level");
-  const L = (sp.get("letter") || "").toUpperCase();
   const f = (order as readonly string[]).includes(q || "") ? (q as (typeof order)[number]) : "all";
-  const url = (level: string, letter: string) => {
-    const p = new URLSearchParams();
-    if (level !== "all") p.set("level", level);
-    if (letter) p.set("letter", letter);
-    const qs = p.toString();
-    return qs ? `/?${qs}` : "/";
-  };
-  const first = (g: Card) => g.app.trim()[0].toUpperCase();
-  const byLevel = guides.filter((g) => f === "all" || g.difficulty === f);
-  const present = new Set(byLevel.map(first));
-  const letter = present.has(L) ? L : "";
-  const setF = (o: (typeof order)[number]) => router.push(url(o, letter), { scroll: false });
-  const setL = (l: string) => router.push(url(f, l === letter ? "" : l), { scroll: false });
-  const shown = byLevel.filter((g) => !letter || first(g) === letter);
-  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const [name, setName] = useState("");
+  const setF = (o: (typeof order)[number]) => router.push(o === "all" ? "/" : `/?level=${o}`, { scroll: false });
+  const n = name.trim().toLowerCase();
+  const shown = guides.filter((g) => (f === "all" || g.difficulty === f) && (!n || g.app.toLowerCase().includes(n)));
+  const ready = shown.filter((g) => !g.generated), live = shown.filter((g) => g.generated);
   return (
     <>
       <div className="mb-4 flex flex-wrap gap-2">
@@ -51,21 +41,22 @@ export default function Library({ guides }: { guides: Card[] }) {
         </ul>
         <p className="mt-2 max-w-2xl text-xs text-neutral-500">{RUBRIC_NOTE}</p>
       </details>
-      <div role="group" aria-label="Filter by first letter" className="mb-8 flex flex-wrap items-center gap-1">
-        <button onClick={() => setL(letter)} aria-pressed={!letter}
-          className={`mr-1 rounded-md px-2.5 py-1 text-xs font-semibold transition ${!letter ? "bg-neutral-950 text-white" : "text-neutral-600 hover:bg-neutral-100"}`}>All</button>
-        {letters.map((l) => {
-          const has = present.has(l);
-          const on = letter === l;
-          return (
-            <button key={l} onClick={() => has && setL(l)} disabled={!has} aria-pressed={on} aria-label={has ? `Apps starting with ${l}` : `${l}: no apps`}
-              className={`grid h-8 w-8 place-items-center rounded-md text-xs font-semibold transition ${on ? "bg-primary text-white" : has ? "text-neutral-800 hover:bg-primary/10 hover:text-primary" : "cursor-default text-neutral-300/80"}`}>{l}</button>
-          );
-        })}
-      </div>
-      {shown.length === 0 && <p className="py-10 text-center text-sm text-neutral-500">No apps start with that letter at this difficulty.</p>}
+      <input aria-label="Filter apps by name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Filter these apps by name"
+        className="mb-8 h-10 w-full max-w-xs rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-primary" />
+      {shown.length === 0 && <p className="py-10 text-center text-sm text-neutral-500">No guide matches. Type the app in the search box at the top and an agent will research it.</p>}
+      {ready.length > 0 && <h2 className="mb-4 text-sm font-semibold">Checked guides <span className="font-normal text-muted">· researched from official docs, some steps run on real accounts</span></h2>}
+      <Grid items={ready} />
+      {live.length > 0 && <h2 className="mb-4 mt-12 text-sm font-semibold">Generated live <span className="font-normal text-muted">· built by the agent from each provider&apos;s docs, not hand-checked</span></h2>}
+      <Grid items={live} />
+    </>
+  );
+}
+
+function Grid({ items }: { items: Card[] }) {
+  if (!items.length) return null;
+  return (
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((g) => (
+        {items.map((g) => (
           <Link key={g.slug} href={`/guide/${g.slug}`}
             className={`group flex flex-col rounded-2xl border border-border bg-card p-5 transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_8px_30px_-12px_rgba(0,56,216,0.25)]`}>
             <div className="flex items-center justify-between gap-2">
@@ -85,7 +76,6 @@ export default function Library({ guides }: { guides: Card[] }) {
           </Link>
         ))}
       </div>
-    </>
   );
 }
 const Stat = ({ k, v, cls = "" }: { k: string; v: string; cls?: string }) => (

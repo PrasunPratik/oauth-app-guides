@@ -8,7 +8,14 @@ import net from "node:net";
 // sentences actually found on those pages. No LLM. Claims quoted from a fetched page are Sourced; everything else is Unverified.
 
 const UA = "Mozilla/5.0 (compatible; oauth-guides-prototype)";
-const SKIP = /(youtube|facebook|twitter|x\.com|linkedin|reddit|medium|quora|pinterest|stackoverflow|github\.com\/(?!.*docs)|freshworks|caylex)/i;
+// Products whose developer docs live under a parent company's developer site.
+const PARENT: Record<string, string> = {
+  quickbooks: "intuit", instagram: "facebook", whatsapp: "facebook", messenger: "facebook", threads: "facebook", meta: "facebook",
+  trello: "atlassian", jira: "atlassian", confluence: "atlassian", bitbucket: "atlassian", azure: "microsoft", outlook: "microsoft", teams: "microsoft",
+  onedrive: "microsoft", sharepoint: "microsoft", youtube: "google", gmail: "google", firebase: "google", heroku: "salesforce",
+};
+// Big platforms that host many products' docs on one site; a path naming the product counts as that product's own page.
+const PLATFORM_DOCS = /^(learn\.microsoft\.com|docs\.aws\.amazon\.com|cloud\.google\.com|developers\.google\.com|developer\.atlassian\.com|developers\.facebook\.com|developer\.apple\.com|developer\.salesforce\.com|developer\.intuit\.com|developer\.adobe\.com|developer\.oracle\.com|docs\.oracle\.com|developer\.ibm\.com|developer\.zoho\.com|developer\.yahoo\.com)$/i;
 const DOC_HOST = /(developer|developers|docs|api|dev|apidocs|platform|partners?)\./i;
 
 type Page = { url: string; title: string; text: string };
@@ -24,7 +31,20 @@ async function get(url: string, ms = 8000): Promise<string | null> {
     if (!(await publicHost(new URL(url).hostname))) return null;
     const r = await fetch(url, { headers: { "user-agent": UA, accept: "text/html" }, signal: AbortSignal.timeout(ms), redirect: "follow" });
     if (!r.ok || !(r.headers.get("content-type") || "").includes("html")) return null;
-    return (await r.text()).slice(0, 600_000);
+    return (await r.text()).slice(0, 2_500_000);
+  } catch { return null; }
+}
+
+// Some docs sites build their pages with JavaScript, so a plain fetch gets an empty shell. For those, ask a public
+// page-rendering reader (r.jina.ai, free, no key) for the text. Only the public docs URL is sent. Capped per run.
+async function rendered(url: string): Promise<{ title: string; text: string } | null> {
+  try {
+    if (!(await publicHost(new URL(url).hostname))) return null;
+    const r = await fetch(`https://r.jina.ai/${url}`, { headers: { "X-Return-Format": "text", accept: "text/plain" }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) return null;
+    const text = (await r.text()).replace(/\s+/g, " ").slice(0, 200_000);
+    const title = text.match(/^Title:\s*([^\n]{1,120}?)\s+URL Source:/)?.[1] ?? "";
+    return text.length > 400 ? { title, text: text.replace(/\n+/g, ". ") } : null;
   } catch { return null; }
 }
 
@@ -62,17 +82,18 @@ export async function search(q: string): Promise<string[]> {
       out.push(u ? decodeURIComponent(u[1]) : m[1]);
     }
   }
-  return [...new Set(out.filter((url) => /^https?:\/\//.test(url) && !SKIP.test(url)))];
+  // No site filter here: the caller keeps only the provider's own pages, so Reddit or Facebook still work as the app itself.
+  return [...new Set(out.filter((url) => /^https?:\/\//.test(url)))];
 }
 
 async function guessHosts(q: string): Promise<string[]> {
   const host = q.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0];
   const name = (host.includes(".") ? host.split(".")[0] : host).replace(/[^a-z0-9-]/g, "");
-  const bases = host.includes(".") ? [host] : ["com", "io", "app"].map((t) => `${name}.${t}`);
+  const bases = host.includes(".") ? [host] : ["com", "io", "app", "co", "tv", "ai", "dev"].map((t) => `${name}.${t}`);
   const out: string[] = [];
   await Promise.all(bases.map(async (b) => {
     if (!(await publicHost(b))) return;
-    out.push(`https://developers.${b}`, `https://developer.${b}`, `https://docs.${b}`, `https://${b}/developers`, `https://${b}/docs`);
+    out.push(`https://developers.${b}`, `https://developer.${b}`, `https://dev.${b}`, `https://docs.${b}`, `https://${b}/developers`, `https://${b}/docs`);
   }));
   // keep order stable: .com first
   return out.sort((x, y) => Number(y.includes(".com")) - Number(x.includes(".com")));
@@ -113,24 +134,47 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const searches = [`${q} OAuth app create developer docs`, `${q} OAuth app review approval requirements`];
   const urls: string[] = [];
   for (const sq of searches) { emit({ type: "search", message: sq }); urls.push(...(await search(sq))); }
-  const hostOk = (u: string) => { try { return new URL(u).host.toLowerCase().replace(/[^a-z0-9.]/g, "").includes(key); } catch { return false; } };
+  // Whole-word match on host labels or path segments, so "box" does not match "dropboxapi" and "Azure DevOps"
+  // matches /azure/devops/. A label may extend the name (asanaapi), never sit inside another word.
+  const named2 = (parts: string[], k = key) => {
+    const p = parts.map((s) => s.replace(/[^a-z0-9]/g, "")).filter(Boolean);
+    return p.some((s, i) => s === k || (s.startsWith(k) && /^(api|app|apps|dev|developers?|docs|hq|inc|corp)$/.test(s.slice(k.length))) || s + (p[i + 1] || "") === k || s + (p[i + 1] || "") + (p[i + 2] || "") === k);
+  };
+  const parent = PARENT[key];
+  // A provider's own page: its name (or its parent company's) is in the host, like developers.asana.com or
+  // developer.intuit.com for QuickBooks; or it is a product page on a big platform's docs site whose path names it
+  // (learn.microsoft.com/azure/devops/...). Third-party sites that only mention the app in a path do not count.
+  const hostOk = (u: string) => {
+    try {
+      const x = new URL(u);
+      const labels = x.host.toLowerCase().split(/[.-]/);
+      if (named2(labels) || (parent && named2(labels, parent))) return true;
+      return PLATFORM_DOCS.test(x.host) && named2(x.pathname.toLowerCase().split(/[/_-]/));
+    } catch { return false; }
+  };
   const hits = urls.filter(hostOk);
   const queue: string[] = [...new Set([...hits, ...(hits.length ? [] : await guessHosts(q))])];
   const pages: Page[] = [];
   const tried = new Set<string>();
   const MAX = 7;
+  let renders = 0;
   while (queue.length && pages.length < MAX && tried.size < 14 && Date.now() - t0 < 40000) {
     const u = queue.shift()!;
     if (tried.has(u)) continue;
     tried.add(u);
     emit({ type: "fetch", message: u });
     const html = await get(u);
-    if (!html) continue;
-    const { title, text } = toText(html);
+    let { title, text } = html ? toText(html) : { title: "", text: "" };
+    // Empty shell or blocked: retry through the page renderer, for the provider's own pages only.
+    if ((text.length < 400 || !/oauth|authori[sz]/i.test(text)) && renders < 4 && hostOk(u) && Date.now() - t0 < 35000) {
+      renders++;
+      const r = await rendered(u);
+      if (r && r.text.length > text.length) { text = r.text; title = r.title || title; emit({ type: "status", message: `Rendered ${u} (built with scripts)` }); }
+    }
     if (text.length < 400) continue;
     pages.push({ url: u, title: title || u, text });
     emit({ type: "source", message: `Opened ${title || u}`, url: u });
-    if (pages.length <= 3) for (const l of links(html, u).slice(0, 4)) if (!tried.has(l.url)) queue.push(l.url);
+    if (html && pages.length <= 3) for (const l of links(html, u).slice(0, 4)) if (!tried.has(l.url)) queue.push(l.url);
   }
   // Search can be blocked or return little. Probe the usual OAuth doc paths on the provider's own developer hosts.
   if (!pages.some((p) => hostOk(p.url) && /oauth/i.test(p.text)) && Date.now() - t0 < 45000) {
@@ -148,16 +192,18 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
       emit({ type: "source", message: `Opened ${title || u}`, url: u });
     })));
   }
-  const named = pages.filter((p) => hostOk(p.url) || p.title.toLowerCase().replace(/[^a-z0-9]/g, "").includes(key));
+  const named = pages.filter((p) => hostOk(p.url));
   if (named.length === 0 && hits.length > 0) throw new Error(`We found ${display}'s developer site but could not read its pages from our server (it may block automated access or load content with scripts). Try another docs address for it.`);
   if (named.length === 0) throw new Error(`We could not find developer pages for "${q}". Try its website, for example ${key}.com.`);
-  if (!named.some((p) => /oauth/i.test(p.text))) throw new Error(`Quick scan could not reach ${display}'s OAuth docs (they may be behind a login or built with scripts). Try pasting its developer-docs address, for example developers.${key}.com.`);
+  if (!named.some((p) => /oauth/i.test(p.text))) throw new Error(`Quick scan could not reach ${display}'s OAuth docs (they may be behind a login or built with scripts). Try pasting the address of its OAuth or developer docs page instead of the name.`);
   pages.splice(0, pages.length, ...named);
 
   // Drop pages that are clearly not about OAuth setup, then prefer the page whose address matches the step.
   const NOISE_PATH = /(embed|release-?notes|changelog|cheat-?sheet|mobile-apps|activity-reports|webhooks?\b|blog|pricing|status)/i;
-  const onTopic = pages.filter((p) => !NOISE_PATH.test(new URL(p.url).pathname) && (/(oauth|auth|scope|app|register|getting-started|review|publish)/i.test(new URL(p.url).pathname) || (p.text.match(/oauth/gi) || []).length >= 3));
-  const readPages = onTopic.length ? onTopic : pages;
+  const AUTH_TEXT = /\b(oauth|client[ _-]?id|client[ _-]?secret|app[ _-]?(id|secret)|redirect (uri|url)|callback url|authori[sz]ation code|access token)\b/i;
+  const onTopic = pages.filter((p) => !NOISE_PATH.test(new URL(p.url).pathname) && AUTH_TEXT.test(p.text) && (/(^|[/_-])(oauth2?|auth|authentication|authori[sz]ation|scopes?|apps?|register|getting-started|get-started|review|publish|create-an-app|connected-apps)([/_.-]|$)/i.test(new URL(p.url).pathname) || (p.text.match(/oauth/gi) || []).length >= 3));
+  if (!onTopic.length) throw new Error(`Quick scan could not reach ${display}'s OAuth docs (they may be behind a login or built with scripts). Try pasting the address of its OAuth or developer docs page instead of the name.`);
+  const readPages = onTopic;
   const BAD = /\b(where you can|configure webhooks|disclose|MCP|llms\.txt|Dynamic Client Registration|DCR|do not need to|don.t need to|you don.t have to|query parameters?|token metadata|docs index)\b/i;
   const pick = (re: RegExp, max = 2, also?: RegExp, urlRe?: RegExp) => {
     const hits: { s: string; p: Page }[] = [];
@@ -174,27 +220,27 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const reviewNeeded = review.some((r) => /\b(must|required|requires?|need)\b/i.test(r.s));
   const heavy = timed.some((t) => /(weeks?|months?)/i.test(t.s)) || (reviewNeeded && readPages.some((p) => /(security\s+assessment|penetration\s+test)/i.test(p.text)));
   const difficulty: GuideT["difficulty"] = heavy ? "hard" : "medium";
-  const wait = timed[0] ? (timed[0].s.match(TIMEWORD)?.[0] ?? "Not published") : "Not published";
+  const wait = timed[0] ? (timed[0].s.match(TIMEWORD)?.[0] ?? "Not published") : review.length ? "Not published" : "None found";
   const reviewTag: GuideT["quick"]["review"] = reviewNeeded ? "Required" : review.length ? "Optional" : "Unknown";
 
   const first = readPages.find((p) => /(oauth|auth)/i.test(new URL(p.url).pathname)) ?? readPages[0];
   const found = (h?: { s: string; p: Page }) => (h ? { source: h.p.url, url: h.p.url, verified: "sourced" as const } : { verified: "unverified" as const });
   const steps = [
-    { title: "Open the developer docs", caption: "Start at the provider's docs", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "agent", waitAfter: "Instant", url: first.url, source: first.url, verified: "sourced" as const },
-    { title: "Create the app", caption: "Create or register an app", detail: create[0]?.s ?? `Look for a "create app" or "register application" option in ${display}'s developer console. No matching sentence was found on the pages read.`, who: "you", waitAfter: "Instant", ...found(create[0]) },
-    { title: "Add the redirect URI", caption: "Set redirect / callback URL", detail: redirect[0]?.s ?? "Register the exact redirect URI your integration uses. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(redirect[0]) },
-    { title: "Choose scopes", caption: "Pick the narrowest scopes", detail: scopes[0]?.s ?? "Request only the permissions you need. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(scopes[0]) },
-    ...(review.length ? [{ title: "Submit for review", caption: "Review step mentioned", detail: review[0].s, who: "you", waitAfter: timed[0] ? wait : "Not published", ...found(review[0]) }] : []),
+    { title: "Open the developer docs", caption: "Open the developer docs", activeTime: "~2 min", detail: `${new URL(first.url).host} is the provider's own documentation. Its OAuth pages are listed under Sources.`, who: "agent", waitAfter: "Instant", url: first.url, source: first.url, verified: "sourced" as const },
+    { title: "Create the app", caption: "Create or register an app", activeTime: "~5 min", detail: create[0]?.s ?? `Look for a "create app" or "register application" option in ${display}'s developer console. No matching sentence was found on the pages read.`, who: "you", waitAfter: "Instant", ...found(create[0]) },
+    { title: "Add the redirect URI", caption: "Set redirect / callback URL", activeTime: "~2 min", detail: redirect[0]?.s ?? "Register the exact redirect URI your integration uses. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(redirect[0]) },
+    { title: "Choose scopes", caption: "Pick the narrowest scopes", activeTime: "~5 min", detail: scopes[0]?.s ?? "Request only the permissions you need. No matching sentence was found on the pages read.", who: "you", waitAfter: "Instant", ...found(scopes[0]) },
+    ...(review.length ? [{ title: "Submit for review", caption: "Review step mentioned", activeTime: "~30 min", detail: review[0].s, who: "you", waitAfter: timed[0] ? wait : "Not published", ...found(review[0]) }] : []),
   ];
 
   const claim = (h: { s: string; p: Page }) => ({ text: h.s, evidence: "sourced" as const, source: h.p.url });
   const raw = {
     app: display, website: new URL(first.url).host.replace(/^(www|developers?|docs)\./, ""), category: "Quick scan",
     summary: `A quick scan of ${readPages.length} page(s) from ${display}'s own documentation. Sentences were extracted by keyword, not written by a model.`,
-    headline: heavy ? "Heavy review signals found. Plan for a wait." : review.length ? "A review step is mentioned. Confirm on the cited page whether it applies to you." : "Review and approval time not stated on the pages read.",
-    quick: { setup: "Unknown", wait: wait.slice(0, 14), review: reviewTag }, difficulty,
-    difficultyWhy: heavy ? "The pages mention a security assessment, invite-only access or a wait of weeks." : "Provisional: a quick scan cannot rate this with confidence, so it defaults to Medium. Confirm on the cited pages.",
-    timeEstimate: { setup: "Unknown", approval: timed[0] ? wait : "Not published", approvalEvidence: timed[0] ? "sourced" : "unverified" },
+    headline: heavy ? "Self-serve to register, but the docs point to a long review. Plan for a wait." : review.length ? "Self-serve to register. The docs mention a review step: check if it applies to you." : "Self-serve to register. No review step found in the docs read.",
+    quick: { setup: "~15-30 min", wait: wait.slice(0, 14), review: reviewTag }, difficulty,
+    difficultyWhy: heavy ? "The pages mention a security assessment, invite-only access or a wait of weeks." : review.length ? "Registration is self-serve, and the docs mention a review or verification step." : "Provisional: no review step was found, but a quick scan cannot rule one out, so it is not rated Easy.",
+    timeEstimate: { setup: "15-30 min (estimate, typical for self-serve OAuth registration)", approval: timed[0] ? wait : "Not published", approvalEvidence: timed[0] ? "sourced" : "unverified" },
     needsApproval: reviewTag === "Required" || reviewTag === "Optional", steps,
     requirements: [...create.slice(0, 1), ...redirect.slice(0, 1), ...scopes.slice(0, 1), ...review.slice(0, 2)].map(claim),
     blockers: review.slice(0, 2).map((r) => ({ title: "Review or verification", detail: r.s, whatToDo: "Read that page fully before you submit.", evidence: "sourced" as const, source: r.p.url })),
@@ -205,7 +251,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
       "A quick scan: sentences were picked by keyword with no AI model, so it can miss or misread rules.",
       ...(review.length ? [] : ["No review or verification step was found. That is not proof there is none."]),
       ...(timed[0] ? [] : ["No approval time was found on the pages read."]),
-      "Setup time is unknown. Nothing was tested on a real account.",
+      "Setup time is an estimate for a typical self-serve registration. Nothing was tested on a real account.",
     ],
     sources: readPages.map((p) => ({ title: p.title.slice(0, 90), url: p.url })),
   };

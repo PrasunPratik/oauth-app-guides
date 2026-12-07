@@ -56,11 +56,21 @@ export async function saveGenerated(g: GuideT) {
 
 const norm = (v: string) =>
   v.toLowerCase().trim().replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.[a-z]{2,6}$/, "").replace(/[^a-z0-9]/g, "");
+export const ALIASES: Record<string, string> = {
+  azure: "microsoft", azuread: "microsoft", azureactivedirectory: "microsoft", entra: "microsoft", entraid: "microsoft", microsoftentra: "microsoft",
+  microsoftgraph: "microsoft", graph: "microsoft", outlook: "microsoft", office365: "microsoft", microsoft365: "microsoft", m365: "microsoft",
+  teams: "microsoft", microsoftteams: "microsoft", onedrive: "microsoft", sharepoint: "microsoft", excel: "microsoft", hotmail: "microsoft",
+  googleworkspace: "google", gsuite: "google", googlecloud: "google", gcp: "google", googledocs: "google", googlesheets: "google-sheets",
+  twitter: "x", googlemail: "gmail",
+};
 /** Match "github", "github.com", "Google Workspace", "slack.com/apps" to a ready guide. */
 export async function findGuide(q: string) {
   const n = norm(q);
   if (!n) return undefined;
   const all = [...libraryGuides(), ...(await generatedGuides())];
+  // Products whose OAuth app is registered on a parent platform that already has a ready guide.
+  const parent = ALIASES[n];
+  if (parent) { const g = all.find((x) => x.slug === parent); if (g) return g; }
   const full = (g: GuideT) => g.meta.origin === "generated" ? [g.slug, norm(g.app)] : [g.slug, norm(g.app), norm(g.app.replace(/\s*\(.*\)/, "")), norm(g.website)];
   return all.find((g) => full(g).includes(n));
 }

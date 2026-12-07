@@ -46,9 +46,9 @@ export default function GenerateBox({ examples = [] }: { examples?: { slug: stri
     <div className="w-full max-w-2xl text-left">
       <form onSubmit={run} className="flex items-center gap-2 rounded-2xl border border-border bg-white p-2 text-foreground shadow-sm focus-within:border-primary">
         <Search className="ml-3 h-4 w-4 text-muted" />
-        <input aria-label="App name or website" value={q} onChange={(e) => setQ(e.target.value)} placeholder="App name or website — e.g. HubSpot, zoom.us, Shopify" disabled={busy}
-          className="h-12 flex-1 bg-transparent text-base outline-none placeholder:text-neutral-400" />
-        <button disabled={busy || !q.trim()} className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white disabled:opacity-40">
+        <input aria-label="App name or website" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Any app or website, e.g. Asana" disabled={busy}
+          className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-neutral-400" />
+        <button disabled={busy || !q.trim()} className="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-white disabled:opacity-40 sm:px-5">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Get guide <ArrowRight className="h-4 w-4" /></>}
         </button>
       </form>
@@ -63,6 +63,7 @@ export default function GenerateBox({ examples = [] }: { examples?: { slug: stri
           ))}
         </div>
       )}
+      <p className="mt-3 text-center text-sm text-neutral-500">Not in the list? Type any app or website and an agent reads its developer docs and writes a guide live, usually in under a minute.</p>
       {err && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{err}</p>}
       {(busy || log.length > 0) && !err && (
         <div className="mt-3 rounded-2xl border border-border bg-white p-4 text-sm text-foreground">
