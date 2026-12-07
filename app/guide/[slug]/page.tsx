@@ -2,13 +2,15 @@ import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import Link from "next/link";
-import { ArrowLeft, BadgeCheck, ExternalLink } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Bot, ExternalLink } from "lucide-react";
 import { getGuide } from "@/lib/store";
 import Logo from "@/components/Logo";
 import CopyLink from "@/components/CopyLink";
 import StepPlayer from "@/components/StepPlayer";
 import AgentRun from "@/components/AgentRun";
 import Tabs from "@/components/Tabs";
+import HandToAgent from "@/components/HandToAgent";
+import { connectInfo } from "@/lib/agentdoc";
 import { D, DifficultyBadge, EvidenceTag, reviewColor, reviewLabel } from "@/components/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -83,6 +85,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
   const who = (
     <div className="space-y-4">
+      <HandToAgent app={name} slug={g.slug} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Panel title="An agent can do" tone="violet"><ul className="list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.agentCan.slice(0, 4).map((x, i) => <li key={i}>{x}</li>)}</ul></Panel>
         <Panel title="You take over"><ul className="list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.youMust.slice(0, 4).map((x, i) => <li key={i}>{x}</li>)}</ul></Panel>
@@ -114,7 +117,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-5xl px-6 py-8">
-      <div className="mb-5 flex items-center justify-between"><Link href="/" className="no-print -ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-neutral-500 hover:bg-neutral-100 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link><CopyLink /></div>
+      <div className="mb-5 flex items-center justify-between"><Link href="/" className="no-print -ml-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-neutral-500 hover:bg-neutral-100 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link><div className="flex items-center gap-2"><a href="#who" className="no-print inline-flex min-h-10 items-center gap-1.5 rounded-full border border-violet-200 bg-violet-50 px-3.5 text-sm font-semibold text-violet-800 hover:bg-violet-100"><Bot className="h-4 w-4" /><span className="hidden sm:inline">Let your agent do it</span><span className="sm:hidden">Agent</span></a><CopyLink /></div></div>
 
       <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center gap-3">
@@ -134,7 +137,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </section>
 
       <Tabs tabs={[
-        { id: "steps", label: `Steps (${g.steps.length})`, content: <StepPlayer steps={g.steps} notes={notes} app={name} slug={g.slug} mock={g.meta.origin !== "generated"} /> },
+        { id: "steps", label: `Steps (${g.steps.length + 1})`, content: <StepPlayer steps={g.steps} notes={notes} app={name} slug={g.slug} mock={g.meta.origin !== "generated"} connect={{ info: connectInfo(g), logo: g.logo, review: g.quick.review === "Required" }} /> },
         { id: "before", label: "Before you start", badge: g.blockers.length ? `${g.blockers.length} blocker${g.blockers.length > 1 ? "s" : ""}` : undefined, content: before },
         { id: "who", label: "Agent vs you", content: who },
         { id: "sources", label: "Sources", content: sources },

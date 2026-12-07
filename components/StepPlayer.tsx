@@ -1,16 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Bot, Check, Clock, ExternalLink, Hourglass } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bot, Check, Clock, ExternalLink, Hourglass, Plug } from "lucide-react";
 import { EvidenceTag, WhoIcon } from "@/components/ui";
 import type { GuideT } from "@/lib/schema";
 import MockShot from "@/components/MockShot";
+import ConnectStep from "@/components/ConnectStep";
+import type { connectInfo } from "@/lib/agentdoc";
 
 type Step = GuideT["steps"][number];
 const instant = (w?: string) => !w || /^(instant|-|none)$/i.test(w.trim());
 
 export type Note = { title: string; text: string };
-export default function StepPlayer({ steps, notes = {}, app = "the provider", slug = "", mock = true }: { steps: Step[]; notes?: Record<number, Note[]>; app?: string; slug?: string; mock?: boolean }) {
+export default function StepPlayer({ steps, notes = {}, app = "the provider", slug = "", mock = true, connect }: { steps: Step[]; notes?: Record<number, Note[]>; app?: string; slug?: string; mock?: boolean; connect?: { info: ReturnType<typeof connectInfo>; logo?: string; review: boolean } }) {
   const [i, setI] = useState(0);
+  // The guide ends with one more step: connect your agent.
+  const total = steps.length + (connect ? 1 : 0);
+  const isConnect = !!connect && i === steps.length;
   const box = useRef<HTMLDivElement>(null);
   // Progress is kept in this browser only, per guide.
   const KEY = `oauth-guides:done:${slug}`;
@@ -21,20 +26,20 @@ export default function StepPlayer({ steps, notes = {}, app = "the provider", sl
     const next = done.includes(k) ? done.filter((x) => x !== k) : [...done, k];
     setDone(next);
     try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
-    if (!done.includes(k) && k < steps.length - 1) go(k + 1);
+    if (!done.includes(k) && k < total - 1) go(k + 1);
   };
   useEffect(() => {
     const read = (scroll: boolean) => {
       const n = parseInt(location.hash.replace("#step-", ""), 10);
-      if (n >= 1 && n <= steps.length) { setI(n - 1); if (scroll) box.current?.scrollIntoView({ block: "start" }); }
+      if (n >= 1 && n <= total) { setI(n - 1); if (scroll) box.current?.scrollIntoView({ block: "start" }); }
     };
     read(false);
     const h = () => read(true);
     window.addEventListener("hashchange", h);
     return () => window.removeEventListener("hashchange", h);
-  }, [steps.length]);
+  }, [total]);
   const go = (n: number) => {
-    const k = Math.max(0, Math.min(steps.length - 1, n));
+    const k = Math.max(0, Math.min(total - 1, n));
     setI(k);
     history.replaceState(null, "", `#step-${k + 1}`);
   };
@@ -47,16 +52,17 @@ export default function StepPlayer({ steps, notes = {}, app = "the provider", sl
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   });
-  const s = steps[i];
+  const s = steps[Math.min(i, steps.length - 1)];
   const totalWait = steps.filter((x) => !instant(x.waitAfter)).length;
-  const nextUp = steps.findIndex((_, k) => !done.includes(k));
+  const nextUp = Array.from({ length: total }, (_, k) => k).find((k) => !done.includes(k)) ?? -1;
+  const label = (k: number) => (k === steps.length ? "Connect your agent" : steps[k].caption || steps[k].title);
 
   return (
     <div ref={box} className="scroll-mt-6">
     <div className="no-print mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-      <div className="h-1.5 w-32 overflow-hidden rounded-full bg-neutral-100"><div className="h-full bg-emerald-500 transition-all" style={{ width: `${(done.length / steps.length) * 100}%` }} /></div>
-      <span className="font-medium">{done.length} of {steps.length} done</span>
-      {nextUp >= 0 ? <button onClick={() => go(nextUp)} className="inline-flex min-h-8 items-center text-left text-primary hover:underline">Next: step {nextUp + 1}, {steps[nextUp].caption || steps[nextUp].title} →</button> : <span className="font-medium text-emerald-700">All steps done</span>}
+      <div className="h-1.5 w-32 overflow-hidden rounded-full bg-neutral-100"><div className="h-full bg-emerald-500 transition-all" style={{ width: `${(Math.min(done.length, total) / total) * 100}%` }} /></div>
+      <span className="font-medium">{Math.min(done.length, total)} of {total} done</span>
+      {nextUp >= 0 ? <button onClick={() => go(nextUp)} className="inline-flex min-h-8 items-center text-left text-primary hover:underline">Next: step {nextUp + 1}, {label(nextUp)} →</button> : <span className="font-medium text-emerald-700">All steps done</span>}
     </div>
     <div className="grid min-w-0 max-w-full gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
       {/* Step rail */}
@@ -77,14 +83,34 @@ export default function StepPlayer({ steps, notes = {}, app = "the provider", sl
               </li>
             );
           })}
+          {connect && (() => {
+            const k = steps.length, on = i === k;
+            return (
+              <li className="shrink-0 lg:mt-1 lg:shrink lg:border-t lg:border-border lg:pt-1">
+                <button onClick={() => go(k)} aria-current={on ? "step" : undefined}
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm font-medium transition ${on ? "bg-neutral-950 text-white shadow-sm" : "text-violet-700 hover:bg-violet-50"}`}>
+                  <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-semibold ${done.includes(k) ? "bg-emerald-500 text-white" : on ? "bg-white text-black" : "bg-violet-100 text-violet-700"}`}>{done.includes(k) ? <Check className="h-3.5 w-3.5" /> : <Plug className="h-3.5 w-3.5" />}</span>
+                  <span className="hidden min-w-0 flex-1 truncate lg:block">Connect your agent</span>
+                </button>
+              </li>
+            );
+          })()}
         </ol>
-        <p className="mt-3 hidden px-2.5 text-xs text-neutral-400 lg:block">{steps.length} steps{totalWait ? ` · ${totalWait} with a wait` : ""} · use ← → keys</p>
+        <p className="mt-3 hidden px-2.5 text-xs text-neutral-400 lg:block">{total} steps{totalWait ? ` · ${totalWait} with a wait` : ""} · use ← → keys</p>
       </nav>
 
       {/* Active step */}
       <article aria-live="polite" className="min-w-0 max-w-full rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+        {isConnect && connect ? (
+          <>
+            <ConnectStep app={app} logo={connect.logo} info={connect.info} n={total} review={connect.review} done={done.includes(steps.length)} onDone={() => { const all = Array.from({ length: total }, (_, k) => k); setDone(all); try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {} }} />
+            <div className="no-print mt-5 border-t border-border pt-4">
+              <button onClick={() => go(i - 1)} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3.5 py-2 text-sm font-medium hover:bg-neutral-50"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Back</span></button>
+            </div>
+          </>
+        ) : (<>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Step {i + 1} of {steps.length}</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Step {i + 1} of {total}</span>
           <WhoIcon who={s.who} />
           <EvidenceTag e={s.verified ?? "unverified"} source={s.verified === "tested" ? undefined : s.source} />
           {s.agentTime && <Chip tone="measured" title="Measured: how long the click-through took when automated"><Bot className="h-3 w-3" />Measured {s.agentTime}</Chip>}
@@ -136,11 +162,12 @@ export default function StepPlayer({ steps, notes = {}, app = "the provider", sl
             <button onClick={() => toggle(i)} className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold ${done.includes(i) ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200" : "border border-border hover:bg-neutral-50"}`}>
               <Check className="h-4 w-4" />{done.includes(i) ? "Done" : "Mark done"}
             </button>
-            <button onClick={() => go(i + 1)} disabled={i === steps.length - 1} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-neutral-950 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-30">
+            <button onClick={() => go(i + 1)} disabled={i === total - 1} className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-neutral-950 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800 disabled:opacity-30">
               Next<ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>
+        </>)}
       </article>
     </div>
     </div>

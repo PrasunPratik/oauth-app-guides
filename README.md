@@ -71,7 +71,10 @@ The **Assistant** button (bottom right of every page) does tasks inside this app
 AI agents can read the guides without scraping the UI:
 
 - `GET /api/guides` lists the apps. `GET /api/guides/<app>` returns one guide as JSON (accepts `github`, `github.com`, and similar).
-- `POST /api/mcp` is a minimal MCP server (HTTP, JSON-RPC) with `list_guides`, `lookup_guide` and `get_step`.
-- `/llms.txt` describes both for agents.
+- **Connect your AI tool** (`/connect`): add the MCP server to Claude Code, Cursor, VS Code, Claude Desktop or claude.ai, or call it from your own agent.
+- `POST /api/mcp` is a stateless MCP server (Streamable HTTP) with `search_guides`, `get_guide` (researches new apps live), `get_step` and `connect_agent`. Tested with the official MCP client SDK.
+- `GET /api/guides/<app>?format=md` returns a guide as an agent runbook: every step marked AGENT or HUMAN, ending with how to connect the agent.
+- Every guide ends with a **Connect your agent** step: the redirect URI (Composio's documented callback, or your own), where the client ID and secret go, and a simulated consent screen that ends in "Setup complete". The simulation is labelled Demo; it uses no account, credential or token.
+- `/llms.txt` describes all of this for agents.
 
 Each step carries `who` (you / agent / either), a URL, and an evidence tag (tested / sourced / unverified), so an agent knows what it can drive and where a human has to act. Creating the app itself is not automated: account sign-in, Company Page admin and provider review need a person.

@@ -25,7 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               OAuth Guides
             </Link>
             <nav className="flex items-center gap-5 text-sm text-neutral-600">
-              <Link href="/verification" className="-mx-2 inline-flex min-h-10 items-center rounded-lg px-2 hover:bg-neutral-100 hover:text-foreground">How we tested</Link>
+              <Link href="/connect" className="-mx-2 inline-flex min-h-10 items-center rounded-lg px-2 font-medium text-foreground hover:bg-neutral-100"><span className="hidden sm:inline">Connect your AI tool</span><span className="sm:hidden">AI tools</span></Link>
+              <Link href="/verification" className="-mx-2 inline-flex min-h-10 items-center rounded-lg px-2 hover:bg-neutral-100 hover:text-foreground"><span className="hidden sm:inline">How we tested</span><span className="sm:hidden">Testing</span></Link>
             </nav>
           </div>
         </header>
