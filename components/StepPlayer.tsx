@@ -9,12 +9,13 @@ type Step = GuideT["steps"][number];
 const instant = (w?: string) => !w || /^(instant|-|none)$/i.test(w.trim());
 
 export type Note = { title: string; text: string };
-export default function StepPlayer({ steps, notes = {}, app = "the provider", slug = "" }: { steps: Step[]; notes?: Record<number, Note[]>; app?: string; slug?: string }) {
+export default function StepPlayer({ steps, notes = {}, app = "the provider", slug = "", mock = true }: { steps: Step[]; notes?: Record<number, Note[]>; app?: string; slug?: string; mock?: boolean }) {
   const [i, setI] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   // Progress is kept in this browser only, per guide.
   const KEY = `oauth-guides:done:${slug}`;
   const [done, setDone] = useState<number[]>([]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- read saved progress after hydration
   useEffect(() => { try { setDone(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch {} }, [KEY]);
   const toggle = (k: number) => {
     const next = done.includes(k) ? done.filter((x) => x !== k) : [...done, k];
@@ -100,7 +101,7 @@ export default function StepPlayer({ steps, notes = {}, app = "the provider", sl
           </a>
         )}
 
-        {!s.image && <MockShot step={s} app={app} />}
+        {!s.image && mock && <MockShot step={s} app={app} />}
         {s.image && (
           <figure className="mt-4 overflow-hidden rounded-xl border border-border bg-neutral-50">
             <div className="flex items-center gap-1.5 border-b border-border bg-white px-3 py-2">

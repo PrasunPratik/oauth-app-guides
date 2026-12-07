@@ -63,7 +63,7 @@ export default function GenerateBox({ examples = [] }: { examples?: { slug: stri
           ))}
         </div>
       )}
-      <p className="mt-3 text-center text-sm text-neutral-500">Not in the list? Type any app or website and an agent reads its developer docs and writes a guide live, usually in under a minute.</p>
+      <p className="mt-3 text-center text-sm text-neutral-500">Not listed? The agent researches it live, in about a minute.</p>
       {err && <p role="alert" className="mt-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{err}</p>}
       {(busy || log.length > 0) && !err && (
         <div className="mt-3 rounded-2xl border border-border bg-white p-4 text-sm text-foreground">
