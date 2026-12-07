@@ -44,7 +44,7 @@ export default function Library({ guides }: { guides: Card[] }) {
     <>
       <div id="lib-filters" className="sticky top-0 z-20 -mx-6 mb-6 scroll-mt-0 border-b border-transparent bg-background/95 px-6 pb-3 pt-3 backdrop-blur">
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <h2 className="mr-auto text-xl font-semibold tracking-tight">Browse {guides.length} apps</h2>
+        <h2 className="mr-auto text-xl font-semibold tracking-tight">Guides already made ({guides.length} apps)</h2>
         <select aria-label="Difficulty" value={f} onChange={(e) => go(e.target.value as (typeof order)[number], cat)} className="h-10 rounded-lg border border-border bg-white px-3 text-sm">
           {order.map((o) => <option key={o} value={o}>{o === "all" ? "Any difficulty" : D[o].label}</option>)}
         </select>

@@ -64,7 +64,14 @@ export async function getGuide(slug: string) {
   const lib = libraryGuides().find((g) => g.slug === slug);
   if (lib) return lib;
   const hit = (await generatedGuides()).find((g) => g.slug === slug);
-  if (hit || !useBlob()) return hit;
+  if (hit) return hit;
+  if (!useBlob()) {
+    // Saved a moment ago by another server worker: read that one file.
+    const f = path.join(GEN, `${slug.replace(/[^a-z0-9-]/g, "")}.json`);
+    if (!fs.existsSync(f)) return undefined;
+    const parsed = Guide.safeParse(JSON.parse(fs.readFileSync(f, "utf8")));
+    return parsed.success ? parsed.data : undefined;
+  }
   // Not in this instance's cache yet (made on another instance a moment ago): read that one blob.
   try {
     const { blobs } = await list({ prefix: `generated/${slug}.json`, limit: 1 });
