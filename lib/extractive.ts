@@ -82,6 +82,15 @@ export async function search(q: string): Promise<string[]> {
       out.push(u ? decodeURIComponent(u[1]) : m[1]);
     }
   }
+  // Servers (like Vercel's) are often blocked by both. Ask the public page reader to fetch the DuckDuckGo results
+  // instead: it only receives the search words (app name + "OAuth app ..."), nothing about the visitor.
+  if (out.length === 0) {
+    try {
+      const r = await fetch(`https://r.jina.ai/https://html.duckduckgo.com/html/?q=${encodeURIComponent(q)}`, { headers: { accept: "text/plain" }, signal: AbortSignal.timeout(15000) });
+      const t = r.ok ? await r.text() : "";
+      for (const m of t.matchAll(/uddg=([^&)\s]+)/g)) { try { out.push(decodeURIComponent(m[1])); } catch {} }
+    } catch {}
+  }
   // No site filter here: the caller keeps only the provider's own pages, so Reddit or Facebook still work as the app itself.
   return [...new Set(out.filter((url) => /^https?:\/\//.test(url)))];
 }
@@ -175,6 +184,8 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
     if (text.length < 400) continue;
     pages.push({ url: u, title: title || u, text });
     emit({ type: "source", message: `Opened ${title || u}`, url: u });
+    // A guessed developer host answered: stop trying the other guesses and follow this site's own links.
+    if (!hits.length) { const o = new URL(u).origin; for (let i = queue.length - 1; i >= 0; i--) if (new URL(queue[i]).origin !== o) queue.splice(i, 1); }
     if (html && pages.length <= 3) for (const l of links(html, u).slice(0, 4)) if (!tried.has(l.url)) queue.push(l.url);
   }
   // Search can be blocked or return little. Probe the usual OAuth doc paths on the provider's own developer hosts.
