@@ -8,7 +8,7 @@ const bar = (w: string, h = "h-2.5") => <span className={`block ${h} ${w} rounde
 export default function MockShot({ step, app }: { step: Step; app: string }) {
   const t = `${step.title} ${step.caption} ${step.detail}`.toLowerCase();
   const kind = /(secret|key|token|credential)/.test(t) ? "secret" : /(scope|permission)/.test(t) ? "scopes" : /(redirect|callback|homepage|name|url|domain|website)/.test(t) ? "form" : /(review|verif|submit|approval|publish|video)/.test(t) ? "submit" : "menu";
-  const host = (() => { try { return new URL(step.url || "").host; } catch { return `${app.toLowerCase().replace(/\s+/g, "")} developer console`; } })();
+  const host = (() => { try { const h = new URL(step.url || "").host; if (/(^|\.)google\.com$/.test(h) && !/google/i.test(app)) throw 0; return h; } catch { return `${app.toLowerCase().replace(/\s+/g, "")} developer console`; } })();
   const target = <span className="relative inline-flex"><span className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white">{(step.caption || step.title).slice(0, 28)}</span><span className="pointer-events-none absolute -inset-1.5 rounded-lg border-2 border-red-500" /><span className="absolute -top-7 left-0 whitespace-nowrap rounded-md bg-red-500 px-2 py-0.5 text-[11px] font-semibold text-white">Click here</span></span>;
   return (
     <figure className="mt-4 overflow-hidden rounded-xl border border-dashed border-neutral-300 bg-neutral-50">
