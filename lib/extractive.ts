@@ -140,7 +140,7 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
   const display = name.replace(/\b\w/g, (c) => c.toUpperCase());
   emit({ type: "status", message: `Researching ${q}…` });
 
-  const searches = [`${q} OAuth app create developer docs`, `${q} OAuth app review approval requirements`];
+  const searches = [`${q} OAuth app create developer docs`, `${q} API OAuth 2.0 authorization client id`, `${q} OAuth app review approval requirements`];
   const urls: string[] = [];
   for (const sq of searches) { emit({ type: "search", message: sq }); urls.push(...(await search(sq))); }
   // Whole-word match on host labels or path segments, so "box" does not match "dropboxapi" and "Azure DevOps"
@@ -162,7 +162,15 @@ export async function extractGuide(query: string, emit: Emit): Promise<GuideT> {
       return PLATFORM_DOCS.test(x.host) && (!parent || labels.includes(parent)) && named2(x.pathname.toLowerCase().split(/[/_-]/));
     } catch { return false; }
   };
-  const hits = urls.filter(hostOk);
+  // Developer and OAuth pages first; help-centre, blog and sales pages (often about other kinds of "approval") last.
+  const score = (u: string) => {
+    try {
+      const x = new URL(u), h = x.host, pth = x.pathname.toLowerCase();
+      return (/oauth|authori[sz]|authenticat/.test(pth) ? 4 : 0) + (/^(developers?|dev|docs|api)\./.test(h) || /\/(developers?|docs|api|reference)\b/.test(pth) ? 2 : 0)
+        - (/^(support|help|community|learn|blog)\./.test(h) || /\/(blog|post|contact|sales|pricing|enterprise|help|articles|studio)\b/.test(pth) ? 4 : 0);
+    } catch { return -9; }
+  };
+  const hits = [...new Set(urls.filter(hostOk))].sort((a, b) => score(b) - score(a));
   const queue: string[] = [...new Set([...hits, ...(hits.length ? [] : await guessHosts(q))])];
   const pages: Page[] = [];
   const tried = new Set<string>();
