@@ -60,8 +60,23 @@ No other keys: web research uses Anthropic's server-side web search tool.
 ## Illustrative mockups
 Steps that have no real screenshot show a grey wireframe of where the action happens, with the click target outlined and an **"Example layout"** badge. They contain no invented provider text, data or branding, and they do not change a step's evidence tag: only steps with a real screenshot from a real run are Tested.
 
-## Simulated agent run (prototype)
-Each guide page has **See how an agent would run this**. It replays that guide's own steps as an agent run: the agent does the steps marked Agent, then pauses at each step marked You and waits for you to continue, and it stops before the final submit. It is a **preview, not a live run**: nothing is executed, no provider account is touched, and nothing is created. Real execution is not built; it shows where the handoff would happen.
+## Three ways to set up an app
+| Way | Who does the work | How |
+|---|---|---|
+| **1. Manual** | You, on the guide page | Pick **Do it myself**, follow the steps, "Stuck?" help on each |
+| **2. MCP** | Claude Code, Cursor, Claude Desktop, SDK agents | `claude mcp add --transport http oauth-guides <site>/api/mcp`, then ask "set up Slack for my agent" |
+| **3. API** | Your own agent or script | `POST /api/sessions` (below) |
+
+Ways 2 and 3 start a **setup session**: the agent says what it can do (`api`, `browser`, `shell`) and gets a plan that fits. Each step says how: ⚡ provider API (Slack manifest, GitHub App manifest), ⌨️ command line (Microsoft `az ad app create`), 🖥 browser, or ✋ you. Sign-in, final create/submit, secrets, terms, verification and review always go to the person. The agent reports each step; you watch at `/session/<id>` and finish your turns there. Keys go straight to Composio (`POST /api/sessions/<id>/keys`); only the `ac_…` ID comes back, and the secret is never stored. Without a Composio key you get a labelled demo ID. The real Composio call has **not** been run against a real account yet. A **Demo agent** on each guide runs a session through the same API without touching any account.
+
+```bash
+curl -X POST <site>/api/sessions -H 'content-type: application/json' -d '{"app":"slack","agent":"My agent","capabilities":["api"]}'
+curl -X POST <site>/api/sessions/<id>/steps/2 -H 'content-type: application/json' -d '{"status":"done"}'
+curl <site>/api/sessions/<id>
+```
+
+## Tester
+`npm run test:flows` runs the **complete** flow for every library app by all three ways (person steps are done in a real Chrome on the session page) and checks the secret never comes back. Options: `--apps github,gmail`, `--new "Wix,Calendly"` (generate live first), `--ways mcp,api`, `BASE=<site>`. Last run: 54/54 pass locally, plus 6/6 on two live-generated apps. See `PRD.md` for the product summary.
 
 ## Assistant
 The **Assistant** button (bottom right of every page) does tasks inside this app from a plain-language request: open a guide or a step ("open step 3 of Google Drive"), compare apps, filter by difficulty, review or Composio status ("which apps need no review?"), answer what an agent can do and give the Composio redirect URI, or start a live scan of a new app ("scan Pipedrive"). It is rule-based (`lib/assistant.ts`, `POST /api/assistant`), needs no key and calls no model. It never touches provider accounts or consoles.
@@ -72,7 +87,7 @@ AI agents can read the guides without scraping the UI:
 
 - `GET /api/guides` lists the apps. `GET /api/guides/<app>` returns one guide as JSON (accepts `github`, `github.com`, and similar).
 - **Connect your AI tool** (`/connect`): add the MCP server to Claude Code, Cursor, VS Code, Claude Desktop or claude.ai, or call it from your own agent.
-- `POST /api/mcp` is a stateless MCP server (Streamable HTTP) with `search_guides`, `get_guide` (researches new apps live), `get_step` and `connect_agent`. Tested with the official MCP client SDK.
+- `POST /api/mcp` is a stateless MCP server (Streamable HTTP) with `start_setup`, `report_step`, `get_session`, `save_keys`, `search_guides`, `get_guide` (researches new apps live), `get_step` and `connect_agent`. Tested with the official MCP client SDK.
 - `GET /api/guides/<app>?format=md` returns a guide as an agent runbook: every step marked AGENT or HUMAN, ending with how to connect the agent.
 - Every guide ends with a **Connect your agent** step: the redirect URI (Composio's documented callback, or your own), where the client ID and secret go, and a simulated consent screen that ends in "Setup complete". The simulation is labelled Demo; it uses no account, credential or token.
 - `/llms.txt` describes all of this for agents.

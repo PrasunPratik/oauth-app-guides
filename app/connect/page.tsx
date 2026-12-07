@@ -18,21 +18,23 @@ export default async function Connect() {
     { name: "Claude Desktop or claude.ai", how: "Settings → Connectors → Add custom connector, then paste this URL:", value: mcp },
   ];
   const tools = [
-    ["search_guides", "Find apps that already have a guide"],
+    ["start_setup", "Start a session: a plan that fits what your agent can do, and a live link for you"],
+    ["report_step", "Report each step: working, done, failed, or needs_you"],
+    ["get_session", "Check progress while you do a \"your turn\" step"],
+    ["save_keys", "Keys the agent got from a provider API go straight to Composio"],
     ["get_guide", "The full runbook for an app; researches new apps live first"],
-    ["get_step", "One step at a time, marked AGENT or HUMAN"],
-    ["connect_agent", "Redirect URI, where the credentials go, and how to test"],
+    ["search_guides", "Find apps that already have a guide"],
   ];
   return (
     <main className="mx-auto w-full max-w-5xl px-6 py-8">
       <Link href="/" className="no-print -ml-2 mb-5 inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm text-neutral-500 hover:bg-neutral-100 hover:text-foreground"><ArrowLeft className="h-4 w-4" />All apps</Link>
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">For AI tools and custom agents</p>
       <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight">Let your AI tool set up OAuth apps for you</h1>
-      <p className="mt-3 max-w-2xl text-neutral-600">Connect OAuth Guides once over MCP. Then ask your agent to set up any app: it gets the guide (researching new apps live), does the agent steps itself, asks you at the human steps, and finishes by connecting your agent.</p>
+      <p className="mt-3 max-w-2xl text-neutral-600">Connect once over MCP, or call the API from your own agent. Your agent starts a setup session, does the steps it can (through a provider API, the command line or a browser), and sends you a live link for the steps only a person can do. Keys go straight to Composio.</p>
 
       {/* How the work is split */}
       <ol className="mt-8 grid gap-3 sm:grid-cols-4">
-        {[[MessageSquare, "You ask", "\"Set up a HubSpot OAuth app for my agent.\""], [Bot, "Agent gets the guide", "get_guide returns every step, marked AGENT or HUMAN"], [User, "You do the human steps", "Sign in, accept terms, store the secret, submit review"], [Plug, "Agent connects", "Redirect URI, credentials in place, test user approves"]].map(([I, t, d], k) => {
+        {[[MessageSquare, "You ask", "\"Set up a Slack OAuth app for my agent.\""], [Bot, "Agent starts a session", "A plan for what it can do, and a live link for you"], [User, "You do your turns", "Sign in, accept terms, paste keys, submit review"], [Plug, "Keys to Composio", "Only ac_... comes back. Users click Allow."]].map(([I, t, d], k) => {
           const Icon = I as typeof Bot;
           return <li key={k} className="rounded-xl border border-border bg-card p-4"><Icon className="h-5 w-5 text-primary" /><p className="mt-2 text-sm font-semibold">{k + 1}. {t as string}</p><p className="mt-1 text-sm text-neutral-600">{d as string}</p></li>;
         })}
@@ -55,18 +57,23 @@ export default async function Connect() {
         {tools.map(([n, d]) => <div key={n} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-4 py-3 text-sm"><code className="w-36 shrink-0 font-mono font-semibold text-primary">{n}</code><span className="text-neutral-700">{d}</span></div>)}
       </div>
 
-      <h2 className="mt-10 flex items-center gap-2 text-xl font-semibold tracking-tight"><Code2 className="h-5 w-5" />Your own agent</h2>
-      <p className="mt-1 text-sm text-neutral-600">Use any MCP client library with the URL above, or plain HTTP:</p>
+      <h2 className="mt-10 flex items-center gap-2 text-xl font-semibold tracking-tight"><Code2 className="h-5 w-5" />Your own agent: the API</h2>
+      <p className="mt-1 text-sm text-neutral-600">No key needed. Say what your agent can do (<code className="font-mono text-xs">api</code>, <code className="font-mono text-xs">browser</code>, <code className="font-mono text-xs">shell</code>) and you get a plan that fits.</p>
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <div className="min-w-0 rounded-xl border border-border bg-card p-4">
-          <p className="text-sm font-semibold">Get a runbook (markdown, ready for a prompt)</p>
-          <CopyField value={`curl ${o}/api/guides/hubspot?format=md`} />
-          <p className="mt-3 text-sm font-semibold">Research a new app live</p>
-          <CopyField value={`curl -N -X POST ${o}/api/generate -H 'content-type: application/json' -d '{"query":"Wix"}'`} />
+          <p className="text-sm font-semibold">1. Start a session</p>
+          <CopyField multiline wrap value={`curl -X POST ${o}/api/sessions -H 'content-type: application/json' \\\n  -d '{"app":"slack","agent":"My agent","capabilities":["api"]}'`} />
+          <p className="mt-3 text-sm font-semibold">2. Report each step</p>
+          <CopyField multiline wrap value={`curl -X POST ${o}/api/sessions/<session>/steps/2 \\\n  -H 'content-type: application/json' -d '{"status":"done"}'`} />
+          <p className="mt-3 text-sm font-semibold">3. Send keys straight to Composio</p>
+          <CopyField multiline wrap value={`curl -X POST ${o}/api/sessions/<session>/keys \\\n  -H 'x-composio-api-key: <your key>' -H 'content-type: application/json' \\\n  -d '{"clientId":"...","clientSecret":"..."}'`} />
+          <p className="mt-2 text-xs text-neutral-500">Without a Composio key you get a demo ID (ac_demo_...). The secret is never stored or sent back.</p>
         </div>
         <div className="min-w-0 rounded-xl border border-border bg-card p-4">
-          <p className="text-sm font-semibold">Call an MCP tool directly</p>
-          <CopyField multiline value={`curl -X POST ${mcp} \\\n  -H 'content-type: application/json' \\\n  -H 'accept: application/json, text/event-stream' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",\n       "params":{"name":"get_guide","arguments":{"app":"hubspot"}}}'`} />
+          <p className="text-sm font-semibold">Read a guide as a runbook</p>
+          <CopyField value={`curl ${o}/api/guides/hubspot?format=md`} />
+          <p className="mt-3 text-sm font-semibold">Call an MCP tool directly</p>
+          <CopyField multiline value={`curl -X POST ${mcp} \\\n  -H 'content-type: application/json' \\\n  -H 'accept: application/json, text/event-stream' \\\n  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call",\n       "params":{"name":"start_setup","arguments":{"app":"slack",\n         "capabilities":["api"]}}}'`} />
         </div>
       </div>
       <p className="mt-6 text-sm text-neutral-500">Steps that need you stay with you: signing in, accepting a provider&apos;s terms, storing the client secret and submitting a review. A well-behaved agent never asks you to paste a secret into the chat. Machine-readable summary: <a href={`${o}/llms.txt`} className="text-primary underline">/llms.txt</a></p>
