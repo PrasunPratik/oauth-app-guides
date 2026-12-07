@@ -100,7 +100,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <p className="mt-3 text-sm text-neutral-700">
           {g.meta.trace
             ? <>{g.meta.model === "template" ? "Built from the standard OAuth setup because the provider's docs could not be read." : g.meta.model === "keyless extractor" ? "Built live by the agent from the provider's own pages (keyword quick scan, no AI model)." : "Built live by the research agent."} Nothing here was run on a real account.</>
-            : <>{testedN > 0 ? `${testedN} of ${g.steps.length} steps were clicked through on a real account.` : "No step was run on a real account."} The rest come from the provider&apos;s pages or are marked Unverified.{g.meta.verifiedAt ? ` Checked ${g.meta.verifiedAt}.` : ""} <Link href="/verification" className="font-medium text-primary underline">How we tested</Link></>}
+            : <>{testedN > 0 ? `${testedN} of ${g.steps.length} steps were clicked through on a real account.` : "No step was run on a real account."} The rest come from the provider&apos;s pages or are marked Unverified.{g.meta.verifiedAt ? ` Checked ${g.meta.verifiedAt}.` : ""} <Link href="/verification" className="inline-flex min-h-8 items-center font-medium text-primary underline">How we tested</Link></>}
         </p>
         {g.uncertain.length > 0 && <><p className="mt-4 text-xs font-semibold uppercase tracking-wide text-neutral-500">Still uncertain</p><ul className="mt-1.5 list-disc space-y-1 pl-4 text-sm text-neutral-700">{g.uncertain.slice(0, 5).map((u, i) => <li key={i}>{u}</li>)}</ul></>}
       </Panel>

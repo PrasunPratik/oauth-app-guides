@@ -81,7 +81,7 @@ function Shelf({ title, note, items, onAll }: { title: string; note?: string; it
     <section className="mb-9">
       <div className="mb-3 flex items-baseline justify-between gap-3">
         <h3 className="text-base font-semibold">{title}{note && <span className="ml-2 text-sm font-normal text-neutral-500">{note}</span>}</h3>
-        {items.length > PER_ROW && <button onClick={onAll} className="shrink-0 text-sm font-medium text-primary hover:underline">See all {items.length} →</button>}
+        {items.length > PER_ROW && <button onClick={onAll} className="-my-2 inline-flex min-h-10 shrink-0 items-center text-sm font-medium text-primary hover:underline">See all {items.length} →</button>}
       </div>
       <div className="no-scrollbar -mx-6 flex snap-x gap-3 overflow-x-auto px-6 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {items.slice(0, PER_ROW).map((g) => <div key={g.slug} className="w-64 shrink-0 snap-start sm:w-auto"><Tile g={g} /></div>)}
