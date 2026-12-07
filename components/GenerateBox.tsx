@@ -66,7 +66,7 @@ export default function GenerateBox({ examples = [], tryApps = [] }: { examples?
           </ol>
           {tryApps.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-sm">
-              <span className="inline-flex items-center gap-1 text-neutral-500"><Sparkles className="h-3.5 w-3.5 text-primary" />Try a live one:</span>
+              <span className="inline-flex items-center gap-1 text-neutral-500"><Sparkles className="h-3.5 w-3.5 text-primary" />Made live by the agent:</span>
               {tryApps.map((t) => <button key={t} type="button" onClick={() => run(undefined, t)} className="min-h-9 rounded-full border border-primary/30 bg-primary/5 px-3 font-medium text-primary hover:bg-primary/10">{t}</button>)}
             </div>
           )}
