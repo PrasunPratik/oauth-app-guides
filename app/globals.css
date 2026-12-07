@@ -41,4 +41,7 @@ html { scroll-behavior: smooth; scrollbar-gutter: stable; } /* page width never 
 }
 
 /* Clear focus ring for keyboard users only. */
-:focus-visible { outline: 2px solid var(--color-primary, #0038d8); outline-offset: 2px; border-radius: 6px; }
+:focus-visible:not(input, select, textarea) { outline: 2px solid var(--color-primary, #0038d8); outline-offset: 2px; border-radius: 6px; }
+
+/* Form fields show focus with their own primary border instead of an outer ring. */
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; }

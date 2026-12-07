@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, ChevronDown } from "lucide-react";
 import { D, DifficultyBadge, reviewColor } from "@/components/ui";
 import Logo from "@/components/Logo";
 import type { GuideT } from "@/lib/schema";
@@ -45,11 +45,17 @@ export default function Library({ guides }: { guides: Card[] }) {
       <div id="lib-filters" className="sticky top-0 z-20 -mx-6 mb-6 scroll-mt-0 border-b border-transparent bg-background/95 px-6 pb-3 pt-3 backdrop-blur">
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <h2 className="mr-auto text-xl font-semibold tracking-tight">Guides already made ({guides.length} apps)</h2>
-        <select aria-label="Difficulty" value={f} onChange={(e) => go(e.target.value as (typeof order)[number], cat)} className="h-10 rounded-lg border border-border bg-white px-3 text-sm">
-          {order.map((o) => <option key={o} value={o}>{o === "all" ? "Any difficulty" : D[o].label}</option>)}
-        </select>
+        <div className="flex w-full gap-2 sm:w-auto sm:gap-3">
+        <div className="relative shrink-0">
+          <select aria-label="Difficulty" value={f} onChange={(e) => go(e.target.value as (typeof order)[number], cat)}
+            className="h-10 w-full appearance-none rounded-lg border border-border bg-white pl-3 pr-9 text-sm outline-none focus:border-primary">
+            {order.map((o) => <option key={o} value={o}>{o === "all" ? "Any difficulty" : D[o].label}</option>)}
+          </select>
+          <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+        </div>
         <input aria-label="Filter apps by name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Filter by name"
-          className="h-10 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-primary sm:w-52" />
+          className="h-10 min-w-0 flex-1 rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-primary sm:w-52 sm:flex-none" />
+        </div>
       </div>
       <div role="group" aria-label="Category" className="no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         <button onClick={() => go(f, "all")} aria-pressed={cat === "all"} className={chip(cat === "all")}>All</button>
