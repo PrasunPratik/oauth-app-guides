@@ -50,18 +50,18 @@ export default function GenerateBox({ examples = [], tryApps = [] }: { examples?
     <div className="w-full max-w-2xl text-left">
       <form onSubmit={run} className="flex items-center gap-2 rounded-2xl border border-border bg-white p-2 text-foreground shadow-sm focus-within:border-primary">
         <Search className="ml-3 h-4 w-4 text-muted" />
-        <input aria-label="App name or website" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type any app, e.g. Asana, Calendly, Xero" disabled={busy}
+        <input aria-label="App name or website" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Any app, e.g. Asana or Xero" disabled={busy}
           className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-neutral-400" />
         <button disabled={busy || !q.trim()} className="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-white disabled:opacity-40 sm:px-5">
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Generate guide <ArrowRight className="h-4 w-4" /></>}
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Generate<span className="hidden sm:inline"> guide</span> <ArrowRight className="h-4 w-4" /></>}
         </button>
       </form>
       {!busy && (
         <>
-          <ol className="mt-5 grid gap-2 text-sm sm:grid-cols-3">
-            {[[Search, "1. Type any app", "Or paste its website"], [Globe, "2. Agent reads its docs", "Live, about a minute"], [FileText, "3. Get your guide", "Steps, time, blockers"]].map(([Icon, t, d], i) => {
+          <ol className="mt-5 grid grid-cols-3 gap-2 text-sm">
+            {[[Search, "1. Type any app", "Or paste its website"], [Globe, "2. Agent reads docs", "Live, about a minute"], [FileText, "3. Get your guide", "Steps, time, blockers"]].map(([Icon, t, d], i) => {
               const I = Icon as typeof Search;
-              return <li key={i} className="flex items-center gap-3 rounded-xl border border-border bg-white/80 px-3 py-2.5"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><I className="h-4 w-4" /></span><span><span className="block font-semibold">{t as string}</span><span className="block text-xs text-neutral-500">{d as string}</span></span></li>;
+              return <li key={i} className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-white/80 px-2 py-2.5 text-center sm:flex-row sm:gap-3 sm:px-3 sm:text-left"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><I className="h-4 w-4" /></span><span><span className="block text-xs font-semibold sm:text-sm">{t as string}</span><span className="hidden text-xs text-neutral-500 sm:block">{d as string}</span></span></li>;
             })}
           </ol>
           {tryApps.length > 0 && (
